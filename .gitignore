@@ -1,0 +1,31 @@
+# Original/local raw data (do not commit)
+data/raw/
+ra2_assets/ra2_explorer_data/
+ra2_assets/ra2_explorer_repo/
+ra2_assets/blender/
+ra2_assets/gen/
+
+# Generated model binaries are backed up separately; metadata is tracked
+ra2_assets/p0_3d/
+ra2_assets/p1_3d/
+ra2_assets/p2_3d/
+ra2_assets/p3_3d/
+
+# Build / tool caches
+__pycache__/
+*.pyc
+bin/
+obj/
+.vs/
+*.user
+*.suo
+
+# Godot
+game/.godot/
+*.translation
+
+# OS / editor temp
+*.blend1
+~$*
+Thumbs.db
+.DS_Store

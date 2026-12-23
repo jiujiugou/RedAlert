@@ -1,0 +1,8 @@
+# Offline tools
+
+- `MapConverter/`: RA2 `.mpr/.yrm/.map` -> project map data (planned).
+- `RuleConverter/`: `rulesmd.ini` / `artmd.ini` -> project rules JSON (planned).
+- `AssetSync/`: copy only the selected slice models from `ra2_assets/` into `game/assets/` (planned).
+- `build_frozen_inventory.py`: builds `data/assets/asset_inventory.json` and `docs/asset_inventory.csv`.
+
+No gameplay code lives here.

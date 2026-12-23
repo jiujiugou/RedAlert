@@ -1,0 +1,637 @@
+{
+  "total": 90,
+  "ok": 90,
+  "failed": 0,
+  "items": [
+    {
+      "id": "ADOG",
+      "kind": "infantry",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1296
+    },
+    {
+      "id": "ALL",
+      "kind": "infantry",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1056
+    },
+    {
+      "id": "AMMOCRAT",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1560
+    },
+    {
+      "id": "ARND",
+      "kind": "infantry",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1224
+    },
+    {
+      "id": "BLUELAMP",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 2004
+    },
+    {
+      "id": "CAARMY01",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1176
+    },
+    {
+      "id": "CAARMY02",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1212
+    },
+    {
+      "id": "CAARMY03",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1308
+    },
+    {
+      "id": "CAARMY04",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1476
+    },
+    {
+      "id": "CABARN02",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1524
+    },
+    {
+      "id": "CABARR01",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1524
+    },
+    {
+      "id": "CABARR02",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1284
+    },
+    {
+      "id": "CABHUT",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1500
+    },
+    {
+      "id": "CABUNK01",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 924
+    },
+    {
+      "id": "CABUNK02",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1152
+    },
+    {
+      "id": "CABUNK03",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1092
+    },
+    {
+      "id": "CABUNK04",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 828
+    },
+    {
+      "id": "CACHIG01",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1512
+    },
+    {
+      "id": "CACHIG02",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1452
+    },
+    {
+      "id": "CACHIG03",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1416
+    },
+    {
+      "id": "CACHIG05",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1140
+    },
+    {
+      "id": "CACITY01",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1404
+    },
+    {
+      "id": "CACITY02",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1572
+    },
+    {
+      "id": "CACITY03",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1536
+    },
+    {
+      "id": "CACITY04",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1392
+    },
+    {
+      "id": "CACOLO01",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1212
+    },
+    {
+      "id": "CACUFGL",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 636
+    },
+    {
+      "id": "CAEAST02",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1764
+    },
+    {
+      "id": "CAEGYP01",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1272
+    },
+    {
+      "id": "CAEGYP02",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1260
+    },
+    {
+      "id": "CAEGYP03",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1392
+    },
+    {
+      "id": "CAEUR04",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1620
+    },
+    {
+      "id": "CAEUR1",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1608
+    },
+    {
+      "id": "CAEUR2",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1452
+    },
+    {
+      "id": "CAEURO05",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1032
+    },
+    {
+      "id": "CAFARM01",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1404
+    },
+    {
+      "id": "CAFARM02",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1344
+    },
+    {
+      "id": "CAFARM06",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 828
+    },
+    {
+      "id": "CAFNCB",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1200
+    },
+    {
+      "id": "CAFNCP",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 432
+    },
+    {
+      "id": "CAFNCW",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1200
+    },
+    {
+      "id": "CAFRFGL",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 648
+    },
+    {
+      "id": "CAFRMA",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1536
+    },
+    {
+      "id": "CAFRMB",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1452
+    },
+    {
+      "id": "CAGARD01",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1128
+    },
+    {
+      "id": "CAGAS01",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1512
+    },
+    {
+      "id": "CAGEFGL",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 648
+    },
+    {
+      "id": "CAHSE01",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1500
+    },
+    {
+      "id": "CAHSE02",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1428
+    },
+    {
+      "id": "CAHSE03",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1404
+    },
+    {
+      "id": "CAHSE04",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1368
+    },
+    {
+      "id": "CAHSE05",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1416
+    },
+    {
+      "id": "CAHSE06",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1476
+    },
+    {
+      "id": "CAHSE07",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1572
+    },
+    {
+      "id": "CAIND01",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1332
+    },
+    {
+      "id": "CAKRMW",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1296
+    },
+    {
+      "id": "CALA01",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1512
+    },
+    {
+      "id": "CALA03",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 792
+    },
+    {
+      "id": "CALA04",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1344
+    },
+    {
+      "id": "CALA05",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1812
+    },
+    {
+      "id": "CALA07",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1344
+    },
+    {
+      "id": "CALA08",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1200
+    },
+    {
+      "id": "CALA09",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1548
+    },
+    {
+      "id": "CALA10",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1212
+    },
+    {
+      "id": "CALA11",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1464
+    },
+    {
+      "id": "CALA12",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1488
+    },
+    {
+      "id": "CALA13",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1008
+    },
+    {
+      "id": "CALA14",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1560
+    },
+    {
+      "id": "CALA15",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1560
+    },
+    {
+      "id": "CALAB",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1128
+    },
+    {
+      "id": "CALBFGL",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 648
+    },
+    {
+      "id": "CALIT01E",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1548
+    },
+    {
+      "id": "CALIT01N",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1452
+    },
+    {
+      "id": "CALIT01S",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1716
+    },
+    {
+      "id": "CALIT01W",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1812
+    },
+    {
+      "id": "CALIT02L",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1224
+    },
+    {
+      "id": "CALIT02R",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1224
+    },
+    {
+      "id": "CALIT03E",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 864
+    },
+    {
+      "id": "CALIT03N",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 996
+    },
+    {
+      "id": "CALIT03S",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 984
+    },
+    {
+      "id": "CALIT03W",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1332
+    },
+    {
+      "id": "CALOND01",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1488
+    },
+    {
+      "id": "CALOND03",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1572
+    },
+    {
+      "id": "CALOND04",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1140
+    },
+    {
+      "id": "CALOND05",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 888
+    },
+    {
+      "id": "CALOND06",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1260
+    },
+    {
+      "id": "CALUNR01",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1200
+    },
+    {
+      "id": "CALUNR02",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1140
+    },
+    {
+      "id": "CAMEX01",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1008
+    },
+    {
+      "id": "CAMEX02",
+      "kind": "building",
+      "status": "ok",
+      "preview": "0.webp",
+      "tris": 1548
+    }
+  ]
+}

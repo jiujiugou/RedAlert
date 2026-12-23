@@ -1,0 +1,920 @@
+{
+  "total": 40,
+  "ok": 40,
+  "fail": 0,
+  "failed": [],
+  "results": [
+    {
+      "id": "aegis",
+      "bones": 4,
+      "bone_names": [
+        "root",
+        "body",
+        "turret",
+        "gun"
+      ],
+      "verts": 12500,
+      "dist": {
+        "body": 12054,
+        "turret": 349,
+        "gun": 97
+      },
+      "glb": {
+        "skins": 1,
+        "joints": 4,
+        "primitives": 76,
+        "skinned": true
+      }
+    },
+    {
+      "id": "amcv",
+      "bones": 6,
+      "bone_names": [
+        "root",
+        "body",
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR"
+      ],
+      "verts": 20753,
+      "dist": {
+        "wheel_RR": 900,
+        "wheel_RL": 906,
+        "body": 17177,
+        "wheel_FL": 905,
+        "wheel_FR": 865
+      },
+      "glb": {
+        "skins": 1,
+        "joints": 6,
+        "primitives": 95,
+        "skinned": true
+      }
+    },
+    {
+      "id": "apoc",
+      "bones": 6,
+      "bone_names": [
+        "root",
+        "body",
+        "turret",
+        "gun",
+        "track_L",
+        "track_R"
+      ],
+      "verts": 6573,
+      "dist": {
+        "track_L": 1341,
+        "body": 2407,
+        "track_R": 1288,
+        "gun": 176,
+        "turret": 1361
+      },
+      "glb": {
+        "skins": 1,
+        "joints": 6,
+        "primitives": 64,
+        "skinned": true
+      }
+    },
+    {
+      "id": "beag",
+      "bones": 2,
+      "bone_names": [
+        "root",
+        "body"
+      ],
+      "verts": 3730,
+      "dist": {
+        "body": 3730
+      },
+      "glb": {
+        "skins": 1,
+        "joints": 2,
+        "primitives": 50,
+        "skinned": true
+      }
+    },
+    {
+      "id": "bfrt",
+      "bones": 6,
+      "bone_names": [
+        "root",
+        "body",
+        "turret",
+        "gun",
+        "track_L",
+        "track_R"
+      ],
+      "verts": 20016,
+      "dist": {
+        "body": 16785,
+        "track_R": 1152,
+        "track_L": 1245,
+        "turret": 673,
+        "gun": 161
+      },
+      "glb": {
+        "skins": 1,
+        "joints": 6,
+        "primitives": 84,
+        "skinned": true
+      }
+    },
+    {
+      "id": "bsub",
+      "bones": 2,
+      "bone_names": [
+        "root",
+        "body"
+      ],
+      "verts": 13934,
+      "dist": {
+        "body": 13934
+      },
+      "glb": {
+        "skins": 1,
+        "joints": 2,
+        "primitives": 112,
+        "skinned": true
+      }
+    },
+    {
+      "id": "caos",
+      "bones": 6,
+      "bone_names": [
+        "root",
+        "body",
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR"
+      ],
+      "verts": 7296,
+      "dist": {
+        "body": 6130,
+        "wheel_RL": 315,
+        "wheel_FL": 338,
+        "wheel_RR": 258,
+        "wheel_FR": 255
+      },
+      "glb": {
+        "skins": 1,
+        "joints": 6,
+        "primitives": 115,
+        "skinned": true
+      }
+    },
+    {
+      "id": "carrier",
+      "bones": 2,
+      "bone_names": [
+        "root",
+        "body"
+      ],
+      "verts": 18855,
+      "dist": {
+        "body": 18855
+      },
+      "glb": {
+        "skins": 1,
+        "joints": 2,
+        "primitives": 59,
+        "skinned": true
+      }
+    },
+    {
+      "id": "cmin",
+      "bones": 4,
+      "bone_names": [
+        "root",
+        "body",
+        "track_L",
+        "track_R"
+      ],
+      "verts": 13744,
+      "dist": {
+        "body": 10752,
+        "track_L": 1679,
+        "track_R": 1313
+      },
+      "glb": {
+        "skins": 1,
+        "joints": 4,
+        "primitives": 125,
+        "skinned": true
+      }
+    },
+    {
+      "id": "dest",
+      "bones": 4,
+      "bone_names": [
+        "root",
+        "body",
+        "turret",
+        "gun"
+      ],
+      "verts": 15370,
+      "dist": {
+        "body": 13313,
+        "gun": 210,
+        "turret": 1847
+      },
+      "glb": {
+        "skins": 1,
+        "joints": 4,
+        "primitives": 132,
+        "skinned": true
+      }
+    },
+    {
+      "id": "disk",
+      "bones": 2,
+      "bone_names": [
+        "root",
+        "body"
+      ],
+      "verts": 25442,
+      "dist": {
+        "body": 25442
+      },
+      "glb": {
+        "skins": 1,
+        "joints": 2,
+        "primitives": 127,
+        "skinned": true
+      }
+    },
+    {
+      "id": "dred",
+      "bones": 3,
+      "bone_names": [
+        "root",
+        "body",
+        "turret"
+      ],
+      "verts": 20327,
+      "dist": {
+        "body": 19013,
+        "turret": 1314
+      },
+      "glb": {
+        "skins": 1,
+        "joints": 3,
+        "primitives": 102,
+        "skinned": true
+      }
+    },
+    {
+      "id": "dtruck",
+      "bones": 6,
+      "bone_names": [
+        "root",
+        "body",
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR"
+      ],
+      "verts": 6450,
+      "dist": {
+        "body": 5342,
+        "wheel_FL": 324,
+        "wheel_RL": 241,
+        "wheel_RR": 241,
+        "wheel_FR": 302
+      },
+      "glb": {
+        "skins": 1,
+        "joints": 6,
+        "primitives": 67,
+        "skinned": true
+      }
+    },
+    {
+      "id": "fv",
+      "bones": 8,
+      "bone_names": [
+        "root",
+        "body",
+        "turret",
+        "gun",
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR"
+      ],
+      "verts": 10568,
+      "dist": {
+        "body": 4105,
+        "wheel_RL": 690,
+        "wheel_RR": 648,
+        "wheel_FL": 617,
+        "wheel_FR": 566,
+        "turret": 3376,
+        "gun": 566
+      },
+      "glb": {
+        "skins": 1,
+        "joints": 8,
+        "primitives": 63,
+        "skinned": true
+      }
+    },
+    {
+      "id": "harv",
+      "bones": 4,
+      "bone_names": [
+        "root",
+        "body",
+        "track_L",
+        "track_R"
+      ],
+      "verts": 12224,
+      "dist": {
+        "body": 9303,
+        "track_L": 1511,
+        "track_R": 1410
+      },
+      "glb": {
+        "skins": 1,
+        "joints": 4,
+        "primitives": 142,
+        "skinned": true
+      }
+    },
+    {
+      "id": "htk",
+      "bones": 8,
+      "bone_names": [
+        "root",
+        "body",
+        "turret",
+        "gun",
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR"
+      ],
+      "verts": 6661,
+      "dist": {
+        "body": 4051,
+        "wheel_RR": 414,
+        "wheel_FR": 167,
+        "wheel_RL": 473,
+        "wheel_FL": 256,
+        "turret": 911,
+        "gun": 389
+      },
+      "glb": {
+        "skins": 1,
+        "joints": 8,
+        "primitives": 92,
+        "skinned": true
+      }
+    },
+    {
+      "id": "htnk",
+      "bones": 6,
+      "bone_names": [
+        "root",
+        "body",
+        "turret",
+        "gun",
+        "track_L",
+        "track_R"
+      ],
+      "verts": 5198,
+      "dist": {
+        "body": 2325,
+        "track_L": 908,
+        "track_R": 857,
+        "turret": 1007,
+        "gun": 101
+      },
+      "glb": {
+        "skins": 1,
+        "joints": 6,
+        "primitives": 67,
+        "skinned": true
+      }
+    },
+    {
+      "id": "hyd",
+      "bones": 3,
+      "bone_names": [
+        "root",
+        "body",
+        "turret"
+      ],
+      "verts": 5684,
+      "dist": {
+        "body": 5398,
+        "turret": 286
+      },
+      "glb": {
+        "skins": 1,
+        "joints": 3,
+        "primitives": 135,
+        "skinned": true
+      }
+    },
+    {
+      "id": "lcrf",
+      "bones": 2,
+      "bone_names": [
+        "root",
+        "body"
+      ],
+      "verts": 13369,
+      "dist": {
+        "body": 13369
+      },
+      "glb": {
+        "skins": 1,
+        "joints": 2,
+        "primitives": 69,
+        "skinned": true
+      }
+    },
+    {
+      "id": "ltnk",
+      "bones": 6,
+      "bone_names": [
+        "root",
+        "body",
+        "turret",
+        "gun",
+        "track_L",
+        "track_R"
+      ],
+      "verts": 10250,
+      "dist": {
+        "track_R": 1547,
+        "track_L": 1728,
+        "body": 5030,
+        "turret": 1724,
+        "gun": 221
+      },
+      "glb": {
+        "skins": 1,
+        "joints": 6,
+        "primitives": 124,
+        "skinned": true
+      }
+    },
+    {
+      "id": "mgtk",
+      "bones": 6,
+      "bone_names": [
+        "root",
+        "body",
+        "turret",
+        "gun",
+        "track_L",
+        "track_R"
+      ],
+      "verts": 12507,
+      "dist": {
+        "track_L": 2184,
+        "body": 4489,
+        "track_R": 2045,
+        "turret": 3485,
+        "gun": 304
+      },
+      "glb": {
+        "skins": 1,
+        "joints": 6,
+        "primitives": 79,
+        "skinned": true
+      }
+    },
+    {
+      "id": "mind",
+      "bones": 5,
+      "bone_names": [
+        "root",
+        "body",
+        "turret",
+        "track_L",
+        "track_R"
+      ],
+      "verts": 22331,
+      "dist": {
+        "body": 11589,
+        "track_L": 3538,
+        "track_R": 3345,
+        "turret": 3859
+      },
+      "glb": {
+        "skins": 1,
+        "joints": 5,
+        "primitives": 129,
+        "skinned": true
+      }
+    },
+    {
+      "id": "mtnk",
+      "bones": 6,
+      "bone_names": [
+        "root",
+        "body",
+        "turret",
+        "gun",
+        "track_L",
+        "track_R"
+      ],
+      "verts": 5918,
+      "dist": {
+        "body": 1784,
+        "track_L": 1159,
+        "turret": 1650,
+        "gun": 232,
+        "track_R": 1093
+      },
+      "glb": {
+        "skins": 1,
+        "joints": 6,
+        "primitives": 52,
+        "skinned": true
+      }
+    },
+    {
+      "id": "orca",
+      "bones": 2,
+      "bone_names": [
+        "root",
+        "body"
+      ],
+      "verts": 2547,
+      "dist": {
+        "body": 2547
+      },
+      "glb": {
+        "skins": 1,
+        "joints": 2,
+        "primitives": 57,
+        "skinned": true
+      }
+    },
+    {
+      "id": "pcv",
+      "bones": 2,
+      "bone_names": [
+        "root",
+        "body"
+      ],
+      "verts": 27675,
+      "dist": {
+        "body": 27675
+      },
+      "glb": {
+        "skins": 1,
+        "joints": 2,
+        "primitives": 120,
+        "skinned": true
+      }
+    },
+    {
+      "id": "robo",
+      "bones": 2,
+      "bone_names": [
+        "root",
+        "body"
+      ],
+      "verts": 3277,
+      "dist": {
+        "body": 3277
+      },
+      "glb": {
+        "skins": 1,
+        "joints": 2,
+        "primitives": 77,
+        "skinned": true
+      }
+    },
+    {
+      "id": "sapc",
+      "bones": 2,
+      "bone_names": [
+        "root",
+        "body"
+      ],
+      "verts": 11498,
+      "dist": {
+        "body": 11498
+      },
+      "glb": {
+        "skins": 1,
+        "joints": 2,
+        "primitives": 68,
+        "skinned": true
+      }
+    },
+    {
+      "id": "schp",
+      "bones": 3,
+      "bone_names": [
+        "root",
+        "body",
+        "rotor"
+      ],
+      "verts": 12497,
+      "dist": {
+        "body": 11029,
+        "rotor": 1468
+      },
+      "glb": {
+        "skins": 1,
+        "joints": 3,
+        "primitives": 87,
+        "skinned": true
+      }
+    },
+    {
+      "id": "shad",
+      "bones": 4,
+      "bone_names": [
+        "root",
+        "body",
+        "rotor_F",
+        "rotor_R"
+      ],
+      "verts": 9153,
+      "dist": {
+        "body": 7386,
+        "rotor_R": 1103,
+        "rotor_F": 664
+      },
+      "glb": {
+        "skins": 1,
+        "joints": 4,
+        "primitives": 65,
+        "skinned": true
+      }
+    },
+    {
+      "id": "smcv",
+      "bones": 6,
+      "bone_names": [
+        "root",
+        "body",
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR"
+      ],
+      "verts": 19126,
+      "dist": {
+        "wheel_RR": 759,
+        "body": 16468,
+        "wheel_RL": 730,
+        "wheel_FR": 531,
+        "wheel_FL": 638
+      },
+      "glb": {
+        "skins": 1,
+        "joints": 6,
+        "primitives": 100,
+        "skinned": true
+      }
+    },
+    {
+      "id": "smin",
+      "bones": 4,
+      "bone_names": [
+        "root",
+        "body",
+        "track_L",
+        "track_R"
+      ],
+      "verts": 37851,
+      "dist": {
+        "body": 28018,
+        "track_L": 4899,
+        "track_R": 4934
+      },
+      "glb": {
+        "skins": 1,
+        "joints": 4,
+        "primitives": 121,
+        "skinned": true
+      }
+    },
+    {
+      "id": "sref",
+      "bones": 6,
+      "bone_names": [
+        "root",
+        "body",
+        "turret",
+        "gun",
+        "track_L",
+        "track_R"
+      ],
+      "verts": 9667,
+      "dist": {
+        "body": 4542,
+        "track_R": 2036,
+        "track_L": 2138,
+        "turret": 719,
+        "gun": 232
+      },
+      "glb": {
+        "skins": 1,
+        "joints": 6,
+        "primitives": 74,
+        "skinned": true
+      }
+    },
+    {
+      "id": "sub",
+      "bones": 2,
+      "bone_names": [
+        "root",
+        "body"
+      ],
+      "verts": 4763,
+      "dist": {
+        "body": 4763
+      },
+      "glb": {
+        "skins": 1,
+        "joints": 2,
+        "primitives": 33,
+        "skinned": true
+      }
+    },
+    {
+      "id": "tele",
+      "bones": 6,
+      "bone_names": [
+        "root",
+        "body",
+        "turret",
+        "gun",
+        "track_L",
+        "track_R"
+      ],
+      "verts": 12424,
+      "dist": {
+        "track_L": 2374,
+        "track_R": 2009,
+        "body": 4781,
+        "turret": 2367,
+        "gun": 893
+      },
+      "glb": {
+        "skins": 1,
+        "joints": 6,
+        "primitives": 123,
+        "skinned": true
+      }
+    },
+    {
+      "id": "tnkd",
+      "bones": 6,
+      "bone_names": [
+        "root",
+        "body",
+        "turret",
+        "gun",
+        "track_L",
+        "track_R"
+      ],
+      "verts": 7410,
+      "dist": {
+        "body": 2363,
+        "track_L": 1600,
+        "track_R": 1494,
+        "turret": 1742,
+        "gun": 211
+      },
+      "glb": {
+        "skins": 1,
+        "joints": 6,
+        "primitives": 54,
+        "skinned": true
+      }
+    },
+    {
+      "id": "ttnk",
+      "bones": 6,
+      "bone_names": [
+        "root",
+        "body",
+        "turret",
+        "gun",
+        "track_L",
+        "track_R"
+      ],
+      "verts": 5455,
+      "dist": {
+        "track_R": 735,
+        "track_L": 709,
+        "body": 1053,
+        "turret": 2165,
+        "gun": 793
+      },
+      "glb": {
+        "skins": 1,
+        "joints": 6,
+        "primitives": 80,
+        "skinned": true
+      }
+    },
+    {
+      "id": "v3",
+      "bones": 8,
+      "bone_names": [
+        "root",
+        "body",
+        "turret",
+        "gun",
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR"
+      ],
+      "verts": 10485,
+      "dist": {
+        "body": 4899,
+        "turret": 2275,
+        "wheel_RL": 652,
+        "wheel_FL": 697,
+        "wheel_FR": 493,
+        "wheel_RR": 490,
+        "gun": 979
+      },
+      "glb": {
+        "skins": 1,
+        "joints": 8,
+        "primitives": 91,
+        "skinned": true
+      }
+    },
+    {
+      "id": "yhvr",
+      "bones": 2,
+      "bone_names": [
+        "root",
+        "body"
+      ],
+      "verts": 13652,
+      "dist": {
+        "body": 13652
+      },
+      "glb": {
+        "skins": 1,
+        "joints": 2,
+        "primitives": 89,
+        "skinned": true
+      }
+    },
+    {
+      "id": "ytnk",
+      "bones": 6,
+      "bone_names": [
+        "root",
+        "body",
+        "turret",
+        "gun",
+        "track_L",
+        "track_R"
+      ],
+      "verts": 8399,
+      "dist": {
+        "body": 3555,
+        "track_L": 1427,
+        "track_R": 1247,
+        "turret": 1302,
+        "gun": 868
+      },
+      "glb": {
+        "skins": 1,
+        "joints": 6,
+        "primitives": 82,
+        "skinned": true
+      }
+    },
+    {
+      "id": "zep",
+      "bones": 2,
+      "bone_names": [
+        "root",
+        "body"
+      ],
+      "verts": 42490,
+      "dist": {
+        "body": 42490
+      },
+      "glb": {
+        "skins": 1,
+        "joints": 2,
+        "primitives": 167,
+        "skinned": true
+      }
+    }
+  ]
+}

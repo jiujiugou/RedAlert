@@ -1,0 +1,1010 @@
+[
+ {
+  "id": "CAWASH13",
+  "low": "cawash13",
+  "kind": "building",
+  "status": "ok",
+  "note": "",
+  "objects": 1,
+  "tris": 984,
+  "verts": 494,
+  "grid": [
+   16,
+   11
+  ]
+ },
+ {
+  "id": "CAWASH14",
+  "low": "cawash14",
+  "kind": "building",
+  "status": "ok",
+  "note": "",
+  "objects": 1,
+  "tris": 952,
+  "verts": 478,
+  "grid": [
+   16,
+   10
+  ]
+ },
+ {
+  "id": "CAWASH15",
+  "low": "cawash15",
+  "kind": "building",
+  "status": "ok",
+  "note": "",
+  "objects": 1,
+  "tris": 960,
+  "verts": 482,
+  "grid": [
+   16,
+   11
+  ]
+ },
+ {
+  "id": "CAWASH16",
+  "low": "cawash16",
+  "kind": "building",
+  "status": "ok",
+  "note": "",
+  "objects": 1,
+  "tris": 1044,
+  "verts": 524,
+  "grid": [
+   16,
+   12
+  ]
+ },
+ {
+  "id": "CAWASH17",
+  "low": "cawash17",
+  "kind": "building",
+  "status": "ok",
+  "note": "",
+  "objects": 1,
+  "tris": 1068,
+  "verts": 536,
+  "grid": [
+   16,
+   11
+  ]
+ },
+ {
+  "id": "CAWASH18",
+  "low": "cawash18",
+  "kind": "building",
+  "status": "ok",
+  "note": "",
+  "objects": 1,
+  "tris": 916,
+  "verts": 457,
+  "grid": [
+   12,
+   16
+  ]
+ },
+ {
+  "id": "CAWASH19",
+  "low": "cawash19",
+  "kind": "building",
+  "status": "ok",
+  "note": "",
+  "objects": 1,
+  "tris": 984,
+  "verts": 496,
+  "grid": [
+   16,
+   14
+  ]
+ },
+ {
+  "id": "CAWSH12",
+  "low": "cawsh12",
+  "kind": "building",
+  "status": "ok",
+  "note": "",
+  "objects": 1,
+  "tris": 664,
+  "verts": 334,
+  "grid": [
+   9,
+   16
+  ]
+ },
+ {
+  "id": "CAWT01",
+  "low": "cawt01",
+  "kind": "building",
+  "status": "ok",
+  "note": "",
+  "objects": 1,
+  "tris": 996,
+  "verts": 497,
+  "grid": [
+   11,
+   16
+  ]
+ },
+ {
+  "id": "CITY01",
+  "low": "city01",
+  "kind": "building",
+  "status": "ok",
+  "note": "",
+  "objects": 1,
+  "tris": 1260,
+  "verts": 632,
+  "grid": [
+   16,
+   15
+  ]
+ },
+ {
+  "id": "CITY02",
+  "low": "city02",
+  "kind": "building",
+  "status": "ok",
+  "note": "",
+  "objects": 1,
+  "tris": 1292,
+  "verts": 648,
+  "grid": [
+   16,
+   14
+  ]
+ },
+ {
+  "id": "CITY03",
+  "low": "city03",
+  "kind": "building",
+  "status": "ok",
+  "note": "",
+  "objects": 1,
+  "tris": 1152,
+  "verts": 578,
+  "grid": [
+   12,
+   16
+  ]
+ },
+ {
+  "id": "CITY04",
+  "low": "city04",
+  "kind": "building",
+  "status": "ok",
+  "note": "",
+  "objects": 1,
+  "tris": 1160,
+  "verts": 582,
+  "grid": [
+   16,
+   15
+  ]
+ },
+ {
+  "id": "CITY05",
+  "low": "city05",
+  "kind": "building",
+  "status": "ok",
+  "note": "",
+  "objects": 1,
+  "tris": 1032,
+  "verts": 518,
+  "grid": [
+   16,
+   13
+  ]
+ },
+ {
+  "id": "CITY06",
+  "low": "city06",
+  "kind": "building",
+  "status": "ok",
+  "note": "",
+  "objects": 1,
+  "tris": 1296,
+  "verts": 648,
+  "grid": [
+   16,
+   15
+  ]
+ },
+ {
+  "id": "CIV1",
+  "low": "civ1",
+  "kind": "infantry",
+  "status": "ok",
+  "note": "",
+  "objects": 1,
+  "tris": 688,
+  "verts": 346,
+  "grid": [
+   9,
+   16
+  ]
+ },
+ {
+  "id": "CIV2",
+  "low": "civ2",
+  "kind": "infantry",
+  "status": "ok",
+  "note": "",
+  "objects": 1,
+  "tris": 636,
+  "verts": 320,
+  "grid": [
+   8,
+   16
+  ]
+ },
+ {
+  "id": "CIV3",
+  "low": "civ3",
+  "kind": "infantry",
+  "status": "ok",
+  "note": "",
+  "objects": 1,
+  "tris": 636,
+  "verts": 320,
+  "grid": [
+   8,
+   16
+  ]
+ },
+ {
+  "id": "CIVA",
+  "low": "civa",
+  "kind": "infantry",
+  "status": "ok",
+  "note": "",
+  "objects": 1,
+  "tris": 680,
+  "verts": 342,
+  "grid": [
+   9,
+   16
+  ]
+ },
+ {
+  "id": "CIVB",
+  "low": "civb",
+  "kind": "infantry",
+  "status": "ok",
+  "note": "",
+  "objects": 1,
+  "tris": 656,
+  "verts": 328,
+  "grid": [
+   8,
+   16
+  ]
+ },
+ {
+  "id": "CIVBBP",
+  "low": "civbbp",
+  "kind": "infantry",
+  "status": "ok",
+  "note": "",
+  "objects": 1,
+  "tris": 672,
+  "verts": 336,
+  "grid": [
+   9,
+   16
+  ]
+ },
+ {
+  "id": "CIVBF",
+  "low": "civbf",
+  "kind": "infantry",
+  "status": "ok",
+  "note": "",
+  "objects": 1,
+  "tris": 700,
+  "verts": 349,
+  "grid": [
+   9,
+   16
+  ]
+ },
+ {
+  "id": "CIVBFM",
+  "low": "civbfm",
+  "kind": "infantry",
+  "status": "ok",
+  "note": "",
+  "objects": 1,
+  "tris": 776,
+  "verts": 390,
+  "grid": [
+   11,
+   16
+  ]
+ },
+ {
+  "id": "CIVBTM",
+  "low": "civbtm",
+  "kind": "infantry",
+  "status": "ok",
+  "note": "",
+  "objects": 1,
+  "tris": 616,
+  "verts": 307,
+  "grid": [
+   8,
+   16
+  ]
+ },
+ {
+  "id": "CIVC",
+  "low": "civc",
+  "kind": "infantry",
+  "status": "ok",
+  "note": "",
+  "objects": 1,
+  "tris": 656,
+  "verts": 328,
+  "grid": [
+   8,
+   16
+  ]
+ },
+ {
+  "id": "CIVSF",
+  "low": "civsf",
+  "kind": "infantry",
+  "status": "ok",
+  "note": "",
+  "objects": 1,
+  "tris": 624,
+  "verts": 314,
+  "grid": [
+   8,
+   16
+  ]
+ },
+ {
+  "id": "CIVSFM",
+  "low": "civsfm",
+  "kind": "infantry",
+  "status": "ok",
+  "note": "",
+  "objects": 1,
+  "tris": 760,
+  "verts": 380,
+  "grid": [
+   11,
+   16
+  ]
+ },
+ {
+  "id": "CIVSTM",
+  "low": "civstm",
+  "kind": "infantry",
+  "status": "ok",
+  "note": "",
+  "objects": 1,
+  "tris": 636,
+  "verts": 320,
+  "grid": [
+   8,
+   16
+  ]
+ },
+ {
+  "id": "CLNT",
+  "low": "clnt",
+  "kind": "infantry",
+  "status": "ok",
+  "note": "",
+  "objects": 1,
+  "tris": 656,
+  "verts": 328,
+  "grid": [
+   8,
+   16
+  ]
+ },
+ {
+  "id": "COW",
+  "low": "cow",
+  "kind": "infantry",
+  "status": "ok",
+  "note": "",
+  "objects": 1,
+  "tris": 472,
+  "verts": 238,
+  "grid": [
+   5,
+   16
+  ]
+ },
+ {
+  "id": "CTECH",
+  "low": "ctech",
+  "kind": "infantry",
+  "status": "ok",
+  "note": "",
+  "objects": 1,
+  "tris": 636,
+  "verts": 320,
+  "grid": [
+   8,
+   16
+  ]
+ },
+ {
+  "id": "DNOA",
+  "low": "dnoa",
+  "kind": "infantry",
+  "status": "ok",
+  "note": "",
+  "objects": 1,
+  "tris": 392,
+  "verts": 197,
+  "grid": [
+   5,
+   16
+  ]
+ },
+ {
+  "id": "DNOB",
+  "low": "dnob",
+  "kind": "infantry",
+  "status": "ok",
+  "note": "",
+  "objects": 1,
+  "tris": 328,
+  "verts": 168,
+  "grid": [
+   5,
+   16
+  ]
+ },
+ {
+  "id": "DOG",
+  "low": "dog",
+  "kind": "infantry",
+  "status": "ok",
+  "note": "",
+  "objects": 1,
+  "tris": 564,
+  "verts": 284,
+  "grid": [
+   7,
+   16
+  ]
+ },
+ {
+  "id": "EINS",
+  "low": "eins",
+  "kind": "infantry",
+  "status": "ok",
+  "note": "",
+  "objects": 1,
+  "tris": 708,
+  "verts": 356,
+  "grid": [
+   10,
+   16
+  ]
+ },
+ {
+  "id": "GAGATE_A",
+  "low": "gagate_a",
+  "kind": "building",
+  "status": "ok",
+  "note": "",
+  "objects": 1,
+  "tris": 492,
+  "verts": 248,
+  "grid": [
+   16,
+   9
+  ]
+ },
+ {
+  "id": "GALITE",
+  "low": "galite",
+  "kind": "building",
+  "status": "ok",
+  "note": "",
+  "objects": 1,
+  "tris": 788,
+  "verts": 396,
+  "grid": [
+   9,
+   16
+  ]
+ },
+ {
+  "id": "GASAND",
+  "low": "gasand",
+  "kind": "building",
+  "status": "ok",
+  "note": "",
+  "objects": 1,
+  "tris": 808,
+  "verts": 406,
+  "grid": [
+   16,
+   10
+  ]
+ },
+ {
+  "id": "GRENLAMP",
+  "low": "grenlamp",
+  "kind": "building",
+  "status": "ok",
+  "note": "",
+  "objects": 1,
+  "tris": 788,
+  "verts": 396,
+  "grid": [
+   9,
+   16
+  ]
+ },
+ {
+  "id": "INBLULMP",
+  "low": "inblulmp",
+  "kind": "building",
+  "status": "ok",
+  "note": "",
+  "objects": 1,
+  "tris": 920,
+  "verts": 462,
+  "grid": [
+   9,
+   16
+  ]
+ },
+ {
+  "id": "INGALITE",
+  "low": "ingalite",
+  "kind": "building",
+  "status": "ok",
+  "note": "",
+  "objects": 1,
+  "tris": 788,
+  "verts": 396,
+  "grid": [
+   9,
+   16
+  ]
+ },
+ {
+  "id": "INGRNLMP",
+  "low": "ingrnlmp",
+  "kind": "building",
+  "status": "ok",
+  "note": "",
+  "objects": 1,
+  "tris": 920,
+  "verts": 462,
+  "grid": [
+   9,
+   16
+  ]
+ },
+ {
+  "id": "INORANLAMP",
+  "low": "inoranlamp",
+  "kind": "building",
+  "status": "ok",
+  "note": "",
+  "objects": 1,
+  "tris": 788,
+  "verts": 396,
+  "grid": [
+   9,
+   16
+  ]
+ },
+ {
+  "id": "INPURPLAMP",
+  "low": "inpurplamp",
+  "kind": "building",
+  "status": "ok",
+  "note": "",
+  "objects": 1,
+  "tris": 788,
+  "verts": 396,
+  "grid": [
+   9,
+   16
+  ]
+ },
+ {
+  "id": "INREDLMP",
+  "low": "inredlmp",
+  "kind": "building",
+  "status": "ok",
+  "note": "",
+  "objects": 1,
+  "tris": 920,
+  "verts": 462,
+  "grid": [
+   9,
+   16
+  ]
+ },
+ {
+  "id": "INYELWLAMP",
+  "low": "inyelwlamp",
+  "kind": "building",
+  "status": "ok",
+  "note": "",
+  "objects": 1,
+  "tris": 788,
+  "verts": 396,
+  "grid": [
+   9,
+   16
+  ]
+ },
+ {
+  "id": "JOSH",
+  "low": "josh",
+  "kind": "infantry",
+  "status": "ok",
+  "note": "",
+  "objects": 1,
+  "tris": 676,
+  "verts": 340,
+  "grid": [
+   9,
+   16
+  ]
+ },
+ {
+  "id": "MAYAN",
+  "low": "mayan",
+  "kind": "building",
+  "status": "ok",
+  "note": "",
+  "objects": 1,
+  "tris": 816,
+  "verts": 410,
+  "grid": [
+   10,
+   16
+  ]
+ },
+ {
+  "id": "MUMY",
+  "low": "mumy",
+  "kind": "infantry",
+  "status": "ok",
+  "note": "",
+  "objects": 1,
+  "tris": 688,
+  "verts": 344,
+  "grid": [
+   8,
+   16
+  ]
+ },
+ {
+  "id": "NAPSYA",
+  "low": "napsya",
+  "kind": "building",
+  "status": "ok",
+  "note": "",
+  "objects": 1,
+  "tris": 904,
+  "verts": 454,
+  "grid": [
+   11,
+   16
+  ]
+ },
+ {
+  "id": "NEGLAMP",
+  "low": "neglamp",
+  "kind": "building",
+  "status": "ok",
+  "note": "",
+  "objects": 1,
+  "tris": 788,
+  "verts": 396,
+  "grid": [
+   9,
+   16
+  ]
+ },
+ {
+  "id": "NEGRED",
+  "low": "negred",
+  "kind": "building",
+  "status": "ok",
+  "note": "",
+  "objects": 1,
+  "tris": 920,
+  "verts": 462,
+  "grid": [
+   9,
+   16
+  ]
+ },
+ {
+  "id": "POLARB",
+  "low": "polarb",
+  "kind": "infantry",
+  "status": "ok",
+  "note": "",
+  "objects": 1,
+  "tris": 736,
+  "verts": 369,
+  "grid": [
+   10,
+   16
+  ]
+ },
+ {
+  "id": "PRES",
+  "low": "pres",
+  "kind": "infantry",
+  "status": "ok",
+  "note": "",
+  "objects": 1,
+  "tris": 640,
+  "verts": 322,
+  "grid": [
+   8,
+   16
+  ]
+ },
+ {
+  "id": "PURPLAMP",
+  "low": "purplamp",
+  "kind": "building",
+  "status": "ok",
+  "note": "",
+  "objects": 1,
+  "tris": 788,
+  "verts": 396,
+  "grid": [
+   9,
+   16
+  ]
+ },
+ {
+  "id": "REDLAMP",
+  "low": "redlamp",
+  "kind": "building",
+  "status": "ok",
+  "note": "",
+  "objects": 1,
+  "tris": 788,
+  "verts": 396,
+  "grid": [
+   9,
+   16
+  ]
+ },
+ {
+  "id": "RMNV",
+  "low": "rmnv",
+  "kind": "infantry",
+  "status": "ok",
+  "note": "",
+  "objects": 1,
+  "tris": 856,
+  "verts": 430,
+  "grid": [
+   12,
+   16
+  ]
+ },
+ {
+  "id": "SNODAYLAMP",
+  "low": "snodaylamp",
+  "kind": "building",
+  "status": "ok",
+  "note": "",
+  "objects": 1,
+  "tris": 788,
+  "verts": 396,
+  "grid": [
+   9,
+   16
+  ]
+ },
+ {
+  "id": "SNODUSLAMP",
+  "low": "snoduslamp",
+  "kind": "building",
+  "status": "ok",
+  "note": "",
+  "objects": 1,
+  "tris": 788,
+  "verts": 396,
+  "grid": [
+   9,
+   16
+  ]
+ },
+ {
+  "id": "SNOMORLAMP",
+  "low": "snomorlamp",
+  "kind": "building",
+  "status": "ok",
+  "note": "",
+  "objects": 1,
+  "tris": 788,
+  "verts": 396,
+  "grid": [
+   9,
+   16
+  ]
+ },
+ {
+  "id": "SNONITLAMP",
+  "low": "snonitlamp",
+  "kind": "building",
+  "status": "ok",
+  "note": "",
+  "objects": 1,
+  "tris": 788,
+  "verts": 396,
+  "grid": [
+   9,
+   16
+  ]
+ },
+ {
+  "id": "STLN",
+  "low": "stln",
+  "kind": "infantry",
+  "status": "ok",
+  "note": "",
+  "objects": 1,
+  "tris": 760,
+  "verts": 380,
+  "grid": [
+   10,
+   16
+  ]
+ },
+ {
+  "id": "TEMDAYLAMP",
+  "low": "temdaylamp",
+  "kind": "building",
+  "status": "ok",
+  "note": "",
+  "objects": 1,
+  "tris": 788,
+  "verts": 396,
+  "grid": [
+   9,
+   16
+  ]
+ },
+ {
+  "id": "TEMDUSLAMP",
+  "low": "temduslamp",
+  "kind": "building",
+  "status": "ok",
+  "note": "",
+  "objects": 1,
+  "tris": 788,
+  "verts": 396,
+  "grid": [
+   9,
+   16
+  ]
+ },
+ {
+  "id": "TEMMORLAMP",
+  "low": "temmorlamp",
+  "kind": "building",
+  "status": "ok",
+  "note": "",
+  "objects": 1,
+  "tris": 788,
+  "verts": 396,
+  "grid": [
+   9,
+   16
+  ]
+ },
+ {
+  "id": "TEMNITLAMP",
+  "low": "temnitlamp",
+  "kind": "building",
+  "status": "ok",
+  "note": "",
+  "objects": 1,
+  "tris": 788,
+  "verts": 396,
+  "grid": [
+   9,
+   16
+  ]
+ },
+ {
+  "id": "TSTLAMP",
+  "low": "tstlamp",
+  "kind": "building",
+  "status": "ok",
+  "note": "",
+  "objects": 1,
+  "tris": 788,
+  "verts": 396,
+  "grid": [
+   9,
+   16
+  ]
+ },
+ {
+  "id": "WWLF",
+  "low": "wwlf",
+  "kind": "infantry",
+  "status": "ok",
+  "note": "",
+  "objects": 1,
+  "tris": 688,
+  "verts": 344,
+  "grid": [
+   8,
+   16
+  ]
+ },
+ {
+  "id": "YADOG",
+  "low": "yadog",
+  "kind": "infantry",
+  "status": "ok",
+  "note": "",
+  "objects": 1,
+  "tris": 564,
+  "verts": 284,
+  "grid": [
+   7,
+   16
+  ]
+ },
+ {
+  "id": "YAPPPT",
+  "low": "yapppt",
+  "kind": "building",
+  "status": "ok",
+  "note": "",
+  "objects": 1,
+  "tris": 1240,
+  "verts": 622,
+  "grid": [
+   16,
+   14
+  ]
+ },
+ {
+  "id": "YDOG",
+  "low": "ydog",
+  "kind": "infantry",
+  "status": "ok",
+  "note": "",
+  "objects": 1,
+  "tris": 564,
+  "verts": 284,
+  "grid": [
+   7,
+   16
+  ]
+ },
+ {
+  "id": "YELWLAMP",
+  "low": "yelwlamp",
+  "kind": "building",
+  "status": "ok",
+  "note": "",
+  "objects": 1,
+  "tris": 788,
+  "verts": 396,
+  "grid": [
+   9,
+   16
+  ]
+ }
+]

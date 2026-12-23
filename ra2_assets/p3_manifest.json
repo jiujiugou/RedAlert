@@ -1,0 +1,6183 @@
+{
+ "count": 342,
+ "items": [
+  {
+   "id": "ADOG",
+   "kind": "infantry",
+   "display_name": "警犬",
+   "internal_name": "Allied Attack Dog",
+   "preview": {
+    "format": "shp",
+    "supports_facing": true,
+    "frame_count": 172
+   },
+   "thumbs": [
+    "previews/entities/ADOG/thumbnail/0/0.webp",
+    "previews/entities/ADOG/thumbnail/1/0.webp",
+    "previews/entities/ADOG/thumbnail/2/0.webp",
+    "previews/entities/ADOG/thumbnail/3/0.webp"
+   ],
+   "frames": [
+    "previews/entities/ADOG/frame/0/0.webp",
+    "previews/entities/ADOG/frame/1/0.webp",
+    "previews/entities/ADOG/frame/2/0.webp",
+    "previews/entities/ADOG/frame/3/0.webp",
+    "previews/entities/ADOG/frame/4/0.webp",
+    "previews/entities/ADOG/frame/5/0.webp"
+   ]
+  },
+  {
+   "id": "ALL",
+   "kind": "infantry",
+   "display_name": "鳄鱼",
+   "internal_name": "Animal Alligator",
+   "preview": {
+    "format": "shp",
+    "supports_facing": true,
+    "frame_count": 164
+   },
+   "thumbs": [
+    "previews/entities/ALL/thumbnail/0/0.webp",
+    "previews/entities/ALL/thumbnail/1/0.webp",
+    "previews/entities/ALL/thumbnail/2/0.webp",
+    "previews/entities/ALL/thumbnail/3/0.webp"
+   ],
+   "frames": [
+    "previews/entities/ALL/frame/0/0.webp",
+    "previews/entities/ALL/frame/1/0.webp",
+    "previews/entities/ALL/frame/2/0.webp",
+    "previews/entities/ALL/frame/3/0.webp",
+    "previews/entities/ALL/frame/4/0.webp",
+    "previews/entities/ALL/frame/5/0.webp"
+   ]
+  },
+  {
+   "id": "AMMOCRAT",
+   "kind": "building",
+   "display_name": "弹药箱",
+   "internal_name": "Ammo Crates",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 3
+   },
+   "thumbs": [
+    "previews/entities/AMMOCRAT/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/AMMOCRAT/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "ARND",
+   "kind": "infantry",
+   "display_name": "英雄",
+   "internal_name": "Hero",
+   "preview": {
+    "format": "shp",
+    "supports_facing": true,
+    "frame_count": 292
+   },
+   "thumbs": [
+    "previews/entities/ARND/thumbnail/0/0.webp",
+    "previews/entities/ARND/thumbnail/1/0.webp",
+    "previews/entities/ARND/thumbnail/2/0.webp",
+    "previews/entities/ARND/thumbnail/3/0.webp"
+   ],
+   "frames": [
+    "previews/entities/ARND/frame/0/0.webp",
+    "previews/entities/ARND/frame/1/0.webp",
+    "previews/entities/ARND/frame/2/0.webp",
+    "previews/entities/ARND/frame/3/0.webp",
+    "previews/entities/ARND/frame/4/0.webp",
+    "previews/entities/ARND/frame/5/0.webp"
+   ]
+  },
+  {
+   "id": "BLUELAMP",
+   "kind": "building",
+   "display_name": "Blue Light Post",
+   "internal_name": "Blue Light Post",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 2
+   },
+   "thumbs": [
+    "previews/entities/BLUELAMP/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/BLUELAMP/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAARMY01",
+   "kind": "building",
+   "display_name": "军队营帐",
+   "internal_name": "Army Tent",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 3
+   },
+   "thumbs": [
+    "previews/entities/CAARMY01/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAARMY01/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAARMY02",
+   "kind": "building",
+   "display_name": "军队营帐",
+   "internal_name": "Army Tent",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 3
+   },
+   "thumbs": [
+    "previews/entities/CAARMY02/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAARMY02/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAARMY03",
+   "kind": "building",
+   "display_name": "军队营帐",
+   "internal_name": "Army Tent",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 3
+   },
+   "thumbs": [
+    "previews/entities/CAARMY03/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAARMY03/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAARMY04",
+   "kind": "building",
+   "display_name": "军队营帐",
+   "internal_name": "Army Tent",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 3
+   },
+   "thumbs": [
+    "previews/entities/CAARMY04/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAARMY04/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CABARN02",
+   "kind": "building",
+   "display_name": "谷仓",
+   "internal_name": "Farm Barn 02",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CABARN02/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CABARN02/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CABARR01",
+   "kind": "building",
+   "display_name": "拒马",
+   "internal_name": "Barricade 01",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 2
+   },
+   "thumbs": [
+    "previews/entities/CABARR01/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CABARR01/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CABARR02",
+   "kind": "building",
+   "display_name": "拒马",
+   "internal_name": "Barricade 02",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 2
+   },
+   "thumbs": [
+    "previews/entities/CABARR02/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CABARR02/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CABHUT",
+   "kind": "building",
+   "display_name": "桥梁维修小屋",
+   "internal_name": "Bridge repair hut",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 3
+   },
+   "thumbs": [
+    "previews/entities/CABHUT/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CABHUT/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CABUNK01",
+   "kind": "building",
+   "display_name": "燃料库",
+   "internal_name": "Concrete Bunker 01",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CABUNK01/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CABUNK01/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CABUNK02",
+   "kind": "building",
+   "display_name": "燃料库",
+   "internal_name": "Concrete Bunker 02",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CABUNK02/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CABUNK02/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CABUNK03",
+   "kind": "building",
+   "display_name": "燃料库",
+   "internal_name": "Concrete Bunker 03",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CABUNK03/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CABUNK03/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CABUNK04",
+   "kind": "building",
+   "display_name": "燃料库",
+   "internal_name": "Concrete Bunker 04",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CABUNK04/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CABUNK04/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CACHIG01",
+   "kind": "building",
+   "display_name": "建筑物",
+   "internal_name": "Chigo Brick Building",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CACHIG01/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CACHIG01/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CACHIG02",
+   "kind": "building",
+   "display_name": "建筑物　",
+   "internal_name": "Chigo Brick Building var2",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CACHIG02/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CACHIG02/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CACHIG03",
+   "kind": "building",
+   "display_name": "建筑物",
+   "internal_name": "Chigo Office Building",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CACHIG03/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CACHIG03/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CACHIG05",
+   "kind": "building",
+   "display_name": "席尔斯大楼",
+   "internal_name": "Chicago Sears Tower",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CACHIG05/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CACHIG05/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CACITY01",
+   "kind": "building",
+   "display_name": "建筑物",
+   "internal_name": "ZZZ Building",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 3
+   },
+   "thumbs": [
+    "previews/entities/CACITY01/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CACITY01/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CACITY02",
+   "kind": "building",
+   "display_name": "建筑物",
+   "internal_name": "ZZZ Building",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 3
+   },
+   "thumbs": [
+    "previews/entities/CACITY02/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CACITY02/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CACITY03",
+   "kind": "building",
+   "display_name": "建筑物",
+   "internal_name": "ZZZ Building",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 3
+   },
+   "thumbs": [
+    "previews/entities/CACITY03/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CACITY03/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CACITY04",
+   "kind": "building",
+   "display_name": "建筑物",
+   "internal_name": "ZZZ Building",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 3
+   },
+   "thumbs": [
+    "previews/entities/CACITY04/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CACITY04/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CACOLO01",
+   "kind": "building",
+   "display_name": "空军学院礼拜堂",
+   "internal_name": "Air Force Academy Chapel Colorado",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CACOLO01/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CACOLO01/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CACUFGL",
+   "kind": "building",
+   "display_name": "古巴国旗",
+   "internal_name": "Flag Cuba Left",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 3
+   },
+   "thumbs": [
+    "previews/entities/CACUFGL/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CACUFGL/effects/69e01de8-b6f1-5cfd-86c5-a927275d7b08/unit/0/0-shadow-16.webp",
+    "previews/entities/CACUFGL/effects/69e01de8-b6f1-5cfd-86c5-a927275d7b08/unit/0/0-shadow-none.webp",
+    "previews/entities/CACUFGL/effects/69e01de8-b6f1-5cfd-86c5-a927275d7b08/unit/0/1-shadow-17.webp",
+    "previews/entities/CACUFGL/effects/69e01de8-b6f1-5cfd-86c5-a927275d7b08/unit/0/10-shadow-26.webp",
+    "previews/entities/CACUFGL/effects/69e01de8-b6f1-5cfd-86c5-a927275d7b08/unit/0/11-shadow-27.webp",
+    "previews/entities/CACUFGL/effects/69e01de8-b6f1-5cfd-86c5-a927275d7b08/unit/0/12-shadow-28.webp"
+   ]
+  },
+  {
+   "id": "CAEAST02",
+   "kind": "building",
+   "display_name": "尤里雕像",
+   "internal_name": "Yuri Bust",
+   "preview": {
+    "format": "shp",
+    "supports_facing": true,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CAEAST02/thumbnail/0/0.webp",
+    "previews/entities/CAEAST02/thumbnail/1/0.webp",
+    "previews/entities/CAEAST02/thumbnail/2/0.webp",
+    "previews/entities/CAEAST02/thumbnail/3/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAEAST02/frame/0/0.webp",
+    "previews/entities/CAEAST02/frame/1/0.webp",
+    "previews/entities/CAEAST02/frame/2/0.webp",
+    "previews/entities/CAEAST02/frame/3/0.webp",
+    "previews/entities/CAEAST02/frame/4/0.webp",
+    "previews/entities/CAEAST02/frame/5/0.webp"
+   ]
+  },
+  {
+   "id": "CAEGYP01",
+   "kind": "building",
+   "display_name": "金字塔",
+   "internal_name": "Egypt Great Pyramid 1",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CAEGYP01/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAEGYP01/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAEGYP02",
+   "kind": "building",
+   "display_name": "金字塔",
+   "internal_name": "Egypt Small Pyramid",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CAEGYP02/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAEGYP02/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAEGYP03",
+   "kind": "building",
+   "display_name": "人面狮身像",
+   "internal_name": "Egypt Sphinx",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CAEGYP03/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAEGYP03/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAEUR04",
+   "kind": "building",
+   "display_name": "建筑物",
+   "internal_name": "Euro Building 04",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CAEUR04/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAEUR04/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAEUR1",
+   "kind": "building",
+   "display_name": "小屋",
+   "internal_name": "Euro Cottage A",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CAEUR1/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAEUR1/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAEUR2",
+   "kind": "building",
+   "display_name": "小屋",
+   "internal_name": "Euro Cottage B",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CAEUR2/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAEUR2/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAEURO05",
+   "kind": "building",
+   "display_name": "雕像",
+   "internal_name": "Statue",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 3
+   },
+   "thumbs": [
+    "previews/entities/CAEURO05/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAEURO05/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAFARM01",
+   "kind": "building",
+   "display_name": "农庄",
+   "internal_name": "Farm",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 3
+   },
+   "thumbs": [
+    "previews/entities/CAFARM01/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAFARM01/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAFARM02",
+   "kind": "building",
+   "display_name": "农庄贮槽",
+   "internal_name": "Farm Silo",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CAFARM02/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAFARM02/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAFARM06",
+   "kind": "building",
+   "display_name": "灯塔",
+   "internal_name": "Lighthouse",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CAFARM06/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAFARM06/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAFNCB",
+   "kind": "building",
+   "display_name": "Fence Black",
+   "internal_name": "Fence Black",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 32
+   },
+   "thumbs": [
+    "previews/entities/CAFNCB/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAFNCB/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAFNCP",
+   "kind": "building",
+   "display_name": "Fence Prison Camp",
+   "internal_name": "Fence Prison Camp",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 32
+   },
+   "thumbs": [
+    "previews/entities/CAFNCP/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAFNCP/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAFNCW",
+   "kind": "building",
+   "display_name": "Fence White",
+   "internal_name": "Fence White",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 32
+   },
+   "thumbs": [
+    "previews/entities/CAFNCW/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAFNCW/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAFRFGL",
+   "kind": "building",
+   "display_name": "法国国旗",
+   "internal_name": "Flag French Left",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 3
+   },
+   "thumbs": [
+    "previews/entities/CAFRFGL/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAFRFGL/effects/9e9c6649-52ac-503c-8032-c13bad6a47c0/unit/0/0-shadow-16.webp",
+    "previews/entities/CAFRFGL/effects/9e9c6649-52ac-503c-8032-c13bad6a47c0/unit/0/0-shadow-none.webp",
+    "previews/entities/CAFRFGL/effects/9e9c6649-52ac-503c-8032-c13bad6a47c0/unit/0/1-shadow-17.webp",
+    "previews/entities/CAFRFGL/effects/9e9c6649-52ac-503c-8032-c13bad6a47c0/unit/0/10-shadow-26.webp",
+    "previews/entities/CAFRFGL/effects/9e9c6649-52ac-503c-8032-c13bad6a47c0/unit/0/11-shadow-27.webp",
+    "previews/entities/CAFRFGL/effects/9e9c6649-52ac-503c-8032-c13bad6a47c0/unit/0/12-shadow-28.webp"
+   ]
+  },
+  {
+   "id": "CAFRMA",
+   "kind": "building",
+   "display_name": "农舍",
+   "internal_name": "Farmhouse",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 3
+   },
+   "thumbs": [
+    "previews/entities/CAFRMA/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAFRMA/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAFRMB",
+   "kind": "building",
+   "display_name": "移动式厕所",
+   "internal_name": "Farm Outhouse",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 3
+   },
+   "thumbs": [
+    "previews/entities/CAFRMB/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAFRMB/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAGARD01",
+   "kind": "building",
+   "display_name": "警卫哨",
+   "internal_name": "Guard Shack",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 3
+   },
+   "thumbs": [
+    "previews/entities/CAGARD01/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAGARD01/effects/852ff643-0817-5fe4-a34f-80f1d3152aa6/unit/0/0-shadow-9.webp",
+    "previews/entities/CAGARD01/effects/852ff643-0817-5fe4-a34f-80f1d3152aa6/unit/0/0-shadow-none.webp",
+    "previews/entities/CAGARD01/effects/852ff643-0817-5fe4-a34f-80f1d3152aa6/unit/0/1-shadow-10.webp",
+    "previews/entities/CAGARD01/effects/852ff643-0817-5fe4-a34f-80f1d3152aa6/unit/0/2-shadow-11.webp",
+    "previews/entities/CAGARD01/effects/852ff643-0817-5fe4-a34f-80f1d3152aa6/unit/0/3-shadow-12.webp",
+    "previews/entities/CAGARD01/effects/852ff643-0817-5fe4-a34f-80f1d3152aa6/unit/0/4-shadow-13.webp"
+   ]
+  },
+  {
+   "id": "CAGAS01",
+   "kind": "building",
+   "display_name": "加油站",
+   "internal_name": "Gas Station",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CAGAS01/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAGAS01/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAGEFGL",
+   "kind": "building",
+   "display_name": "德国国旗",
+   "internal_name": "Flag Germany Left",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 3
+   },
+   "thumbs": [
+    "previews/entities/CAGEFGL/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAGEFGL/effects/b1277dc4-2242-50a1-b0a8-21d36e63302e/unit/0/0-shadow-16.webp",
+    "previews/entities/CAGEFGL/effects/b1277dc4-2242-50a1-b0a8-21d36e63302e/unit/0/0-shadow-none.webp",
+    "previews/entities/CAGEFGL/effects/b1277dc4-2242-50a1-b0a8-21d36e63302e/unit/0/1-shadow-17.webp",
+    "previews/entities/CAGEFGL/effects/b1277dc4-2242-50a1-b0a8-21d36e63302e/unit/0/10-shadow-26.webp",
+    "previews/entities/CAGEFGL/effects/b1277dc4-2242-50a1-b0a8-21d36e63302e/unit/0/11-shadow-27.webp",
+    "previews/entities/CAGEFGL/effects/b1277dc4-2242-50a1-b0a8-21d36e63302e/unit/0/12-shadow-28.webp"
+   ]
+  },
+  {
+   "id": "CAHSE01",
+   "kind": "building",
+   "display_name": "房屋",
+   "internal_name": "American House 01",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CAHSE01/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAHSE01/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAHSE02",
+   "kind": "building",
+   "display_name": "房屋",
+   "internal_name": "American House 02",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CAHSE02/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAHSE02/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAHSE03",
+   "kind": "building",
+   "display_name": "房屋　",
+   "internal_name": "American House 03",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CAHSE03/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAHSE03/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAHSE04",
+   "kind": "building",
+   "display_name": "房屋",
+   "internal_name": "American House 04",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CAHSE04/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAHSE04/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAHSE05",
+   "kind": "building",
+   "display_name": "货柜屋",
+   "internal_name": "American Mobile Home A",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CAHSE05/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAHSE05/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAHSE06",
+   "kind": "building",
+   "display_name": "货柜屋",
+   "internal_name": "American Mobile Home B",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CAHSE06/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAHSE06/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAHSE07",
+   "kind": "building",
+   "display_name": "房屋",
+   "internal_name": "American House 07",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CAHSE07/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAHSE07/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAIND01",
+   "kind": "building",
+   "display_name": "工厂",
+   "internal_name": "Industrial building",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CAIND01/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAIND01/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAKRMW",
+   "kind": "building",
+   "display_name": "Kremlen Walls",
+   "internal_name": "Kremlen Walls",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 48
+   },
+   "thumbs": [
+    "previews/entities/CAKRMW/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAKRMW/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CALA01",
+   "kind": "building",
+   "display_name": "建筑物",
+   "internal_name": "LA Keegan Produce",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CALA01/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CALA01/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CALA03",
+   "kind": "building",
+   "display_name": "好莱坞标志",
+   "internal_name": "LA Hwood Sign 1of2",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CALA03/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CALA03/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CALA04",
+   "kind": "building",
+   "display_name": "好莱坞剧场",
+   "internal_name": "LA Hollywood Bowl",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CALA04/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CALA04/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CALA05",
+   "kind": "building",
+   "display_name": "洛杉矶",
+   "internal_name": "LA LAX",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CALA05/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CALA05/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CALA07",
+   "kind": "building",
+   "display_name": "电影院",
+   "internal_name": "LA Movie Theater",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CALA07/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CALA07/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CALA08",
+   "kind": "building",
+   "display_name": "汽车代理商",
+   "internal_name": "LA Car Dealership",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CALA08/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CALA08/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CALA09",
+   "kind": "building",
+   "display_name": "便利商店",
+   "internal_name": "LA Circle S",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CALA09/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CALA09/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CALA10",
+   "kind": "building",
+   "display_name": "看板",
+   "internal_name": "LA Billboard",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CALA10/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CALA10/effects/e13d44f2-ab62-5b67-9312-8c0f0d565b67/unit/0/0-shadow-45.webp",
+    "previews/entities/CALA10/effects/e13d44f2-ab62-5b67-9312-8c0f0d565b67/unit/0/0-shadow-none.webp",
+    "previews/entities/CALA10/effects/e13d44f2-ab62-5b67-9312-8c0f0d565b67/unit/0/1-shadow-46.webp",
+    "previews/entities/CALA10/effects/e13d44f2-ab62-5b67-9312-8c0f0d565b67/unit/0/10-shadow-55.webp",
+    "previews/entities/CALA10/effects/e13d44f2-ab62-5b67-9312-8c0f0d565b67/unit/0/11-shadow-56.webp",
+    "previews/entities/CALA10/effects/e13d44f2-ab62-5b67-9312-8c0f0d565b67/unit/0/12-shadow-57.webp"
+   ]
+  },
+  {
+   "id": "CALA11",
+   "kind": "building",
+   "display_name": "好莱坞剧场",
+   "internal_name": "LA HBowl Seats 1of2",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CALA11/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CALA11/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CALA12",
+   "kind": "building",
+   "display_name": "好莱坞剧场",
+   "internal_name": "LA HBowl Seats 2of2",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CALA12/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CALA12/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CALA13",
+   "kind": "building",
+   "display_name": "好莱坞标志",
+   "internal_name": "LA Hwood Sign 2of2",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CALA13/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CALA13/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CALA14",
+   "kind": "building",
+   "display_name": "小型购物中心",
+   "internal_name": "LA Mini Mall 02",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CALA14/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CALA14/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CALA15",
+   "kind": "building",
+   "display_name": "小型购物中心",
+   "internal_name": "LA Mini Mall 03",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CALA15/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CALA15/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CALAB",
+   "kind": "building",
+   "display_name": "爱因斯坦实验室",
+   "internal_name": "Einstein's Lab",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CALAB/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CALAB/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CALBFGL",
+   "kind": "building",
+   "display_name": "利比亚国旗",
+   "internal_name": "Flag Lybia Left",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 3
+   },
+   "thumbs": [
+    "previews/entities/CALBFGL/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CALBFGL/effects/f7bbc394-b0c9-5b15-befc-35b5c9364cca/unit/0/0-shadow-16.webp",
+    "previews/entities/CALBFGL/effects/f7bbc394-b0c9-5b15-befc-35b5c9364cca/unit/0/0-shadow-none.webp",
+    "previews/entities/CALBFGL/effects/f7bbc394-b0c9-5b15-befc-35b5c9364cca/unit/0/1-shadow-17.webp",
+    "previews/entities/CALBFGL/effects/f7bbc394-b0c9-5b15-befc-35b5c9364cca/unit/0/10-shadow-26.webp",
+    "previews/entities/CALBFGL/effects/f7bbc394-b0c9-5b15-befc-35b5c9364cca/unit/0/11-shadow-27.webp",
+    "previews/entities/CALBFGL/effects/f7bbc394-b0c9-5b15-befc-35b5c9364cca/unit/0/12-shadow-28.webp"
+   ]
+  },
+  {
+   "id": "CALIT01E",
+   "kind": "building",
+   "display_name": "照明设施",
+   "internal_name": "Light",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 1
+   },
+   "thumbs": [
+    "previews/entities/CALIT01E/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CALIT01E/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CALIT01N",
+   "kind": "building",
+   "display_name": "照明设施",
+   "internal_name": "Light",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 1
+   },
+   "thumbs": [
+    "previews/entities/CALIT01N/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CALIT01N/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CALIT01S",
+   "kind": "building",
+   "display_name": "照明设施",
+   "internal_name": "Light",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 1
+   },
+   "thumbs": [
+    "previews/entities/CALIT01S/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CALIT01S/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CALIT01W",
+   "kind": "building",
+   "display_name": "照明设施",
+   "internal_name": "Light",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 1
+   },
+   "thumbs": [
+    "previews/entities/CALIT01W/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CALIT01W/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CALIT02L",
+   "kind": "building",
+   "display_name": "Light2L",
+   "internal_name": "Light2L",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 1
+   },
+   "thumbs": [
+    "previews/entities/CALIT02L/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CALIT02L/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CALIT02R",
+   "kind": "building",
+   "display_name": "Light2R",
+   "internal_name": "Light2R",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 1
+   },
+   "thumbs": [
+    "previews/entities/CALIT02R/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CALIT02R/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CALIT03E",
+   "kind": "building",
+   "display_name": "Light3E",
+   "internal_name": "Light3E",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 1
+   },
+   "thumbs": [
+    "previews/entities/CALIT03E/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CALIT03E/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CALIT03N",
+   "kind": "building",
+   "display_name": "Light3N",
+   "internal_name": "Light3N",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 1
+   },
+   "thumbs": [
+    "previews/entities/CALIT03N/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CALIT03N/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CALIT03S",
+   "kind": "building",
+   "display_name": "Light3S",
+   "internal_name": "Light3S",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 1
+   },
+   "thumbs": [
+    "previews/entities/CALIT03S/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CALIT03S/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CALIT03W",
+   "kind": "building",
+   "display_name": "Light3W",
+   "internal_name": "Light3W",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 1
+   },
+   "thumbs": [
+    "previews/entities/CALIT03W/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CALIT03W/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CALOND01",
+   "kind": "building",
+   "display_name": "建筑物",
+   "internal_name": "London Victorian Home 1",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CALOND01/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CALOND01/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CALOND03",
+   "kind": "building",
+   "display_name": "建筑物",
+   "internal_name": "London Pub",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CALOND03/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CALOND03/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CALOND04",
+   "kind": "building",
+   "display_name": "英国国会",
+   "internal_name": "LONDON PARLAIMENT",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CALOND04/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CALOND04/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CALOND05",
+   "kind": "building",
+   "display_name": "大笨钟",
+   "internal_name": "LONDON BIG BEN",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CALOND05/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CALOND05/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CALOND06",
+   "kind": "building",
+   "display_name": "伦敦塔",
+   "internal_name": "LONDON TOWER",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CALOND06/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CALOND06/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CALUNR01",
+   "kind": "building",
+   "display_name": "登月小艇",
+   "internal_name": "Lunar Lander",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 3
+   },
+   "thumbs": [
+    "previews/entities/CALUNR01/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CALUNR01/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CALUNR02",
+   "kind": "building",
+   "display_name": "美国国旗",
+   "internal_name": "Lunar Flag",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 3
+   },
+   "thumbs": [
+    "previews/entities/CALUNR02/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CALUNR02/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAMEX01",
+   "kind": "building",
+   "display_name": "马雅金字塔",
+   "internal_name": "Mayan Prism Pyramid",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CAMEX01/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAMEX01/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAMEX02",
+   "kind": "building",
+   "display_name": "马雅遗迹",
+   "internal_name": "Mayan Castillo",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CAMEX02/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAMEX02/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAMEX03",
+   "kind": "building",
+   "display_name": "马雅遗迹",
+   "internal_name": "Mayan Minor Temple",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CAMEX03/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAMEX03/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAMEX04",
+   "kind": "building",
+   "display_name": "马雅神殿",
+   "internal_name": "Mayan Large Temple",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CAMEX04/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAMEX04/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAMEX05",
+   "kind": "building",
+   "display_name": "马雅遗迹",
+   "internal_name": "Mayan Platfrom",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CAMEX05/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAMEX05/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAMIAM01",
+   "kind": "building",
+   "display_name": "饭店",
+   "internal_name": "Miami Hotel 01",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CAMIAM01/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAMIAM01/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAMIAM02",
+   "kind": "building",
+   "display_name": "饭店",
+   "internal_name": "Miami Hotel 02",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CAMIAM02/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAMIAM02/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAMIAM03",
+   "kind": "building",
+   "display_name": "饭店",
+   "internal_name": "Miami Hotel 03",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CAMIAM03/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAMIAM03/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAMIAM04",
+   "kind": "building",
+   "display_name": "救生员休息亭",
+   "internal_name": "Lifeguard Hut",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 3
+   },
+   "thumbs": [
+    "previews/entities/CAMIAM04/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAMIAM04/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAMIAM05",
+   "kind": "building",
+   "display_name": "饭店",
+   "internal_name": "Miami Hotel 05",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CAMIAM05/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAMIAM05/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAMIAM06",
+   "kind": "building",
+   "display_name": "饭店",
+   "internal_name": "Miami Hotel 06",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CAMIAM06/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAMIAM06/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAMIAM07",
+   "kind": "building",
+   "display_name": "饭店",
+   "internal_name": "Miami Hotel 07",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CAMIAM07/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAMIAM07/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAMIAM08",
+   "kind": "building",
+   "display_name": "亚历桑那纪念馆",
+   "internal_name": "Arizona Memorial",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CAMIAM08/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAMIAM08/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAMISC01",
+   "kind": "building",
+   "display_name": "油桶",
+   "internal_name": "Barrels",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 3
+   },
+   "thumbs": [
+    "previews/entities/CAMISC01/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAMISC01/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAMISC02",
+   "kind": "building",
+   "display_name": "油桶",
+   "internal_name": "Barrel",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 3
+   },
+   "thumbs": [
+    "previews/entities/CAMISC02/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAMISC02/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAMISC03",
+   "kind": "building",
+   "display_name": "子母垃圾车",
+   "internal_name": "Dumpster",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 3
+   },
+   "thumbs": [
+    "previews/entities/CAMISC03/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAMISC03/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAMISC04",
+   "kind": "building",
+   "display_name": "邮筒",
+   "internal_name": "Mail Box",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 3
+   },
+   "thumbs": [
+    "previews/entities/CAMISC04/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAMISC04/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAMISC05",
+   "kind": "building",
+   "display_name": "水管",
+   "internal_name": "Construction Pipes",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 2
+   },
+   "thumbs": [
+    "previews/entities/CAMISC05/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAMISC05/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAMISC06",
+   "kind": "building",
+   "display_name": "V3 飞弹",
+   "internal_name": "V3 Rack",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 3
+   },
+   "thumbs": [
+    "previews/entities/CAMISC06/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAMISC06/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAML",
+   "kind": "infantry",
+   "display_name": "骆驼",
+   "internal_name": "Animal Camel",
+   "preview": {
+    "format": "shp",
+    "supports_facing": true,
+    "frame_count": 164
+   },
+   "thumbs": [
+    "previews/entities/CAML/thumbnail/0/0.webp",
+    "previews/entities/CAML/thumbnail/1/0.webp",
+    "previews/entities/CAML/thumbnail/2/0.webp",
+    "previews/entities/CAML/thumbnail/3/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAML/frame/0/0.webp",
+    "previews/entities/CAML/frame/1/0.webp",
+    "previews/entities/CAML/frame/2/0.webp",
+    "previews/entities/CAML/frame/3/0.webp",
+    "previews/entities/CAML/frame/4/0.webp",
+    "previews/entities/CAML/frame/5/0.webp"
+   ]
+  },
+  {
+   "id": "CAMOON01",
+   "kind": "building",
+   "display_name": "ZZZ LAUNCH PAD",
+   "internal_name": "ZZZ LAUNCH PAD",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CAMOON01/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAMOON01/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAMORR01",
+   "kind": "building",
+   "display_name": "建筑物",
+   "internal_name": "Morocco Generic",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CAMORR01/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAMORR01/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAMORR02",
+   "kind": "building",
+   "display_name": "建筑物",
+   "internal_name": "Morocco Generic02",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CAMORR02/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAMORR02/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAMORR03",
+   "kind": "building",
+   "display_name": "建筑物",
+   "internal_name": "Morroco Generic03",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CAMORR03/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAMORR03/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAMORR05",
+   "kind": "building",
+   "display_name": "建筑物",
+   "internal_name": "Morroco Bar 01",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CAMORR05/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAMORR05/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAMORR06",
+   "kind": "building",
+   "display_name": "理克酒馆",
+   "internal_name": "Morroco Bar 02",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CAMORR06/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAMORR06/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAMOV01",
+   "kind": "building",
+   "display_name": "广告看板",
+   "internal_name": "Drive In Movie Screen",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 3
+   },
+   "thumbs": [
+    "previews/entities/CAMOV01/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAMOV01/effects/1e294513-bd17-557d-94f5-9fc7f43b80e1/unit/0/0-shadow-62.webp",
+    "previews/entities/CAMOV01/effects/1e294513-bd17-557d-94f5-9fc7f43b80e1/unit/0/0-shadow-none.webp",
+    "previews/entities/CAMOV01/effects/1e294513-bd17-557d-94f5-9fc7f43b80e1/unit/0/1-shadow-63.webp",
+    "previews/entities/CAMOV01/effects/1e294513-bd17-557d-94f5-9fc7f43b80e1/unit/0/10-shadow-72.webp",
+    "previews/entities/CAMOV01/effects/1e294513-bd17-557d-94f5-9fc7f43b80e1/unit/0/11-shadow-73.webp",
+    "previews/entities/CAMOV01/effects/1e294513-bd17-557d-94f5-9fc7f43b80e1/unit/0/12-shadow-74.webp"
+   ]
+  },
+  {
+   "id": "CAMOV02",
+   "kind": "building",
+   "display_name": "停车场商店",
+   "internal_name": "Drive In Movie Concession Stand",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CAMOV02/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAMOV02/effects/ca14e9a4-144e-5b5c-b5f6-78734fb5febd/unit/0/0-shadow-4.webp",
+    "previews/entities/CAMOV02/effects/ca14e9a4-144e-5b5c-b5f6-78734fb5febd/unit/0/0-shadow-none.webp",
+    "previews/entities/CAMOV02/effects/ca14e9a4-144e-5b5c-b5f6-78734fb5febd/unit/0/1-shadow-5.webp",
+    "previews/entities/CAMOV02/effects/ca14e9a4-144e-5b5c-b5f6-78734fb5febd/unit/0/2-shadow-6.webp",
+    "previews/entities/CAMOV02/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAMSC01",
+   "kind": "building",
+   "display_name": "美又美热狗摊！　",
+   "internal_name": "Hot Dog Stand",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 3
+   },
+   "thumbs": [
+    "previews/entities/CAMSC01/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAMSC01/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAMSC02",
+   "kind": "building",
+   "display_name": "遮阳伞",
+   "internal_name": "Beach Umbrellas A",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 3
+   },
+   "thumbs": [
+    "previews/entities/CAMSC02/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAMSC02/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAMSC03",
+   "kind": "building",
+   "display_name": "遮阳伞",
+   "internal_name": "Beach Umbrellas B",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 3
+   },
+   "thumbs": [
+    "previews/entities/CAMSC03/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAMSC03/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAMSC04",
+   "kind": "building",
+   "display_name": "海滩毛巾",
+   "internal_name": "Beach Towels A",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 3
+   },
+   "thumbs": [
+    "previews/entities/CAMSC04/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAMSC04/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAMSC05",
+   "kind": "building",
+   "display_name": "海滩毛巾",
+   "internal_name": "Beach Towels B",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 3
+   },
+   "thumbs": [
+    "previews/entities/CAMSC05/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAMSC05/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAMSC06",
+   "kind": "building",
+   "display_name": "营火",
+   "internal_name": "Camp Fire",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 3
+   },
+   "thumbs": [
+    "previews/entities/CAMSC06/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAMSC06/effects/2b1ee0f9-88d5-59f7-913c-32ea29288695/unit/0/0-shadow-4.webp",
+    "previews/entities/CAMSC06/effects/2b1ee0f9-88d5-59f7-913c-32ea29288695/unit/0/0-shadow-none.webp",
+    "previews/entities/CAMSC06/effects/2b1ee0f9-88d5-59f7-913c-32ea29288695/unit/0/1-shadow-5.webp",
+    "previews/entities/CAMSC06/effects/2b1ee0f9-88d5-59f7-913c-32ea29288695/unit/0/2-shadow-6.webp",
+    "previews/entities/CAMSC06/effects/2b1ee0f9-88d5-59f7-913c-32ea29288695/unit/0/3-shadow-7.webp",
+    "previews/entities/CAMSC06/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAMSC07",
+   "kind": "building",
+   "display_name": "小屋",
+   "internal_name": "Thatched Hut Chief",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 3
+   },
+   "thumbs": [
+    "previews/entities/CAMSC07/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAMSC07/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAMSC08",
+   "kind": "building",
+   "display_name": "小屋",
+   "internal_name": "Thatched Hut A",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 3
+   },
+   "thumbs": [
+    "previews/entities/CAMSC08/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAMSC08/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAMSC09",
+   "kind": "building",
+   "display_name": "小屋",
+   "internal_name": "Thatched Hut B",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 3
+   },
+   "thumbs": [
+    "previews/entities/CAMSC09/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAMSC09/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAMSC10",
+   "kind": "building",
+   "display_name": "牛肉堡王",
+   "internal_name": "McBurger Kong",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CAMSC10/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAMSC10/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAMSC11",
+   "kind": "building",
+   "display_name": "轮胎",
+   "internal_name": "Tires",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 3
+   },
+   "thumbs": [
+    "previews/entities/CAMSC11/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAMSC11/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAMSC12",
+   "kind": "building",
+   "display_name": "练习靶",
+   "internal_name": "Bullseye",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 3
+   },
+   "thumbs": [
+    "previews/entities/CAMSC12/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAMSC12/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAMSC12A",
+   "kind": "building",
+   "display_name": "练习靶",
+   "internal_name": "Bullseye 2",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 3
+   },
+   "thumbs": [
+    "previews/entities/CAMSC12A/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAMSC12A/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAMSC13",
+   "kind": "building",
+   "display_name": "废弃坦克",
+   "internal_name": "Derelict Tank",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 3
+   },
+   "thumbs": [
+    "previews/entities/CAMSC13/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAMSC13/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CANEWY01",
+   "kind": "building",
+   "display_name": "建筑物",
+   "internal_name": "Building",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CANEWY01/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CANEWY01/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CANEWY04",
+   "kind": "building",
+   "display_name": "自由女神像",
+   "internal_name": "Statue of Liberty",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CANEWY04/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CANEWY04/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CANEWY05",
+   "kind": "building",
+   "display_name": "世界贸易中心",
+   "internal_name": "ZZZ World Trade Center",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 3
+   },
+   "thumbs": [
+    "previews/entities/CANEWY05/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CANEWY05/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CANEWY06",
+   "kind": "building",
+   "display_name": "建筑物",
+   "internal_name": "Wall Street Office",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CANEWY06/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CANEWY06/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CANEWY07",
+   "kind": "building",
+   "display_name": "建筑物　",
+   "internal_name": "Wall Street Office Var 2",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CANEWY07/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CANEWY07/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CANEWY08",
+   "kind": "building",
+   "display_name": "建筑物　",
+   "internal_name": "Wall Street Office Var 3",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CANEWY08/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CANEWY08/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CANEWY10",
+   "kind": "building",
+   "display_name": "建筑物　",
+   "internal_name": "NY Building 10",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CANEWY10/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CANEWY10/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CANEWY11",
+   "kind": "building",
+   "display_name": "建筑物　",
+   "internal_name": "NY Building 11",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CANEWY11/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CANEWY11/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CANEWY12",
+   "kind": "building",
+   "display_name": "建筑物　",
+   "internal_name": "NY Building 12",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CANEWY12/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CANEWY12/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CANEWY13",
+   "kind": "building",
+   "display_name": "建筑物　",
+   "internal_name": "NY Building 13",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CANEWY13/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CANEWY13/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CANEWY14",
+   "kind": "building",
+   "display_name": "建筑物　",
+   "internal_name": "NY Building 14",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CANEWY14/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CANEWY14/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CANEWY15",
+   "kind": "building",
+   "display_name": "建筑物　",
+   "internal_name": "NY Building 15",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CANEWY15/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CANEWY15/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CANEWY16",
+   "kind": "building",
+   "display_name": "建筑物　",
+   "internal_name": "NY Building 16",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CANEWY16/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CANEWY16/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CANEWY17",
+   "kind": "building",
+   "display_name": "建筑物　",
+   "internal_name": "NY Building 17",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CANEWY17/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CANEWY17/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CANEWY18",
+   "kind": "building",
+   "display_name": "建筑物　",
+   "internal_name": "NY Building 18",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CANEWY18/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CANEWY18/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CANEWY20",
+   "kind": "building",
+   "display_name": "仓库",
+   "internal_name": "Warehouse",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CANEWY20/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CANEWY20/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CANEWY21",
+   "kind": "building",
+   "display_name": "仓库",
+   "internal_name": "Warehouse B",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CANEWY21/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CANEWY21/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CANWY05",
+   "kind": "building",
+   "display_name": "建筑物",
+   "internal_name": "NY Building 05",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CANWY05/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CANWY05/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CANWY09",
+   "kind": "building",
+   "display_name": "建筑物",
+   "internal_name": "NY Building 09",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CANWY09/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CANWY09/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CANWY22",
+   "kind": "building",
+   "display_name": "建筑物　",
+   "internal_name": "NY Building 22",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CANWY22/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CANWY22/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CANWY23",
+   "kind": "building",
+   "display_name": "建筑物　",
+   "internal_name": "NY Building 23",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CANWY23/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CANWY23/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CANWY24",
+   "kind": "building",
+   "display_name": "建筑物　",
+   "internal_name": "NY Building 24",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CANWY24/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CANWY24/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CANWY25",
+   "kind": "building",
+   "display_name": "建筑物　",
+   "internal_name": "NY Building 25",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CANWY25/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CANWY25/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CANWY26",
+   "kind": "building",
+   "display_name": "建筑物　",
+   "internal_name": "NY Building 26",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CANWY26/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CANWY26/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAPARK01",
+   "kind": "building",
+   "display_name": "公园长椅",
+   "internal_name": "Park Bench",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 3
+   },
+   "thumbs": [
+    "previews/entities/CAPARK01/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAPARK01/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAPARK02",
+   "kind": "building",
+   "display_name": "秋千",
+   "internal_name": "Play Ground Swing Set",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 3
+   },
+   "thumbs": [
+    "previews/entities/CAPARK02/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAPARK02/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAPARK03",
+   "kind": "building",
+   "display_name": "旋转盘",
+   "internal_name": "Play Ground Merry Go Round",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 3
+   },
+   "thumbs": [
+    "previews/entities/CAPARK03/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAPARK03/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAPARK04",
+   "kind": "building",
+   "display_name": "公园长椅",
+   "internal_name": "Park Bench North",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 1
+   },
+   "thumbs": [
+    "previews/entities/CAPARK04/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAPARK04/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAPARK05",
+   "kind": "building",
+   "display_name": "公园长椅",
+   "internal_name": "Park Bench West",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 1
+   },
+   "thumbs": [
+    "previews/entities/CAPARK05/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAPARK05/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAPARK06",
+   "kind": "building",
+   "display_name": "公园长椅",
+   "internal_name": "Park Bench East",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 1
+   },
+   "thumbs": [
+    "previews/entities/CAPARK06/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAPARK06/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAPARS02",
+   "kind": "building",
+   "display_name": "建筑物　",
+   "internal_name": "Large Paris Building Var 1",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CAPARS02/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAPARS02/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAPARS04",
+   "kind": "building",
+   "display_name": "建筑物　",
+   "internal_name": "Paris Building 4",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CAPARS04/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAPARS04/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAPARS05",
+   "kind": "building",
+   "display_name": "建筑物　",
+   "internal_name": "Paris Building 5",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CAPARS05/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAPARS05/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAPARS06",
+   "kind": "building",
+   "display_name": "建筑物　",
+   "internal_name": "Paris Building 6",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CAPARS06/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAPARS06/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAPARS07",
+   "kind": "building",
+   "display_name": "电话亭",
+   "internal_name": "Euro Phone Booth",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 3
+   },
+   "thumbs": [
+    "previews/entities/CAPARS07/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAPARS07/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAPARS08",
+   "kind": "building",
+   "display_name": "建筑物　",
+   "internal_name": "Large Paris Building Var 2",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CAPARS08/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAPARS08/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAPARS09",
+   "kind": "building",
+   "display_name": "建筑物　",
+   "internal_name": "Large Paris Building Var 3",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CAPARS09/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAPARS09/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAPARS10",
+   "kind": "building",
+   "display_name": "建筑物",
+   "internal_name": "Paris Bistro Var 1",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CAPARS10/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAPARS10/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAPARS12",
+   "kind": "building",
+   "display_name": "大教堂",
+   "internal_name": "Paris Notre Dame",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CAPARS12/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAPARS12/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAPARS13",
+   "kind": "building",
+   "display_name": "建筑物",
+   "internal_name": "Paris Bistro Var 2",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CAPARS13/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAPARS13/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAPARS14",
+   "kind": "building",
+   "display_name": "建筑物",
+   "internal_name": "Paris Bistro Var 3",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CAPARS14/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAPARS14/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAPOFGL",
+   "kind": "building",
+   "display_name": "波兰国旗",
+   "internal_name": "Flag Poland Left",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 3
+   },
+   "thumbs": [
+    "previews/entities/CAPOFGL/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAPOFGL/effects/aea4ca13-3b6a-56e7-bfaa-80db9e4cc59d/unit/0/0-shadow-16.webp",
+    "previews/entities/CAPOFGL/effects/aea4ca13-3b6a-56e7-bfaa-80db9e4cc59d/unit/0/0-shadow-none.webp",
+    "previews/entities/CAPOFGL/effects/aea4ca13-3b6a-56e7-bfaa-80db9e4cc59d/unit/0/1-shadow-17.webp",
+    "previews/entities/CAPOFGL/effects/aea4ca13-3b6a-56e7-bfaa-80db9e4cc59d/unit/0/10-shadow-26.webp",
+    "previews/entities/CAPOFGL/effects/aea4ca13-3b6a-56e7-bfaa-80db9e4cc59d/unit/0/11-shadow-27.webp",
+    "previews/entities/CAPOFGL/effects/aea4ca13-3b6a-56e7-bfaa-80db9e4cc59d/unit/0/12-shadow-28.webp"
+   ]
+  },
+  {
+   "id": "CAPOL01E",
+   "kind": "building",
+   "display_name": "电话线杆",
+   "internal_name": "Telephone Pole",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 1
+   },
+   "thumbs": [
+    "previews/entities/CAPOL01E/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAPOL01E/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAPOL01N",
+   "kind": "building",
+   "display_name": "电话线杆",
+   "internal_name": "Telephone Pole",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 1
+   },
+   "thumbs": [
+    "previews/entities/CAPOL01N/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAPOL01N/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAPOL01S",
+   "kind": "building",
+   "display_name": "电话线杆",
+   "internal_name": "Telephone Pole",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 1
+   },
+   "thumbs": [
+    "previews/entities/CAPOL01S/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAPOL01S/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAPOL01W",
+   "kind": "building",
+   "display_name": "电话线杆",
+   "internal_name": "Telephone Pole",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 1
+   },
+   "thumbs": [
+    "previews/entities/CAPOL01W/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAPOL01W/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAPRS03",
+   "kind": "building",
+   "display_name": "世界惊奇博物馆",
+   "internal_name": "Paris Louvre",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CAPRS03/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAPRS03/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CARUFGL",
+   "kind": "building",
+   "display_name": "俄国国旗",
+   "internal_name": "Flag Russian Left",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 3
+   },
+   "thumbs": [
+    "previews/entities/CARUFGL/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CARUFGL/effects/9c619f72-e441-54ca-8c92-4cc4e5ff2654/unit/0/0-shadow-16.webp",
+    "previews/entities/CARUFGL/effects/9c619f72-e441-54ca-8c92-4cc4e5ff2654/unit/0/0-shadow-none.webp",
+    "previews/entities/CARUFGL/effects/9c619f72-e441-54ca-8c92-4cc4e5ff2654/unit/0/1-shadow-17.webp",
+    "previews/entities/CARUFGL/effects/9c619f72-e441-54ca-8c92-4cc4e5ff2654/unit/0/10-shadow-26.webp",
+    "previews/entities/CARUFGL/effects/9c619f72-e441-54ca-8c92-4cc4e5ff2654/unit/0/11-shadow-27.webp",
+    "previews/entities/CARUFGL/effects/9c619f72-e441-54ca-8c92-4cc4e5ff2654/unit/0/12-shadow-28.webp"
+   ]
+  },
+  {
+   "id": "CARUS02A",
+   "kind": "building",
+   "display_name": "Russain Kremlin Wall LTower",
+   "internal_name": "Russain Kremlin Wall LTower",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CARUS02A/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CARUS02A/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CARUS02B",
+   "kind": "building",
+   "display_name": "Russain Kremlin Wall STower",
+   "internal_name": "Russain Kremlin Wall STower",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CARUS02B/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CARUS02B/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CARUS02C",
+   "kind": "building",
+   "display_name": "Russain Kremlin Wall North",
+   "internal_name": "Russain Kremlin Wall North",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 3
+   },
+   "thumbs": [
+    "previews/entities/CARUS02C/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CARUS02C/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CARUS02D",
+   "kind": "building",
+   "display_name": "Russain Kremlin Wall East",
+   "internal_name": "Russain Kremlin Wall East",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 3
+   },
+   "thumbs": [
+    "previews/entities/CARUS02D/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CARUS02D/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CARUS02E",
+   "kind": "building",
+   "display_name": "Russain Kremlin Wall South",
+   "internal_name": "Russain Kremlin Wall South",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 3
+   },
+   "thumbs": [
+    "previews/entities/CARUS02E/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CARUS02E/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CARUS02F",
+   "kind": "building",
+   "display_name": "Russain Kremlin Wall West",
+   "internal_name": "Russain Kremlin Wall West",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 3
+   },
+   "thumbs": [
+    "previews/entities/CARUS02F/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CARUS02F/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CARUS02G",
+   "kind": "building",
+   "display_name": "Russain Kremlin Wall Clock Tower",
+   "internal_name": "Russain Kremlin Wall Clock Tower",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CARUS02G/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CARUS02G/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CARUS03",
+   "kind": "building",
+   "display_name": "克里姆林宫　",
+   "internal_name": "Russain Kremlin Palace",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CARUS03/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CARUS03/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CARUS04",
+   "kind": "building",
+   "display_name": "建筑物　",
+   "internal_name": "Moscow City A",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CARUS04/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CARUS04/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CARUS05",
+   "kind": "building",
+   "display_name": "建筑物　",
+   "internal_name": "Moscow City B",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CARUS05/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CARUS05/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CARUS06",
+   "kind": "building",
+   "display_name": "建筑物　",
+   "internal_name": "Moscow City C",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CARUS06/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CARUS06/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CARUS07",
+   "kind": "building",
+   "display_name": "红场",
+   "internal_name": "Russain Red Square Circle Thing",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CARUS07/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CARUS07/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CARUS08",
+   "kind": "building",
+   "display_name": "Russain Gum Corner",
+   "internal_name": "Russain Gum Corner",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CARUS08/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CARUS08/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CARUS09",
+   "kind": "building",
+   "display_name": "Russian Gum Middle",
+   "internal_name": "Russian Gum Middle",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CARUS09/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CARUS09/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CARUS10",
+   "kind": "building",
+   "display_name": "Russian Gum Wall N_S",
+   "internal_name": "Russian Gum Wall N_S",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CARUS10/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CARUS10/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CARUS11",
+   "kind": "building",
+   "display_name": "Russian Gum Wall E_W",
+   "internal_name": "Russian Gum Wall E_W",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CARUS11/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CARUS11/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CASANF01",
+   "kind": "building",
+   "display_name": "建筑物",
+   "internal_name": "San Fran Victorian Home 1",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CASANF01/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CASANF01/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CASANF02",
+   "kind": "building",
+   "display_name": "建筑物",
+   "internal_name": "San Fran Victorian Home 2",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CASANF02/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CASANF02/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CASANF03",
+   "kind": "building",
+   "display_name": "建筑物",
+   "internal_name": "San Fran Victorian Home 3",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CASANF03/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CASANF03/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CASANF04",
+   "kind": "building",
+   "display_name": "金门大桥",
+   "internal_name": "San Fran Golden Gate Bridge",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 3
+   },
+   "thumbs": [
+    "previews/entities/CASANF04/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CASANF04/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CASANF05",
+   "kind": "building",
+   "display_name": "恶魔岛",
+   "internal_name": "San Fran Alcatraz",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CASANF05/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CASANF05/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CASANF06",
+   "kind": "building",
+   "display_name": "建筑物",
+   "internal_name": "San Fran Victorian Home 4",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CASANF06/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CASANF06/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CASANF07",
+   "kind": "building",
+   "display_name": "建筑物",
+   "internal_name": "San Fran Victorian Home 5",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CASANF07/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CASANF07/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CASANF08",
+   "kind": "building",
+   "display_name": "建筑物",
+   "internal_name": "San Fran Victorian Home 6",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CASANF08/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CASANF08/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CASANF09",
+   "kind": "building",
+   "display_name": "金门大桥",
+   "internal_name": "San Fran Golden Bridge 01",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 3
+   },
+   "thumbs": [
+    "previews/entities/CASANF09/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CASANF09/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CASANF10",
+   "kind": "building",
+   "display_name": "金门大桥",
+   "internal_name": "San Fran Golden Bridge 02",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 3
+   },
+   "thumbs": [
+    "previews/entities/CASANF10/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CASANF10/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CASANF11",
+   "kind": "building",
+   "display_name": "金门大桥",
+   "internal_name": "San Fran Golden Bridge 03",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 3
+   },
+   "thumbs": [
+    "previews/entities/CASANF11/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CASANF11/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CASANF12",
+   "kind": "building",
+   "display_name": "金门大桥",
+   "internal_name": "San Fran Golden Bridge 05",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 3
+   },
+   "thumbs": [
+    "previews/entities/CASANF12/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CASANF12/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CASANF13",
+   "kind": "building",
+   "display_name": "金门大桥",
+   "internal_name": "San Fran Golden Bridge 06",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 3
+   },
+   "thumbs": [
+    "previews/entities/CASANF13/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CASANF13/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CASANF14",
+   "kind": "building",
+   "display_name": "金门大桥",
+   "internal_name": "San Fran Golden Bridge 07",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 3
+   },
+   "thumbs": [
+    "previews/entities/CASANF14/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CASANF14/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CASANF15",
+   "kind": "building",
+   "display_name": "恶魔岛水塔",
+   "internal_name": "San Fran Alcatraz Watertower",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CASANF15/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CASANF15/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CASANF16",
+   "kind": "building",
+   "display_name": "灯塔",
+   "internal_name": "San Fran Alcatraz lighthouse",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 8
+   },
+   "thumbs": [
+    "previews/entities/CASANF16/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CASANF16/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CASANF17",
+   "kind": "building",
+   "display_name": "建筑物",
+   "internal_name": "San Fran Misc Bldg 1",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CASANF17/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CASANF17/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CASANF18",
+   "kind": "building",
+   "display_name": "建筑物",
+   "internal_name": "San Fran Misc Bldg 2",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CASANF18/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CASANF18/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CASEAT01",
+   "kind": "building",
+   "display_name": "西雅图太空针塔",
+   "internal_name": "Seattle Space Needle",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CASEAT01/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CASEAT01/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CASEAT02",
+   "kind": "building",
+   "display_name": "巨软园区",
+   "internal_name": "MicroSpam Campus",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CASEAT02/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CASEAT02/effects/572fad18-b09c-5f24-abac-59684a79c4a5/unit/0/0-shadow-40.webp",
+    "previews/entities/CASEAT02/effects/572fad18-b09c-5f24-abac-59684a79c4a5/unit/0/0-shadow-none.webp",
+    "previews/entities/CASEAT02/effects/572fad18-b09c-5f24-abac-59684a79c4a5/unit/0/1-shadow-41.webp",
+    "previews/entities/CASEAT02/effects/572fad18-b09c-5f24-abac-59684a79c4a5/unit/0/10-shadow-50.webp",
+    "previews/entities/CASEAT02/effects/572fad18-b09c-5f24-abac-59684a79c4a5/unit/0/11-shadow-51.webp",
+    "previews/entities/CASEAT02/effects/572fad18-b09c-5f24-abac-59684a79c4a5/unit/0/12-shadow-52.webp"
+   ]
+  },
+  {
+   "id": "CASIN03E",
+   "kind": "building",
+   "display_name": "施工标志",
+   "internal_name": "Road Block Sign",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 2
+   },
+   "thumbs": [
+    "previews/entities/CASIN03E/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CASIN03E/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CASIN03S",
+   "kind": "building",
+   "display_name": "施工标志",
+   "internal_name": "Road Block Sign",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 2
+   },
+   "thumbs": [
+    "previews/entities/CASIN03S/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CASIN03S/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CASKFGL",
+   "kind": "building",
+   "display_name": "韩国国旗",
+   "internal_name": "Flag Korea Left",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 3
+   },
+   "thumbs": [
+    "previews/entities/CASKFGL/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CASKFGL/effects/33321804-a1cd-5762-9b69-2fb3087b901f/unit/0/0-shadow-16.webp",
+    "previews/entities/CASKFGL/effects/33321804-a1cd-5762-9b69-2fb3087b901f/unit/0/0-shadow-none.webp",
+    "previews/entities/CASKFGL/effects/33321804-a1cd-5762-9b69-2fb3087b901f/unit/0/1-shadow-17.webp",
+    "previews/entities/CASKFGL/effects/33321804-a1cd-5762-9b69-2fb3087b901f/unit/0/10-shadow-26.webp",
+    "previews/entities/CASKFGL/effects/33321804-a1cd-5762-9b69-2fb3087b901f/unit/0/11-shadow-27.webp",
+    "previews/entities/CASKFGL/effects/33321804-a1cd-5762-9b69-2fb3087b901f/unit/0/12-shadow-28.webp"
+   ]
+  },
+  {
+   "id": "CASTL01",
+   "kind": "building",
+   "display_name": "建筑物",
+   "internal_name": "St Louis Building A",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 3
+   },
+   "thumbs": [
+    "previews/entities/CASTL01/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CASTL01/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CASTL02",
+   "kind": "building",
+   "display_name": "建筑物",
+   "internal_name": "St Louis Building B",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CASTL02/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CASTL02/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CASTL03",
+   "kind": "building",
+   "display_name": "建筑物",
+   "internal_name": "St Louis Building C",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CASTL03/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CASTL03/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CASTL05A",
+   "kind": "building",
+   "display_name": "体育馆",
+   "internal_name": "Busch Stadium A",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CASTL05A/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CASTL05A/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CASTL05B",
+   "kind": "building",
+   "display_name": "体育馆",
+   "internal_name": "Busch Stadium B",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CASTL05B/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CASTL05B/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CASTL05C",
+   "kind": "building",
+   "display_name": "体育馆",
+   "internal_name": "Busch Stadium C",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CASTL05C/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CASTL05C/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CASTL05D",
+   "kind": "building",
+   "display_name": "体育馆",
+   "internal_name": "Busch Stadium D",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CASTL05D/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CASTL05D/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CASTL05E",
+   "kind": "building",
+   "display_name": "体育馆",
+   "internal_name": "Busch Stadium E",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CASTL05E/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CASTL05E/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CASTL05F",
+   "kind": "building",
+   "display_name": "体育馆",
+   "internal_name": "Busch Stadium F",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CASTL05F/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CASTL05F/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CASTL05G",
+   "kind": "building",
+   "display_name": "体育馆",
+   "internal_name": "Busch Stadium G",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CASTL05G/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CASTL05G/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CASTL05H",
+   "kind": "building",
+   "display_name": "体育馆",
+   "internal_name": "Busch Stadium H",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CASTL05H/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CASTL05H/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CASTRT01",
+   "kind": "building",
+   "display_name": "Traffic Light",
+   "internal_name": "Traffic Light",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 3
+   },
+   "thumbs": [
+    "previews/entities/CASTRT01/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CASTRT01/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CASTRT02",
+   "kind": "building",
+   "display_name": "Traffic Light",
+   "internal_name": "Traffic Light",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 3
+   },
+   "thumbs": [
+    "previews/entities/CASTRT02/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CASTRT02/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CASTRT03",
+   "kind": "building",
+   "display_name": "Traffic Light",
+   "internal_name": "Traffic Light",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 3
+   },
+   "thumbs": [
+    "previews/entities/CASTRT03/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CASTRT03/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CASTRT04",
+   "kind": "building",
+   "display_name": "Traffic Light",
+   "internal_name": "Traffic Light",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 3
+   },
+   "thumbs": [
+    "previews/entities/CASTRT04/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CASTRT04/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CASTRT05",
+   "kind": "building",
+   "display_name": "公车站",
+   "internal_name": "Bus Stop",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 3
+   },
+   "thumbs": [
+    "previews/entities/CASTRT05/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CASTRT05/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CASWST01",
+   "kind": "building",
+   "display_name": "建筑物",
+   "internal_name": "Southwest Building",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CASWST01/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CASWST01/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CASYDN02",
+   "kind": "building",
+   "display_name": "麦克鲁汉堡",
+   "internal_name": "Sydney Kangaroo Burger",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CASYDN02/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CASYDN02/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CASYDN03",
+   "kind": "building",
+   "display_name": "雪梨歌剧院",
+   "internal_name": "Sydney Opera House",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CASYDN03/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CASYDN03/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CATECH01",
+   "kind": "building",
+   "display_name": "通讯中心",
+   "internal_name": "Communications",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CATECH01/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CATECH01/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CATEXS01",
+   "kind": "building",
+   "display_name": "建筑物",
+   "internal_name": "Texs01 Building",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CATEXS01/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CATEXS01/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CATEXS02",
+   "kind": "building",
+   "display_name": "白杨木屋",
+   "internal_name": "Alamo",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CATEXS02/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CATEXS02/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CATEXS03",
+   "kind": "building",
+   "display_name": "建筑物　",
+   "internal_name": "San Antonio Office building",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CATEXS03/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CATEXS03/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CATEXS04",
+   "kind": "building",
+   "display_name": "建筑物　",
+   "internal_name": "San Antonio Office building Var 2",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CATEXS04/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CATEXS04/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CATEXS05",
+   "kind": "building",
+   "display_name": "建筑物　",
+   "internal_name": "San Antonio Office building Var 3",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CATEXS05/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CATEXS05/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CATEXS06",
+   "kind": "building",
+   "display_name": "办公大楼",
+   "internal_name": "Texas Office Building",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CATEXS06/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CATEXS06/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CATEXS07",
+   "kind": "building",
+   "display_name": "办公大楼　",
+   "internal_name": "Texas Office Building var2",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CATEXS07/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CATEXS07/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CATEXS08",
+   "kind": "building",
+   "display_name": "办公大楼　",
+   "internal_name": "Texas Office Building var3",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CATEXS08/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CATEXS08/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CATIME01",
+   "kind": "building",
+   "display_name": "时间机器",
+   "internal_name": "Time Machine",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 3
+   },
+   "thumbs": [
+    "previews/entities/CATIME01/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CATIME01/effects/bef17751-dabf-545e-b4cc-4822f72c8c7f/unit/0/0-shadow-2.webp",
+    "previews/entities/CATIME01/effects/bef17751-dabf-545e-b4cc-4822f72c8c7f/unit/0/0-shadow-none.webp",
+    "previews/entities/CATIME01/effects/bef17751-dabf-545e-b4cc-4822f72c8c7f/unit/0/1-shadow-3.webp",
+    "previews/entities/CATIME01/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CATIME02",
+   "kind": "building",
+   "display_name": "时间机器",
+   "internal_name": "Time Machine Traveled",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 3
+   },
+   "thumbs": [
+    "previews/entities/CATIME02/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CATIME02/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CATRAN01",
+   "kind": "building",
+   "display_name": "地窖",
+   "internal_name": "Transylvania Crypt 1",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CATRAN01/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CATRAN01/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CATRAN02",
+   "kind": "building",
+   "display_name": "地窖",
+   "internal_name": "Transylvania Crypt 2",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CATRAN02/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CATRAN02/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CATRAN03",
+   "kind": "building",
+   "display_name": "尤里要塞",
+   "internal_name": "TRANS FORTRESS",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CATRAN03/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CATRAN03/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CATS01",
+   "kind": "building",
+   "display_name": "谷仓",
+   "internal_name": "Farm Twin Silos",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 3
+   },
+   "thumbs": [
+    "previews/entities/CATS01/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CATS01/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAUKFGL",
+   "kind": "building",
+   "display_name": "英国国旗",
+   "internal_name": "Flag UK Left",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 3
+   },
+   "thumbs": [
+    "previews/entities/CAUKFGL/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAUKFGL/effects/3f065f35-856d-516d-be62-9eccd5bfcf24/unit/0/0-shadow-16.webp",
+    "previews/entities/CAUKFGL/effects/3f065f35-856d-516d-be62-9eccd5bfcf24/unit/0/0-shadow-none.webp",
+    "previews/entities/CAUKFGL/effects/3f065f35-856d-516d-be62-9eccd5bfcf24/unit/0/1-shadow-17.webp",
+    "previews/entities/CAUKFGL/effects/3f065f35-856d-516d-be62-9eccd5bfcf24/unit/0/10-shadow-26.webp",
+    "previews/entities/CAUKFGL/effects/3f065f35-856d-516d-be62-9eccd5bfcf24/unit/0/11-shadow-27.webp",
+    "previews/entities/CAUKFGL/effects/3f065f35-856d-516d-be62-9eccd5bfcf24/unit/0/12-shadow-28.webp"
+   ]
+  },
+  {
+   "id": "CAURB01",
+   "kind": "building",
+   "display_name": "电话亭",
+   "internal_name": "Telephone Booth",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 2
+   },
+   "thumbs": [
+    "previews/entities/CAURB01/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAURB01/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAURB02",
+   "kind": "building",
+   "display_name": "消防栓",
+   "internal_name": "Fire Hydrant",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 2
+   },
+   "thumbs": [
+    "previews/entities/CAURB02/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAURB02/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAURB03",
+   "kind": "building",
+   "display_name": "聚光灯",
+   "internal_name": "Hollywood Spotlight",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 2
+   },
+   "thumbs": [
+    "previews/entities/CAURB03/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAURB03/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAUSFGL",
+   "kind": "building",
+   "display_name": "美国国旗",
+   "internal_name": "Flag US Left",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 3
+   },
+   "thumbs": [
+    "previews/entities/CAUSFGL/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAUSFGL/effects/c8c6062d-6a6f-5121-987e-80694fe0a733/unit/0/0-shadow-16.webp",
+    "previews/entities/CAUSFGL/effects/c8c6062d-6a6f-5121-987e-80694fe0a733/unit/0/0-shadow-none.webp",
+    "previews/entities/CAUSFGL/effects/c8c6062d-6a6f-5121-987e-80694fe0a733/unit/0/1-shadow-17.webp",
+    "previews/entities/CAUSFGL/effects/c8c6062d-6a6f-5121-987e-80694fe0a733/unit/0/10-shadow-26.webp",
+    "previews/entities/CAUSFGL/effects/c8c6062d-6a6f-5121-987e-80694fe0a733/unit/0/11-shadow-27.webp",
+    "previews/entities/CAUSFGL/effects/c8c6062d-6a6f-5121-987e-80694fe0a733/unit/0/12-shadow-28.webp"
+   ]
+  },
+  {
+   "id": "CAWA2A",
+   "kind": "building",
+   "display_name": "五角大厦",
+   "internal_name": "Wash Pent A",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CAWA2A/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAWA2A/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAWA2B",
+   "kind": "building",
+   "display_name": "五角大厦",
+   "internal_name": "Wash Pent B",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CAWA2B/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAWA2B/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAWA2C",
+   "kind": "building",
+   "display_name": "五角大厦",
+   "internal_name": "Wash Pent C",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CAWA2C/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAWA2C/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAWA2D",
+   "kind": "building",
+   "display_name": "五角大厦",
+   "internal_name": "Wash Pent D",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CAWA2D/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAWA2D/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAWASH01",
+   "kind": "building",
+   "display_name": "白宫",
+   "internal_name": "White House",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CAWASH01/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAWASH01/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAWASH03",
+   "kind": "building",
+   "display_name": "建筑物",
+   "internal_name": "Wash Building 3",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CAWASH03/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAWASH03/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAWASH04",
+   "kind": "building",
+   "display_name": "建筑物",
+   "internal_name": "Wash Building 4",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CAWASH04/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAWASH04/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAWASH05",
+   "kind": "building",
+   "display_name": "建筑物",
+   "internal_name": "Wash Building 5",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CAWASH05/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAWASH05/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAWASH06",
+   "kind": "building",
+   "display_name": "建筑物　",
+   "internal_name": "Wash Building 6",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CAWASH06/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAWASH06/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAWASH07",
+   "kind": "building",
+   "display_name": "建筑物",
+   "internal_name": "Wash Building 7",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CAWASH07/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAWASH07/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAWASH08",
+   "kind": "building",
+   "display_name": "建筑物　",
+   "internal_name": "Wash Building 8",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CAWASH08/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAWASH08/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAWASH09",
+   "kind": "building",
+   "display_name": "建筑物　",
+   "internal_name": "Wash Building 9",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CAWASH09/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAWASH09/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAWASH10",
+   "kind": "building",
+   "display_name": "建筑物　",
+   "internal_name": "Wash Building 10",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CAWASH10/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAWASH10/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAWASH11",
+   "kind": "building",
+   "display_name": "建筑物",
+   "internal_name": "Wash Building 11",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CAWASH11/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAWASH11/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAWASH13",
+   "kind": "building",
+   "display_name": "建筑物　",
+   "internal_name": "Wash Building 13",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CAWASH13/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAWASH13/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAWASH14",
+   "kind": "building",
+   "display_name": "杰佛逊纪念馆",
+   "internal_name": "Jefferson Memorial",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CAWASH14/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAWASH14/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAWASH15",
+   "kind": "building",
+   "display_name": "林肯纪念馆",
+   "internal_name": "Wash Lincoln Memorial",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CAWASH15/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAWASH15/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAWASH16",
+   "kind": "building",
+   "display_name": "史密索尼安城堡",
+   "internal_name": "Smithsonian Castle",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CAWASH16/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAWASH16/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAWASH17",
+   "kind": "building",
+   "display_name": "自然历史博物馆",
+   "internal_name": "Smithsonian Natural History Museum",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CAWASH17/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAWASH17/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAWASH18",
+   "kind": "building",
+   "display_name": "喷水池",
+   "internal_name": "White House Fountain",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 3
+   },
+   "thumbs": [
+    "previews/entities/CAWASH18/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAWASH18/effects/9a0994c0-78b2-529f-b71a-70b879b5b2d9/unit/0/0-shadow-10.webp",
+    "previews/entities/CAWASH18/effects/9a0994c0-78b2-529f-b71a-70b879b5b2d9/unit/0/0-shadow-none.webp",
+    "previews/entities/CAWASH18/effects/9a0994c0-78b2-529f-b71a-70b879b5b2d9/unit/0/1-shadow-11.webp",
+    "previews/entities/CAWASH18/effects/9a0994c0-78b2-529f-b71a-70b879b5b2d9/unit/0/2-shadow-12.webp",
+    "previews/entities/CAWASH18/effects/9a0994c0-78b2-529f-b71a-70b879b5b2d9/unit/0/3-shadow-13.webp",
+    "previews/entities/CAWASH18/effects/9a0994c0-78b2-529f-b71a-70b879b5b2d9/unit/0/4-shadow-14.webp"
+   ]
+  },
+  {
+   "id": "CAWASH19",
+   "kind": "building",
+   "display_name": "胜利纪念碑",
+   "internal_name": "Iwo Jima Memorial",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CAWASH19/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAWASH19/effects/40318282-4ca5-5150-88db-105148bd16c1/unit/0/0-shadow-48.webp",
+    "previews/entities/CAWASH19/effects/40318282-4ca5-5150-88db-105148bd16c1/unit/0/0-shadow-none.webp",
+    "previews/entities/CAWASH19/effects/40318282-4ca5-5150-88db-105148bd16c1/unit/0/1-shadow-49.webp",
+    "previews/entities/CAWASH19/effects/40318282-4ca5-5150-88db-105148bd16c1/unit/0/10-shadow-58.webp",
+    "previews/entities/CAWASH19/effects/40318282-4ca5-5150-88db-105148bd16c1/unit/0/11-shadow-59.webp",
+    "previews/entities/CAWASH19/effects/40318282-4ca5-5150-88db-105148bd16c1/unit/0/12-shadow-60.webp"
+   ]
+  },
+  {
+   "id": "CAWSH12",
+   "kind": "building",
+   "display_name": "华盛顿纪念碑",
+   "internal_name": "Washington Monument",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/CAWSH12/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAWSH12/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CAWT01",
+   "kind": "building",
+   "display_name": "水塔",
+   "internal_name": "Water Tower",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 2
+   },
+   "thumbs": [
+    "previews/entities/CAWT01/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CAWT01/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CITY01",
+   "kind": "building",
+   "display_name": "法院部门",
+   "internal_name": "ZZZ Connelly Court Apts.",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 2
+   },
+   "thumbs": [
+    "previews/entities/CITY01/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CITY01/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CITY02",
+   "kind": "building",
+   "display_name": "莱特纳豪华家具",
+   "internal_name": "ZZZ Lightner's Luxury Suites",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 2
+   },
+   "thumbs": [
+    "previews/entities/CITY02/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CITY02/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CITY03",
+   "kind": "building",
+   "display_name": "办公大楼",
+   "internal_name": "ZZZ Office Building",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 2
+   },
+   "thumbs": [
+    "previews/entities/CITY03/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CITY03/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CITY04",
+   "kind": "building",
+   "display_name": "Westwood 股市交易所",
+   "internal_name": "ZZZ Westwood Stock Exchange",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 2
+   },
+   "thumbs": [
+    "previews/entities/CITY04/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CITY04/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CITY05",
+   "kind": "building",
+   "display_name": "太阳日报",
+   "internal_name": "ZZZ Daily Sun Times",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 2
+   },
+   "thumbs": [
+    "previews/entities/CITY05/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CITY05/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CITY06",
+   "kind": "building",
+   "display_name": "优卡可乐公司",
+   "internal_name": "ZZZ YEO-CA Cola Corp.",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 2
+   },
+   "thumbs": [
+    "previews/entities/CITY06/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CITY06/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "CIV1",
+   "kind": "infantry",
+   "display_name": "平民",
+   "internal_name": "Civilian",
+   "preview": {
+    "format": "shp",
+    "supports_facing": true,
+    "frame_count": 238
+   },
+   "thumbs": [
+    "previews/entities/CIV1/thumbnail/0/0.webp",
+    "previews/entities/CIV1/thumbnail/1/0.webp",
+    "previews/entities/CIV1/thumbnail/2/0.webp",
+    "previews/entities/CIV1/thumbnail/3/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CIV1/frame/0/0.webp",
+    "previews/entities/CIV1/frame/1/0.webp",
+    "previews/entities/CIV1/frame/2/0.webp",
+    "previews/entities/CIV1/frame/3/0.webp",
+    "previews/entities/CIV1/frame/4/0.webp",
+    "previews/entities/CIV1/frame/5/0.webp"
+   ]
+  },
+  {
+   "id": "CIV2",
+   "kind": "infantry",
+   "display_name": "平民",
+   "internal_name": "Civilian",
+   "preview": {
+    "format": "shp",
+    "supports_facing": true,
+    "frame_count": 238
+   },
+   "thumbs": [
+    "previews/entities/CIV2/thumbnail/0/0.webp",
+    "previews/entities/CIV2/thumbnail/1/0.webp",
+    "previews/entities/CIV2/thumbnail/2/0.webp",
+    "previews/entities/CIV2/thumbnail/3/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CIV2/frame/0/0.webp",
+    "previews/entities/CIV2/frame/1/0.webp",
+    "previews/entities/CIV2/frame/2/0.webp",
+    "previews/entities/CIV2/frame/3/0.webp",
+    "previews/entities/CIV2/frame/4/0.webp",
+    "previews/entities/CIV2/frame/5/0.webp"
+   ]
+  },
+  {
+   "id": "CIV3",
+   "kind": "infantry",
+   "display_name": "平民",
+   "internal_name": "Civilian",
+   "preview": {
+    "format": "shp",
+    "supports_facing": true,
+    "frame_count": 237
+   },
+   "thumbs": [
+    "previews/entities/CIV3/thumbnail/0/0.webp",
+    "previews/entities/CIV3/thumbnail/1/0.webp",
+    "previews/entities/CIV3/thumbnail/2/0.webp",
+    "previews/entities/CIV3/thumbnail/3/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CIV3/frame/0/0.webp",
+    "previews/entities/CIV3/frame/1/0.webp",
+    "previews/entities/CIV3/frame/2/0.webp",
+    "previews/entities/CIV3/frame/3/0.webp",
+    "previews/entities/CIV3/frame/4/0.webp",
+    "previews/entities/CIV3/frame/5/0.webp"
+   ]
+  },
+  {
+   "id": "CIVA",
+   "kind": "infantry",
+   "display_name": "平民",
+   "internal_name": "Civilian Texan A",
+   "preview": {
+    "format": "shp",
+    "supports_facing": true,
+    "frame_count": 238
+   },
+   "thumbs": [
+    "previews/entities/CIVA/thumbnail/0/0.webp",
+    "previews/entities/CIVA/thumbnail/1/0.webp",
+    "previews/entities/CIVA/thumbnail/2/0.webp",
+    "previews/entities/CIVA/thumbnail/3/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CIVA/frame/0/0.webp",
+    "previews/entities/CIVA/frame/1/0.webp",
+    "previews/entities/CIVA/frame/2/0.webp",
+    "previews/entities/CIVA/frame/3/0.webp",
+    "previews/entities/CIVA/frame/4/0.webp",
+    "previews/entities/CIVA/frame/5/0.webp"
+   ]
+  },
+  {
+   "id": "CIVB",
+   "kind": "infantry",
+   "display_name": "平民",
+   "internal_name": "Civilian Texan B",
+   "preview": {
+    "format": "shp",
+    "supports_facing": true,
+    "frame_count": 238
+   },
+   "thumbs": [
+    "previews/entities/CIVB/thumbnail/0/0.webp",
+    "previews/entities/CIVB/thumbnail/1/0.webp",
+    "previews/entities/CIVB/thumbnail/2/0.webp",
+    "previews/entities/CIVB/thumbnail/3/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CIVB/frame/0/0.webp",
+    "previews/entities/CIVB/frame/1/0.webp",
+    "previews/entities/CIVB/frame/2/0.webp",
+    "previews/entities/CIVB/frame/3/0.webp",
+    "previews/entities/CIVB/frame/4/0.webp",
+    "previews/entities/CIVB/frame/5/0.webp"
+   ]
+  },
+  {
+   "id": "CIVBBP",
+   "kind": "infantry",
+   "display_name": "平民",
+   "internal_name": "Civilian Baseball Player",
+   "preview": {
+    "format": "shp",
+    "supports_facing": true,
+    "frame_count": 190
+   },
+   "thumbs": [
+    "previews/entities/CIVBBP/thumbnail/0/0.webp",
+    "previews/entities/CIVBBP/thumbnail/1/0.webp",
+    "previews/entities/CIVBBP/thumbnail/2/0.webp",
+    "previews/entities/CIVBBP/thumbnail/3/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CIVBBP/frame/0/0.webp",
+    "previews/entities/CIVBBP/frame/1/0.webp",
+    "previews/entities/CIVBBP/frame/2/0.webp",
+    "previews/entities/CIVBBP/frame/3/0.webp",
+    "previews/entities/CIVBBP/frame/4/0.webp",
+    "previews/entities/CIVBBP/frame/5/0.webp"
+   ]
+  },
+  {
+   "id": "CIVBF",
+   "kind": "infantry",
+   "display_name": "平民",
+   "internal_name": "Civilian Beach Female",
+   "preview": {
+    "format": "shp",
+    "supports_facing": true,
+    "frame_count": 190
+   },
+   "thumbs": [
+    "previews/entities/CIVBF/thumbnail/0/0.webp",
+    "previews/entities/CIVBF/thumbnail/1/0.webp",
+    "previews/entities/CIVBF/thumbnail/2/0.webp",
+    "previews/entities/CIVBF/thumbnail/3/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CIVBF/frame/0/0.webp",
+    "previews/entities/CIVBF/frame/1/0.webp",
+    "previews/entities/CIVBF/frame/2/0.webp",
+    "previews/entities/CIVBF/frame/3/0.webp",
+    "previews/entities/CIVBF/frame/4/0.webp",
+    "previews/entities/CIVBF/frame/5/0.webp"
+   ]
+  },
+  {
+   "id": "CIVBFM",
+   "kind": "infantry",
+   "display_name": "平民",
+   "internal_name": "Civilian Beach Fat Male",
+   "preview": {
+    "format": "shp",
+    "supports_facing": true,
+    "frame_count": 190
+   },
+   "thumbs": [
+    "previews/entities/CIVBFM/thumbnail/0/0.webp",
+    "previews/entities/CIVBFM/thumbnail/1/0.webp",
+    "previews/entities/CIVBFM/thumbnail/2/0.webp",
+    "previews/entities/CIVBFM/thumbnail/3/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CIVBFM/frame/0/0.webp",
+    "previews/entities/CIVBFM/frame/1/0.webp",
+    "previews/entities/CIVBFM/frame/2/0.webp",
+    "previews/entities/CIVBFM/frame/3/0.webp",
+    "previews/entities/CIVBFM/frame/4/0.webp",
+    "previews/entities/CIVBFM/frame/5/0.webp"
+   ]
+  },
+  {
+   "id": "CIVBTM",
+   "kind": "infantry",
+   "display_name": "平民",
+   "internal_name": "Civilian Beach Thin Male",
+   "preview": {
+    "format": "shp",
+    "supports_facing": true,
+    "frame_count": 190
+   },
+   "thumbs": [
+    "previews/entities/CIVBTM/thumbnail/0/0.webp",
+    "previews/entities/CIVBTM/thumbnail/1/0.webp",
+    "previews/entities/CIVBTM/thumbnail/2/0.webp",
+    "previews/entities/CIVBTM/thumbnail/3/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CIVBTM/frame/0/0.webp",
+    "previews/entities/CIVBTM/frame/1/0.webp",
+    "previews/entities/CIVBTM/frame/2/0.webp",
+    "previews/entities/CIVBTM/frame/3/0.webp",
+    "previews/entities/CIVBTM/frame/4/0.webp",
+    "previews/entities/CIVBTM/frame/5/0.webp"
+   ]
+  },
+  {
+   "id": "CIVC",
+   "kind": "infantry",
+   "display_name": "平民",
+   "internal_name": "Civilian Texan C",
+   "preview": {
+    "format": "shp",
+    "supports_facing": true,
+    "frame_count": 238
+   },
+   "thumbs": [
+    "previews/entities/CIVC/thumbnail/0/0.webp",
+    "previews/entities/CIVC/thumbnail/1/0.webp",
+    "previews/entities/CIVC/thumbnail/2/0.webp",
+    "previews/entities/CIVC/thumbnail/3/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CIVC/frame/0/0.webp",
+    "previews/entities/CIVC/frame/1/0.webp",
+    "previews/entities/CIVC/frame/2/0.webp",
+    "previews/entities/CIVC/frame/3/0.webp",
+    "previews/entities/CIVC/frame/4/0.webp",
+    "previews/entities/CIVC/frame/5/0.webp"
+   ]
+  },
+  {
+   "id": "CIVSF",
+   "kind": "infantry",
+   "display_name": "平民",
+   "internal_name": "Civilian Snow Female",
+   "preview": {
+    "format": "shp",
+    "supports_facing": true,
+    "frame_count": 238
+   },
+   "thumbs": [
+    "previews/entities/CIVSF/thumbnail/0/0.webp",
+    "previews/entities/CIVSF/thumbnail/1/0.webp",
+    "previews/entities/CIVSF/thumbnail/2/0.webp",
+    "previews/entities/CIVSF/thumbnail/3/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CIVSF/frame/0/0.webp",
+    "previews/entities/CIVSF/frame/1/0.webp",
+    "previews/entities/CIVSF/frame/2/0.webp",
+    "previews/entities/CIVSF/frame/3/0.webp",
+    "previews/entities/CIVSF/frame/4/0.webp",
+    "previews/entities/CIVSF/frame/5/0.webp"
+   ]
+  },
+  {
+   "id": "CIVSFM",
+   "kind": "infantry",
+   "display_name": "平民",
+   "internal_name": "Civilian Snow Fat Male",
+   "preview": {
+    "format": "shp",
+    "supports_facing": true,
+    "frame_count": 239
+   },
+   "thumbs": [
+    "previews/entities/CIVSFM/thumbnail/0/0.webp",
+    "previews/entities/CIVSFM/thumbnail/1/0.webp",
+    "previews/entities/CIVSFM/thumbnail/2/0.webp",
+    "previews/entities/CIVSFM/thumbnail/3/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CIVSFM/frame/0/0.webp",
+    "previews/entities/CIVSFM/frame/1/0.webp",
+    "previews/entities/CIVSFM/frame/2/0.webp",
+    "previews/entities/CIVSFM/frame/3/0.webp",
+    "previews/entities/CIVSFM/frame/4/0.webp",
+    "previews/entities/CIVSFM/frame/5/0.webp"
+   ]
+  },
+  {
+   "id": "CIVSTM",
+   "kind": "infantry",
+   "display_name": "平民",
+   "internal_name": "Civilian Snow Thin Male",
+   "preview": {
+    "format": "shp",
+    "supports_facing": true,
+    "frame_count": 236
+   },
+   "thumbs": [
+    "previews/entities/CIVSTM/thumbnail/0/0.webp",
+    "previews/entities/CIVSTM/thumbnail/1/0.webp",
+    "previews/entities/CIVSTM/thumbnail/2/0.webp",
+    "previews/entities/CIVSTM/thumbnail/3/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CIVSTM/frame/0/0.webp",
+    "previews/entities/CIVSTM/frame/1/0.webp",
+    "previews/entities/CIVSTM/frame/2/0.webp",
+    "previews/entities/CIVSTM/frame/3/0.webp",
+    "previews/entities/CIVSTM/frame/4/0.webp",
+    "previews/entities/CIVSTM/frame/5/0.webp"
+   ]
+  },
+  {
+   "id": "CLNT",
+   "kind": "infantry",
+   "display_name": "牛仔",
+   "internal_name": "Cowboy",
+   "preview": {
+    "format": "shp",
+    "supports_facing": true,
+    "frame_count": 238
+   },
+   "thumbs": [
+    "previews/entities/CLNT/thumbnail/0/0.webp",
+    "previews/entities/CLNT/thumbnail/1/0.webp",
+    "previews/entities/CLNT/thumbnail/2/0.webp",
+    "previews/entities/CLNT/thumbnail/3/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CLNT/frame/0/0.webp",
+    "previews/entities/CLNT/frame/1/0.webp",
+    "previews/entities/CLNT/frame/2/0.webp",
+    "previews/entities/CLNT/frame/3/0.webp",
+    "previews/entities/CLNT/frame/4/0.webp",
+    "previews/entities/CLNT/frame/5/0.webp"
+   ]
+  },
+  {
+   "id": "COW",
+   "kind": "infantry",
+   "display_name": "乳牛",
+   "internal_name": "Animal Cow",
+   "preview": {
+    "format": "shp",
+    "supports_facing": true,
+    "frame_count": 116
+   },
+   "thumbs": [
+    "previews/entities/COW/thumbnail/0/0.webp",
+    "previews/entities/COW/thumbnail/1/0.webp",
+    "previews/entities/COW/thumbnail/2/0.webp",
+    "previews/entities/COW/thumbnail/3/0.webp"
+   ],
+   "frames": [
+    "previews/entities/COW/frame/0/0.webp",
+    "previews/entities/COW/frame/1/0.webp",
+    "previews/entities/COW/frame/2/0.webp",
+    "previews/entities/COW/frame/3/0.webp",
+    "previews/entities/COW/frame/4/0.webp",
+    "previews/entities/COW/frame/5/0.webp"
+   ]
+  },
+  {
+   "id": "CTECH",
+   "kind": "infantry",
+   "display_name": "技师",
+   "internal_name": "Technician",
+   "preview": {
+    "format": "shp",
+    "supports_facing": true,
+    "frame_count": 237
+   },
+   "thumbs": [
+    "previews/entities/CTECH/thumbnail/0/0.webp",
+    "previews/entities/CTECH/thumbnail/1/0.webp",
+    "previews/entities/CTECH/thumbnail/2/0.webp",
+    "previews/entities/CTECH/thumbnail/3/0.webp"
+   ],
+   "frames": [
+    "previews/entities/CTECH/frame/0/0.webp",
+    "previews/entities/CTECH/frame/1/0.webp",
+    "previews/entities/CTECH/frame/2/0.webp",
+    "previews/entities/CTECH/frame/3/0.webp",
+    "previews/entities/CTECH/frame/4/0.webp",
+    "previews/entities/CTECH/frame/5/0.webp"
+   ]
+  },
+  {
+   "id": "DNOA",
+   "kind": "infantry",
+   "display_name": "暴龙",
+   "internal_name": "Animal T-Rex",
+   "preview": {
+    "format": "shp",
+    "supports_facing": true,
+    "frame_count": 212
+   },
+   "thumbs": [
+    "previews/entities/DNOA/thumbnail/0/0.webp",
+    "previews/entities/DNOA/thumbnail/1/0.webp",
+    "previews/entities/DNOA/thumbnail/2/0.webp",
+    "previews/entities/DNOA/thumbnail/3/0.webp"
+   ],
+   "frames": [
+    "previews/entities/DNOA/frame/0/0.webp",
+    "previews/entities/DNOA/frame/1/0.webp",
+    "previews/entities/DNOA/frame/2/0.webp",
+    "previews/entities/DNOA/frame/3/0.webp",
+    "previews/entities/DNOA/frame/4/0.webp",
+    "previews/entities/DNOA/frame/5/0.webp"
+   ]
+  },
+  {
+   "id": "DNOB",
+   "kind": "infantry",
+   "display_name": "腕龙",
+   "internal_name": "Animal Bront",
+   "preview": {
+    "format": "shp",
+    "supports_facing": true,
+    "frame_count": 247
+   },
+   "thumbs": [
+    "previews/entities/DNOB/thumbnail/0/0.webp",
+    "previews/entities/DNOB/thumbnail/1/0.webp",
+    "previews/entities/DNOB/thumbnail/2/0.webp",
+    "previews/entities/DNOB/thumbnail/3/0.webp"
+   ],
+   "frames": [
+    "previews/entities/DNOB/frame/0/0.webp",
+    "previews/entities/DNOB/frame/1/0.webp",
+    "previews/entities/DNOB/frame/2/0.webp",
+    "previews/entities/DNOB/frame/3/0.webp",
+    "previews/entities/DNOB/frame/4/0.webp",
+    "previews/entities/DNOB/frame/5/0.webp"
+   ]
+  },
+  {
+   "id": "DOG",
+   "kind": "infantry",
+   "display_name": "警犬",
+   "internal_name": "Attack Dog",
+   "preview": {
+    "format": "shp",
+    "supports_facing": true,
+    "frame_count": 172
+   },
+   "thumbs": [
+    "previews/entities/DOG/thumbnail/0/0.webp",
+    "previews/entities/DOG/thumbnail/1/0.webp",
+    "previews/entities/DOG/thumbnail/2/0.webp",
+    "previews/entities/DOG/thumbnail/3/0.webp"
+   ],
+   "frames": [
+    "previews/entities/DOG/frame/0/0.webp",
+    "previews/entities/DOG/frame/1/0.webp",
+    "previews/entities/DOG/frame/2/0.webp",
+    "previews/entities/DOG/frame/3/0.webp",
+    "previews/entities/DOG/frame/4/0.webp",
+    "previews/entities/DOG/frame/5/0.webp"
+   ]
+  },
+  {
+   "id": "EINS",
+   "kind": "infantry",
+   "display_name": "爱因斯坦",
+   "internal_name": "Albert Einstein",
+   "preview": {
+    "format": "shp",
+    "supports_facing": true,
+    "frame_count": 182
+   },
+   "thumbs": [
+    "previews/entities/EINS/thumbnail/0/0.webp",
+    "previews/entities/EINS/thumbnail/1/0.webp",
+    "previews/entities/EINS/thumbnail/2/0.webp",
+    "previews/entities/EINS/thumbnail/3/0.webp"
+   ],
+   "frames": [
+    "previews/entities/EINS/frame/0/0.webp",
+    "previews/entities/EINS/frame/1/0.webp",
+    "previews/entities/EINS/frame/2/0.webp",
+    "previews/entities/EINS/frame/3/0.webp",
+    "previews/entities/EINS/frame/4/0.webp",
+    "previews/entities/EINS/frame/5/0.webp"
+   ]
+  },
+  {
+   "id": "GAGATE_A",
+   "kind": "building",
+   "display_name": "闸门",
+   "internal_name": "Guard Border Crossing",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 21
+   },
+   "thumbs": [
+    "previews/entities/GAGATE_A/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/GAGATE_A/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "GALITE",
+   "kind": "building",
+   "display_name": "Light Post",
+   "internal_name": "Light Post",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 2
+   },
+   "thumbs": [
+    "previews/entities/GALITE/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/GALITE/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "GASAND",
+   "kind": "building",
+   "display_name": "沙袋",
+   "internal_name": "Sandbags",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 48
+   },
+   "thumbs": [
+    "previews/entities/GASAND/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/GASAND/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "GRENLAMP",
+   "kind": "building",
+   "display_name": "Green Light Post",
+   "internal_name": "Green Light Post",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 2
+   },
+   "thumbs": [
+    "previews/entities/GRENLAMP/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/GRENLAMP/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "INBLULMP",
+   "kind": "building",
+   "display_name": "Invisible Blue Light Post",
+   "internal_name": "Invisible Blue Light Post",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 2
+   },
+   "thumbs": [
+    "previews/entities/INBLULMP/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/INBLULMP/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "INGALITE",
+   "kind": "building",
+   "display_name": "Invisible Light Post",
+   "internal_name": "Invisible Light Post",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 2
+   },
+   "thumbs": [
+    "previews/entities/INGALITE/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/INGALITE/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "INGRNLMP",
+   "kind": "building",
+   "display_name": "Invisible Green Light Post",
+   "internal_name": "Invisible Green Light Post",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 2
+   },
+   "thumbs": [
+    "previews/entities/INGRNLMP/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/INGRNLMP/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "INORANLAMP",
+   "kind": "building",
+   "display_name": "Orange Light Post",
+   "internal_name": "Orange Light Post",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 2
+   },
+   "thumbs": [
+    "previews/entities/INORANLAMP/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/INORANLAMP/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "INPURPLAMP",
+   "kind": "building",
+   "display_name": "Invisible Purple Light Post",
+   "internal_name": "Invisible Purple Light Post",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 2
+   },
+   "thumbs": [
+    "previews/entities/INPURPLAMP/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/INPURPLAMP/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "INREDLMP",
+   "kind": "building",
+   "display_name": "Invisible Red Light Post",
+   "internal_name": "Invisible Red Light Post",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 2
+   },
+   "thumbs": [
+    "previews/entities/INREDLMP/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/INREDLMP/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "INYELWLAMP",
+   "kind": "building",
+   "display_name": "Invisible Yellow Light Post",
+   "internal_name": "Invisible Yellow Light Post",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 2
+   },
+   "thumbs": [
+    "previews/entities/INYELWLAMP/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/INYELWLAMP/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "JOSH",
+   "kind": "infantry",
+   "display_name": "猴子",
+   "internal_name": "Animal Monkey",
+   "preview": {
+    "format": "shp",
+    "supports_facing": true,
+    "frame_count": 164
+   },
+   "thumbs": [
+    "previews/entities/JOSH/thumbnail/0/0.webp",
+    "previews/entities/JOSH/thumbnail/1/0.webp",
+    "previews/entities/JOSH/thumbnail/2/0.webp",
+    "previews/entities/JOSH/thumbnail/3/0.webp"
+   ],
+   "frames": [
+    "previews/entities/JOSH/frame/0/0.webp",
+    "previews/entities/JOSH/frame/1/0.webp",
+    "previews/entities/JOSH/frame/2/0.webp",
+    "previews/entities/JOSH/frame/3/0.webp",
+    "previews/entities/JOSH/frame/4/0.webp",
+    "previews/entities/JOSH/frame/5/0.webp"
+   ]
+  },
+  {
+   "id": "MAYAN",
+   "kind": "building",
+   "display_name": "马雅金字塔",
+   "internal_name": "Mayan Prism Pyramid",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 4
+   },
+   "thumbs": [
+    "previews/entities/MAYAN/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/MAYAN/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "MUMY",
+   "kind": "infantry",
+   "display_name": "木乃伊",
+   "internal_name": "Evil Mummy",
+   "preview": {
+    "format": "shp",
+    "supports_facing": true,
+    "frame_count": 164
+   },
+   "thumbs": [
+    "previews/entities/MUMY/thumbnail/0/0.webp",
+    "previews/entities/MUMY/thumbnail/1/0.webp",
+    "previews/entities/MUMY/thumbnail/2/0.webp",
+    "previews/entities/MUMY/thumbnail/3/0.webp"
+   ],
+   "frames": [
+    "previews/entities/MUMY/frame/0/0.webp",
+    "previews/entities/MUMY/frame/1/0.webp",
+    "previews/entities/MUMY/frame/2/0.webp",
+    "previews/entities/MUMY/frame/3/0.webp",
+    "previews/entities/MUMY/frame/4/0.webp",
+    "previews/entities/MUMY/frame/5/0.webp"
+   ]
+  },
+  {
+   "id": "NAPSYA",
+   "kind": "building",
+   "display_name": "心灵控制增幅器",
+   "internal_name": "Psychic Amplifier",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 3
+   },
+   "thumbs": [
+    "previews/entities/NAPSYA/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/NAPSYA/effects/355887f3-7e2c-5efd-94e8-bb9b94305440/unit/0/0-shadow-28.webp",
+    "previews/entities/NAPSYA/effects/355887f3-7e2c-5efd-94e8-bb9b94305440/unit/0/0-shadow-none.webp",
+    "previews/entities/NAPSYA/effects/355887f3-7e2c-5efd-94e8-bb9b94305440/unit/0/1-shadow-29.webp",
+    "previews/entities/NAPSYA/effects/355887f3-7e2c-5efd-94e8-bb9b94305440/unit/0/10-shadow-38.webp",
+    "previews/entities/NAPSYA/effects/355887f3-7e2c-5efd-94e8-bb9b94305440/unit/0/11-shadow-39.webp",
+    "previews/entities/NAPSYA/effects/355887f3-7e2c-5efd-94e8-bb9b94305440/unit/0/12-shadow-40.webp"
+   ]
+  },
+  {
+   "id": "NEGLAMP",
+   "kind": "building",
+   "display_name": "Negative Light Post",
+   "internal_name": "Negative Light Post",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 2
+   },
+   "thumbs": [
+    "previews/entities/NEGLAMP/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/NEGLAMP/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "NEGRED",
+   "kind": "building",
+   "display_name": "Negative Red Light",
+   "internal_name": "Negative Red Light",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 2
+   },
+   "thumbs": [
+    "previews/entities/NEGRED/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/NEGRED/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "POLARB",
+   "kind": "infantry",
+   "display_name": "北极熊",
+   "internal_name": "Animal Polar Bear",
+   "preview": {
+    "format": "shp",
+    "supports_facing": true,
+    "frame_count": 164
+   },
+   "thumbs": [
+    "previews/entities/POLARB/thumbnail/0/0.webp",
+    "previews/entities/POLARB/thumbnail/1/0.webp",
+    "previews/entities/POLARB/thumbnail/2/0.webp",
+    "previews/entities/POLARB/thumbnail/3/0.webp"
+   ],
+   "frames": [
+    "previews/entities/POLARB/frame/0/0.webp",
+    "previews/entities/POLARB/frame/1/0.webp",
+    "previews/entities/POLARB/frame/2/0.webp",
+    "previews/entities/POLARB/frame/3/0.webp",
+    "previews/entities/POLARB/frame/4/0.webp",
+    "previews/entities/POLARB/frame/5/0.webp"
+   ]
+  },
+  {
+   "id": "PRES",
+   "kind": "infantry",
+   "display_name": "总统",
+   "internal_name": "President",
+   "preview": {
+    "format": "shp",
+    "supports_facing": true,
+    "frame_count": 182
+   },
+   "thumbs": [
+    "previews/entities/PRES/thumbnail/0/0.webp",
+    "previews/entities/PRES/thumbnail/1/0.webp",
+    "previews/entities/PRES/thumbnail/2/0.webp",
+    "previews/entities/PRES/thumbnail/3/0.webp"
+   ],
+   "frames": [
+    "previews/entities/PRES/frame/0/0.webp",
+    "previews/entities/PRES/frame/1/0.webp",
+    "previews/entities/PRES/frame/2/0.webp",
+    "previews/entities/PRES/frame/3/0.webp",
+    "previews/entities/PRES/frame/4/0.webp",
+    "previews/entities/PRES/frame/5/0.webp"
+   ]
+  },
+  {
+   "id": "PURPLAMP",
+   "kind": "building",
+   "display_name": "Purple Light Post",
+   "internal_name": "Purple Light Post",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 2
+   },
+   "thumbs": [
+    "previews/entities/PURPLAMP/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/PURPLAMP/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "REDLAMP",
+   "kind": "building",
+   "display_name": "Red Light Post",
+   "internal_name": "Red Light Post",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 2
+   },
+   "thumbs": [
+    "previews/entities/REDLAMP/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/REDLAMP/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "RMNV",
+   "kind": "infantry",
+   "display_name": "洛马诺夫总理",
+   "internal_name": "Romanov",
+   "preview": {
+    "format": "shp",
+    "supports_facing": true,
+    "frame_count": 196
+   },
+   "thumbs": [
+    "previews/entities/RMNV/thumbnail/0/0.webp",
+    "previews/entities/RMNV/thumbnail/1/0.webp",
+    "previews/entities/RMNV/thumbnail/2/0.webp",
+    "previews/entities/RMNV/thumbnail/3/0.webp"
+   ],
+   "frames": [
+    "previews/entities/RMNV/frame/0/0.webp",
+    "previews/entities/RMNV/frame/1/0.webp",
+    "previews/entities/RMNV/frame/2/0.webp",
+    "previews/entities/RMNV/frame/3/0.webp",
+    "previews/entities/RMNV/frame/4/0.webp",
+    "previews/entities/RMNV/frame/5/0.webp"
+   ]
+  },
+  {
+   "id": "SNODAYLAMP",
+   "kind": "building",
+   "display_name": "InvisibleSnowDayLamp",
+   "internal_name": "InvisibleSnowDayLamp",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 2
+   },
+   "thumbs": [
+    "previews/entities/SNODAYLAMP/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/SNODAYLAMP/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "SNODUSLAMP",
+   "kind": "building",
+   "display_name": "InvisibleSnowDuskLamp",
+   "internal_name": "InvisibleSnowDuskLamp",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 2
+   },
+   "thumbs": [
+    "previews/entities/SNODUSLAMP/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/SNODUSLAMP/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "SNOMORLAMP",
+   "kind": "building",
+   "display_name": "InvisibleSnowMorningLamp",
+   "internal_name": "InvisibleSnowMorningLamp",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 2
+   },
+   "thumbs": [
+    "previews/entities/SNOMORLAMP/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/SNOMORLAMP/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "SNONITLAMP",
+   "kind": "building",
+   "display_name": "InvisibleSnowNightLamp",
+   "internal_name": "InvisibleSnowNightLamp",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 2
+   },
+   "thumbs": [
+    "previews/entities/SNONITLAMP/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/SNONITLAMP/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "STLN",
+   "kind": "infantry",
+   "display_name": "健美先生",
+   "internal_name": "Bodybuilder",
+   "preview": {
+    "format": "shp",
+    "supports_facing": true,
+    "frame_count": 340
+   },
+   "thumbs": [
+    "previews/entities/STLN/thumbnail/0/0.webp",
+    "previews/entities/STLN/thumbnail/1/0.webp",
+    "previews/entities/STLN/thumbnail/2/0.webp",
+    "previews/entities/STLN/thumbnail/3/0.webp"
+   ],
+   "frames": [
+    "previews/entities/STLN/frame/0/0.webp",
+    "previews/entities/STLN/frame/1/0.webp",
+    "previews/entities/STLN/frame/2/0.webp",
+    "previews/entities/STLN/frame/3/0.webp",
+    "previews/entities/STLN/frame/4/0.webp",
+    "previews/entities/STLN/frame/5/0.webp"
+   ]
+  },
+  {
+   "id": "TEMDAYLAMP",
+   "kind": "building",
+   "display_name": "InvisibleTemperateDayLamp",
+   "internal_name": "InvisibleTemperateDayLamp",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 2
+   },
+   "thumbs": [
+    "previews/entities/TEMDAYLAMP/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/TEMDAYLAMP/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "TEMDUSLAMP",
+   "kind": "building",
+   "display_name": "InvisibleTemperateDuskLamp",
+   "internal_name": "InvisibleTemperateDuskLamp",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 2
+   },
+   "thumbs": [
+    "previews/entities/TEMDUSLAMP/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/TEMDUSLAMP/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "TEMMORLAMP",
+   "kind": "building",
+   "display_name": "InvisibleTemperateMorningLamp",
+   "internal_name": "InvisibleTemperateMorningLamp",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 2
+   },
+   "thumbs": [
+    "previews/entities/TEMMORLAMP/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/TEMMORLAMP/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "TEMNITLAMP",
+   "kind": "building",
+   "display_name": "InvisibleTemperateNightLamp",
+   "internal_name": "InvisibleTemperateNightLamp",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 2
+   },
+   "thumbs": [
+    "previews/entities/TEMNITLAMP/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/TEMNITLAMP/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "TSTLAMP",
+   "kind": "building",
+   "display_name": "AlphaLightPost",
+   "internal_name": "AlphaLightPost",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 2
+   },
+   "thumbs": [
+    "previews/entities/TSTLAMP/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/TSTLAMP/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "WWLF",
+   "kind": "infantry",
+   "display_name": "木乃伊",
+   "internal_name": "Werewolf",
+   "preview": {
+    "format": "shp",
+    "supports_facing": true,
+    "frame_count": 164
+   },
+   "thumbs": [
+    "previews/entities/WWLF/thumbnail/0/0.webp",
+    "previews/entities/WWLF/thumbnail/1/0.webp",
+    "previews/entities/WWLF/thumbnail/2/0.webp",
+    "previews/entities/WWLF/thumbnail/3/0.webp"
+   ],
+   "frames": [
+    "previews/entities/WWLF/frame/0/0.webp",
+    "previews/entities/WWLF/frame/1/0.webp",
+    "previews/entities/WWLF/frame/2/0.webp",
+    "previews/entities/WWLF/frame/3/0.webp",
+    "previews/entities/WWLF/frame/4/0.webp",
+    "previews/entities/WWLF/frame/5/0.webp"
+   ]
+  },
+  {
+   "id": "YADOG",
+   "kind": "infantry",
+   "display_name": "警犬",
+   "internal_name": "Allied Attack Dog (Yuri version)",
+   "preview": {
+    "format": "shp",
+    "supports_facing": true,
+    "frame_count": 172
+   },
+   "thumbs": [
+    "previews/entities/YADOG/thumbnail/0/0.webp",
+    "previews/entities/YADOG/thumbnail/1/0.webp",
+    "previews/entities/YADOG/thumbnail/2/0.webp",
+    "previews/entities/YADOG/thumbnail/3/0.webp"
+   ],
+   "frames": [
+    "previews/entities/YADOG/frame/0/0.webp",
+    "previews/entities/YADOG/frame/1/0.webp",
+    "previews/entities/YADOG/frame/2/0.webp",
+    "previews/entities/YADOG/frame/3/0.webp",
+    "previews/entities/YADOG/frame/4/0.webp",
+    "previews/entities/YADOG/frame/5/0.webp"
+   ]
+  },
+  {
+   "id": "YAPPPT",
+   "kind": "building",
+   "display_name": "心灵控制器",
+   "internal_name": "Partially Built Psychic Dominator",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 3
+   },
+   "thumbs": [
+    "previews/entities/YAPPPT/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/YAPPPT/frame/0/0.webp"
+   ]
+  },
+  {
+   "id": "YDOG",
+   "kind": "infantry",
+   "display_name": "警犬",
+   "internal_name": "Attack Dog (Yuri version)",
+   "preview": {
+    "format": "shp",
+    "supports_facing": true,
+    "frame_count": 172
+   },
+   "thumbs": [
+    "previews/entities/YDOG/thumbnail/0/0.webp",
+    "previews/entities/YDOG/thumbnail/1/0.webp",
+    "previews/entities/YDOG/thumbnail/2/0.webp",
+    "previews/entities/YDOG/thumbnail/3/0.webp"
+   ],
+   "frames": [
+    "previews/entities/YDOG/frame/0/0.webp",
+    "previews/entities/YDOG/frame/1/0.webp",
+    "previews/entities/YDOG/frame/2/0.webp",
+    "previews/entities/YDOG/frame/3/0.webp",
+    "previews/entities/YDOG/frame/4/0.webp",
+    "previews/entities/YDOG/frame/5/0.webp"
+   ]
+  },
+  {
+   "id": "YELWLAMP",
+   "kind": "building",
+   "display_name": "Yellow Light Post",
+   "internal_name": "Yellow Light Post",
+   "preview": {
+    "format": "shp",
+    "supports_facing": false,
+    "frame_count": 2
+   },
+   "thumbs": [
+    "previews/entities/YELWLAMP/thumbnail/0/0.webp"
+   ],
+   "frames": [
+    "previews/entities/YELWLAMP/frame/0/0.webp"
+   ]
+  }
+ ]
+}
