@@ -1,9 +1,9 @@
 # M2 开发步骤（M2a / M2b 分段执行）
 
-Status: ready — 2026-12-24
-总纲与类型契约见 `docs/m2_plan.md`，测试细则见 `docs/m2_test_steps.md`，验收目标见 `docs/vertical_slice.md`。
+Status: ready — 2026-12-24（分支 `feat/m2-implementation`）
+总纲与类型契约见 `docs/m2_plan.md`（含第 0 节分支与版本控制约定），测试细则见 `docs/m2_test_steps.md`，验收目标见 `docs/vertical_slice.md`。
 
-执行原则：**先 M2a 后 M2b；M2a 不开 Godot、纯 xUnit 验完规则闭环才进 M2b。** 每步完成后跑对应测试并确认 0 error / 0 warning。
+执行原则：**先 M2a 后 M2b；M2a 不开 Godot、纯 xUnit 验完规则闭环才进 M2b。** 每步完成后跑对应测试并确认 0 error / 0 warning；本分支所有改动不得落到 `main`。
 
 ---
 

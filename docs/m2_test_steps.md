@@ -1,7 +1,7 @@
 # M2 测试步骤与验收清单
 
-Status: ready — 2026-12-24
-配套：`docs/m2_plan.md`（契约与决策门）、`docs/m2_dev_steps.md`（开发顺序）；M1 的 31 条用例见 `docs/m1_test_steps.md`。
+Status: ready — 2026-12-24（分支 `feat/m2-implementation`）
+配套：`docs/m2_plan.md`（契约与决策门、第 0 节分支约定）、`docs/m2_dev_steps.md`（开发顺序）；M1 的 31 条用例见 `docs/m1_test_steps.md`。
 
 ## 1. 测试策略
 

@@ -1,7 +1,14 @@
 # M2 实施总纲（Vertical Slice）
 
-Status: ready — 2026-12-24
+Status: ready — 2026-12-24（分支 `feat/m2-implementation`）
 前置：`docs/m1_plan.md` 已完成并冻结；`docs/vertical_slice.md` 为验收目标；`docs/rules.md`、`docs/asset_pipeline.md` 为数据与资产依据。
+
+## 0. 分支与版本控制约定
+
+- M2 的全部文档与代码只在 `feat/m2-implementation` 上推进；`main` 保持 M1 冻结基线（`m1` tag 钉在 `0088f99`），不写入 M2 产物。
+- M2 三份执行文档从 `0088f99` 中移出：`main` 在 `345ec42` 删除了它们，本分支保留并继续维护。将来把本分支合回 `main` 时，会出现 modify/delete 冲突，**一律保留本分支的文档版本**，不要接受 main 的删除。
+- M1 若发现 bug：从 `main` 切 `hotfix/...` 修复，合回 `main` 后再 `git merge main` 同步进本分支；不移动 `m1` tag。
+- M2 验收通过后：`git switch main && git merge --no-ff feat/m2-implementation && git tag -a m2 -m "M2 vertical slice"`，再推送 `main` 与 `m2` tag。M3/M4 沿用同一模式，各自从 `main` 切 `feat/m3-...` / `feat/m4-...`。
 
 ## 1. 目标与定位
 
