@@ -20,6 +20,15 @@ public sealed class AssetLoader
 {
     private const string ManifestResourcePath = "res://assets/manifest.json";
 
+    // M3c Step 9 visual gate: P1 candidate buildings are normalized to match P0
+    // footprint coverage without altering the frozen inventory GLBs.
+    private static readonly Dictionary<string, float> VisualGateScales = new(StringComparer.Ordinal)
+    {
+        ["gapill"] = 1.50f,
+        ["gatech"] = 0.90f,
+        ["gaorep"] = 0.67f,
+    };
+
     private readonly Dictionary<string, AssetModelInfo> _info = new(StringComparer.Ordinal);
     private readonly Dictionary<string, PackedScene> _scenes = new(StringComparer.Ordinal);
     private readonly Dictionary<string, ArrayMesh> _mergedMeshes = new(StringComparer.Ordinal);
@@ -61,6 +70,7 @@ public sealed class AssetLoader
             }
 
             mergedWrapper.AddChild(meshInstance);
+            ApplyVisualGateScale(mergedWrapper, assetId);
             mergedWrapper.SetMeta("asset_id", assetId);
             return mergedWrapper;
         }
@@ -100,8 +110,17 @@ public sealed class AssetLoader
         }
 
         wrapper.AddChild(model);
+        ApplyVisualGateScale(wrapper, assetId);
         wrapper.SetMeta("asset_id", assetId);
         return wrapper;
+    }
+
+    private static void ApplyVisualGateScale(Node3D wrapper, string assetId)
+    {
+        if (VisualGateScales.TryGetValue(assetId, out var scale))
+        {
+            wrapper.Scale = new Vector3(scale, scale, scale);
+        }
     }
 
     private void LoadManifest()
@@ -191,12 +210,10 @@ public sealed class AssetLoader
         var root = scene.Instantiate();
         try
         {
+            // M3 units may carry an unused Skeleton3D from glTF export; bake their
+            // bind-pose geometry into a static merged mesh (no skeletal clips in M3).
             var meshInstances = Descendants(root).OfType<MeshInstance3D>().ToArray();
-            if (meshInstances.Length < 2 ||
-                Descendants(root).Any(node => node is Skeleton3D))
-            {
-                return false;
-            }
+            if (meshInstances.Length == 0) return false;
 
             var batches = new Dictionary<ulong, SurfaceBatch>();
             WalkModel(root, Transform3D.Identity, batches);

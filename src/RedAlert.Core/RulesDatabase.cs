@@ -32,7 +32,10 @@ public sealed record BuildingSpec(
     string ProducesItemId,
     string ProducesQueueKey,
     string Armor,
-    string Provenance);
+    string Provenance,
+    string WeaponId = "",
+    int SightCells = 0,
+    int OreBonusPercent = 0);
 
 public sealed record WeaponSpec(
     string Id,
@@ -223,6 +226,9 @@ public sealed class RulesDatabase
 
             var armor = RequireNonEmptyString(item, "armor", source, path);
             var provenance = RequireNonEmptyString(item, "provenance", source, path);
+            var weaponId = OptionalString(item, "weapon_id", source, path);
+            var sightCells = OptionalNonNegativeInt(item, "sight_cells", source, path);
+            var oreBonusPercent = OptionalNonNegativeInt(item, "ore_bonus_percent", source, path);
 
             result.Add(new BuildingSpec(
                 id,
@@ -237,7 +243,10 @@ public sealed class RulesDatabase
                 producesItemId,
                 producesQueueKey,
                 armor,
-                provenance));
+                provenance,
+                weaponId,
+                sightCells,
+                oreBonusPercent));
             index++;
         }
 
@@ -384,6 +393,14 @@ public sealed class RulesDatabase
                     $"unknown unit id '{building.ProducesItemId}'");
             }
 
+            if (!weaponById.ContainsKey(building.WeaponId) && building.WeaponId.Length > 0)
+            {
+                throw Fail(
+                    source,
+                    $"$.buildings[{i}].weapon_id",
+                    $"unknown weapon id '{building.WeaponId}'");
+            }
+
             foreach (var weapon in weapons)
             {
                 if (!IsArmorCovered(weapon, building.Armor))
@@ -395,6 +412,8 @@ public sealed class RulesDatabase
                 }
             }
         }
+
+        ValidatePrerequisiteGraph(source, buildings);
 
         for (var i = 0; i < units.Count; i++)
         {
@@ -412,6 +431,24 @@ public sealed class RulesDatabase
                 throw Fail(source, $"$.units[{i}].weapon_id", $"unknown weapon id '{unit.WeaponId}'");
             }
 
+            var hasProducer = false;
+            foreach (var building in buildings)
+            {
+                if (building.ProducesQueueKey == unit.QueueKey)
+                {
+                    hasProducer = true;
+                    break;
+                }
+            }
+
+            if (!hasProducer)
+            {
+                throw Fail(
+                    source,
+                    $"$.units[{i}].queue_key",
+                    $"no building produces queue_key '{unit.QueueKey}'");
+            }
+
             foreach (var weapon in weapons)
             {
                 if (!IsArmorCovered(weapon, unit.Armor))
@@ -423,6 +460,59 @@ public sealed class RulesDatabase
                 }
             }
         }
+    }
+
+    private static void ValidatePrerequisiteGraph(string source, List<BuildingSpec> buildings)
+    {
+        var byId = new Dictionary<string, BuildingSpec>(StringComparer.Ordinal);
+        for (var i = 0; i < buildings.Count; i++)
+        {
+            byId[buildings[i].Id] = buildings[i];
+        }
+
+        var state = new Dictionary<string, int>(StringComparer.Ordinal);
+        for (var i = 0; i < buildings.Count; i++)
+        {
+            VisitPrerequisites(i, buildings, byId, state, source);
+        }
+    }
+
+    private static void VisitPrerequisites(
+        int index,
+        List<BuildingSpec> buildings,
+        Dictionary<string, BuildingSpec> byId,
+        Dictionary<string, int> state,
+        string source)
+    {
+        var building = buildings[index];
+        if (state.TryGetValue(building.Id, out var current))
+        {
+            if (current == 1)
+            {
+                throw Fail(
+                    source,
+                    $"$.buildings[{index}].prerequisites",
+                    $"prerequisite cycle involving '{building.Id}'");
+            }
+
+            return;
+        }
+
+        state[building.Id] = 1;
+        foreach (var prerequisite in building.Prerequisites)
+        {
+            if (!byId.TryGetValue(prerequisite, out var dependency))
+            {
+                throw Fail(
+                    source,
+                    $"$.buildings[{index}].prerequisites",
+                    $"unknown building id '{prerequisite}'");
+            }
+
+            VisitPrerequisites(buildings.IndexOf(dependency), buildings, byId, state, source);
+        }
+
+        state[building.Id] = 2;
     }
 
     private static bool IsArmorCovered(WeaponSpec weapon, string armor)
@@ -468,6 +558,37 @@ public sealed class RulesDatabase
         }
 
         return value;
+    }
+
+    private static string OptionalString(
+        JsonElement parent,
+        string name,
+        string source,
+        string path)
+    {
+        if (!parent.TryGetProperty(name, out var value)) return string.Empty;
+        if (value.ValueKind != JsonValueKind.String)
+        {
+            throw Fail(source, $"{path}.{name}", "must be a string");
+        }
+
+        return value.GetString() ?? string.Empty;
+    }
+
+    private static int OptionalNonNegativeInt(
+        JsonElement parent,
+        string name,
+        string source,
+        string path)
+    {
+        if (!parent.TryGetProperty(name, out var value)) return 0;
+        if (value.ValueKind != JsonValueKind.Number || !value.TryGetInt32(out var result))
+        {
+            throw Fail(source, $"{path}.{name}", "must be an integer");
+        }
+
+        if (result < 0) throw Fail(source, $"{path}.{name}", "must be >= 0");
+        return result;
     }
 
     private static string RequireString(JsonElement parent, string name, string source, string path)

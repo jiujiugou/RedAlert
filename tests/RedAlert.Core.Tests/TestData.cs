@@ -8,6 +8,12 @@ internal static class TestData
     private static readonly Lazy<string> LazyRepoRoot = new(FindRepoRoot);
     private static readonly Lazy<RulesDatabase> LazyRules = new(() => RulesDatabase.Load(RulesPath));
     private static readonly Lazy<SliceMap> LazyMap = new(() => SliceMap.Load(MapPath));
+    private static readonly Lazy<RulesDatabase> LazyM3Rules =
+        new(() => RulesDatabase.Load(M3RulesPath));
+    private static readonly Lazy<SkirmishMapCatalog> LazyM3Catalog =
+        new(() => SkirmishMapCatalog.Load(M3MapsPath, M3Rules));
+    private static readonly Lazy<SkirmishAiProfile> LazyM3AiProfile =
+        new(() => SkirmishAiProfile.Load(M3AiProfilePath, M3Rules));
 
     public static string RepoRoot => LazyRepoRoot.Value;
     public static string RulesPath => Path.Combine(RepoRoot, "data", "rules", "rules.json");
@@ -16,6 +22,35 @@ internal static class TestData
     public static string MapJson => File.ReadAllText(MapPath);
     public static RulesDatabase Rules => LazyRules.Value;
     public static SliceMap Map => LazyMap.Value;
+
+    public static string M3RulesPath => Path.Combine(RepoRoot, "data", "rules", "m3_rules.json");
+    public static string M3MapsPath => Path.Combine(RepoRoot, "data", "maps", "m3_maps.json");
+    public static string M3AiProfilePath => Path.Combine(RepoRoot, "data", "ai", "skirmish_normal.json");
+    public static string M3RulesJson => File.ReadAllText(M3RulesPath);
+    public static string M3AiProfileJson => File.ReadAllText(M3AiProfilePath);
+    public static RulesDatabase M3Rules => LazyM3Rules.Value;
+    public static SkirmishMapCatalog M3Catalog => LazyM3Catalog.Value;
+    public static SkirmishAiProfile M3AiProfile => LazyM3AiProfile.Value;
+    public static SkirmishMap TwinBasins => M3Catalog.GetMap("m3_twin_basins");
+    public static SkirmishMap IronCrossing => M3Catalog.GetMap("m3_iron_crossing");
+
+    public static string M3MapJson(string mapId)
+    {
+        return File.ReadAllText(Path.Combine(RepoRoot, "data", "maps", $"{mapId}.json"));
+    }
+
+    public static Simulation NewSkirmish(
+        string mapId = "m3_twin_basins",
+        SkirmishAiProfile? aiProfile = null,
+        int? startingCredits = null)
+    {
+        return Simulation.CreateSkirmishScenario(
+            M3Rules,
+            M3Catalog.GetMap(mapId),
+            aiProfile,
+            startingCredits);
+    }
+
 
     public static Simulation NewSlice(int? credits = null)
     {

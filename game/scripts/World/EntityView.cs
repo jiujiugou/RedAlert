@@ -15,6 +15,13 @@ public partial class EntityView : Node3D
     private static readonly Color ProgressColor = new Color(1.0f, 0.82f, 0.20f);
     private static readonly Color FallbackUnitColor = new Color(0.20f, 0.45f, 0.95f);
     private static readonly Color FallbackBuildingColor = new Color(0.82f, 0.82f, 0.86f);
+    private static readonly HashSet<string> InfantryTypes = new(StringComparer.Ordinal)
+    {
+        "a_rifleman",
+        "a_rocket",
+        "a_grenadier",
+    };
+    private const float BuildingPopDuration = 0.28f;
 
     private readonly Dictionary<int, UnitVisual> _unitViews = new();
     private readonly Dictionary<int, BuildingVisual> _buildingViews = new();
@@ -22,6 +29,9 @@ public partial class EntityView : Node3D
 
     private AssetLoader _assetLoader = null!;
     private RulesDatabase _rules = null!;
+    private PresentationFx? _fx;
+    private float _animTime;
+    public bool AnimationPaused { get; set; }
     private BoxMesh _selectionMesh = null!;
     private BoxMesh _barMesh = null!;
     private BoxMesh _oreMesh = null!;
@@ -37,10 +47,131 @@ public partial class EntityView : Node3D
     private GridPos[] _lastOreCells = Array.Empty<GridPos>();
     private bool _oreBuilt;
 
-    public void Configure(AssetLoader assetLoader, RulesDatabase rules)
+    public void Configure(AssetLoader assetLoader, RulesDatabase rules, PresentationFx? fx = null)
     {
         _assetLoader = assetLoader;
         _rules = rules;
+        _fx = fx;
+    }
+
+    public void HandleEvents(IReadOnlyList<SimulationEvent> events)
+    {
+        if (_fx is null) return;
+        foreach (var simulationEvent in events)
+        {
+            switch (simulationEvent.Kind)
+            {
+                case "weapon_fired":
+                    HandleWeaponFired(simulationEvent.EntityId);
+                    break;
+                case "entity_destroyed":
+                    HandleEntityDestroyed(simulationEvent.EntityId, simulationEvent.Detail);
+                    break;
+                case "production_completed":
+                    if (_rules.Buildings.ContainsKey(simulationEvent.Detail) &&
+                        _buildingViews.TryGetValue(simulationEvent.EntityId, out var completed))
+                    {
+                        completed.PopTimer = BuildingPopDuration;
+                    }
+
+                    break;
+            }
+        }
+    }
+
+    public override void _Process(double delta)
+    {
+        if (AnimationPaused) return;
+        var dt = (float)delta;
+        _animTime += dt;
+
+        foreach (var visual in _unitViews.Values)
+        {
+            if (visual.Recoil > 0f)
+            {
+                visual.Recoil = Mathf.Max(0f, visual.Recoil - dt * 4.5f);
+            }
+
+            var bob = 0f;
+            var pitch = 0f;
+            var roll = 0f;
+            if (visual.Moving)
+            {
+                if (visual.IsInfantry)
+                {
+                    bob = Mathf.Abs(Mathf.Sin(_animTime * 9f + visual.Phase)) * 0.16f;
+                }
+                else
+                {
+                    bob = Mathf.Sin(_animTime * 12f + visual.Phase) * 0.035f;
+                    pitch = Mathf.Sin(_animTime * 11f + visual.Phase) * 0.035f;
+                    roll = Mathf.Sin(_animTime * 8f + visual.Phase) * 0.025f;
+                }
+            }
+
+            visual.Model.Position = new Vector3(-visual.Recoil * 0.28f, bob, 0f);
+            visual.Model.Rotation = new Vector3(pitch, 0f, roll);
+        }
+
+        foreach (var visual in _buildingViews.Values)
+        {
+            if (visual.PopTimer <= 0f) continue;
+            visual.PopTimer = Mathf.Max(0f, visual.PopTimer - dt);
+            var progress = 1f - visual.PopTimer / BuildingPopDuration;
+            var factor = 0.80f + 0.20f * Mathf.Sin(progress * Mathf.Pi * 0.5f);
+            factor += 0.05f * Mathf.Sin(progress * Mathf.Pi) * (1f - progress);
+            visual.Model.Scale = visual.PopTimer <= 0f
+                ? visual.BaseScale
+                : visual.BaseScale * factor;
+        }
+    }
+
+    private void HandleWeaponFired(int attackerId)
+    {
+        if (_unitViews.TryGetValue(attackerId, out var unitVisual))
+        {
+            var forward = new Vector3(
+                Mathf.Cos(unitVisual.Yaw),
+                0f,
+                -Mathf.Sin(unitVisual.Yaw));
+            var position = unitVisual.Root.Position +
+                           new Vector3(0f, unitVisual.ModelHeight * 0.65f, 0f) +
+                           forward * (GrayboxConstants.CellSizeM * 0.42f);
+            _fx!.SpawnFlash(position);
+            unitVisual.Recoil = 1f;
+            return;
+        }
+
+        if (_buildingViews.TryGetValue(attackerId, out var buildingVisual))
+        {
+            var position = buildingVisual.Root.Position +
+                           new Vector3(0f, buildingVisual.ModelHeight * 0.65f, 0f);
+            _fx!.SpawnFlash(position);
+        }
+    }
+
+    private void HandleEntityDestroyed(int entityId, string typeId)
+    {
+        Vector3 position;
+        if (_unitViews.TryGetValue(entityId, out var unitVisual))
+        {
+            position = unitVisual.Root.Position + new Vector3(0f, unitVisual.ModelHeight * 0.4f, 0f);
+        }
+        else if (_buildingViews.TryGetValue(entityId, out var buildingVisual))
+        {
+            position = buildingVisual.Root.Position + new Vector3(0f, buildingVisual.ModelHeight * 0.4f, 0f);
+        }
+        else
+        {
+            return;
+        }
+
+        var size = _rules.Buildings.ContainsKey(typeId)
+            ? "large"
+            : typeId is "a_light_tank" or "a_medium_tank" or "a_ore_truck"
+                ? "medium"
+                : "small";
+        _fx!.SpawnExplosion(size, position);
     }
 
     public override void _Ready()
@@ -124,22 +255,35 @@ public partial class EntityView : Node3D
             var z = (Mathf.Lerp(unit.PrevCell.Y, unit.Cell.Y, t) + 0.5f) * cellSize;
             var dx = unit.Cell.X - unit.PrevCell.X;
             var dz = unit.Cell.Y - unit.PrevCell.Y;
-            if (dx != 0 || dz != 0)
+            visual.Moving = dx != 0 || dz != 0;
+            if (visual.Moving)
             {
                 visual.Yaw = Mathf.Atan2(-dz, dx);
             }
 
             visual.Root.Position = new Vector3(x, 0f, z);
             visual.Root.Rotation = new Vector3(0f, visual.Yaw, 0f);
-            visual.Selection.Visible = selectedIds.Contains(unit.Id);
+            var selected = selectedIds.Contains(unit.Id);
+            if (visual.Selection.Visible != selected)
+            {
+                visual.Selection.Visible = selected;
+            }
 
             var capacity = _rules.Units.TryGetValue(unit.TypeId, out var unitSpec)
                 ? unitSpec.OreCapacity
                 : 0;
-            visual.LoadLabel.Visible = capacity > 0;
+            if (visual.LoadLabel.Visible != (capacity > 0))
+            {
+                visual.LoadLabel.Visible = capacity > 0;
+            }
+
             if (capacity > 0)
             {
-                visual.LoadLabel.Text = $"ORE {unit.OreLoad}/{capacity}";
+                var loadText = $"ORE {unit.OreLoad}/{capacity}";
+                if (visual.LoadLabel.Text != loadText)
+                {
+                    visual.LoadLabel.Text = loadText;
+                }
             }
         }
 
@@ -338,9 +482,12 @@ public partial class EntityView : Node3D
         return new UnitVisual
         {
             Root = root,
+            Model = model,
             Selection = selection,
             LoadLabel = loadLabel,
             ModelHeight = height,
+            IsInfantry = InfantryTypes.Contains(unit.TypeId),
+            Phase = (unit.Id * 1.37f) % (Mathf.Pi * 2f),
         };
     }
 
@@ -403,6 +550,8 @@ public partial class EntityView : Node3D
         return new BuildingVisual
         {
             Root = root,
+            Model = model,
+            BaseScale = model.Scale,
             Selection = selection,
             HealthFill = fill,
             HealthMaterial = healthMaterial,
@@ -569,20 +718,28 @@ public partial class EntityView : Node3D
     private sealed class UnitVisual
     {
         public required Node3D Root { get; init; }
+        public required Node3D Model { get; init; }
         public required MeshInstance3D Selection { get; init; }
         public required Label3D LoadLabel { get; init; }
         public required float ModelHeight { get; init; }
+        public required bool IsInfantry { get; init; }
+        public required float Phase { get; init; }
         public float Yaw { get; set; }
+        public float Recoil { get; set; }
+        public bool Moving { get; set; }
     }
 
     private sealed class BuildingVisual
     {
         public required Node3D Root { get; init; }
+        public required Node3D Model { get; init; }
+        public required Vector3 BaseScale { get; init; }
         public required MeshInstance3D Selection { get; init; }
         public required MeshInstance3D HealthFill { get; init; }
         public required StandardMaterial3D HealthMaterial { get; init; }
         public required float ModelHeight { get; init; }
         public required float BarWidth { get; init; }
+        public float PopTimer { get; set; }
     }
 
     private sealed class ProgressVisual

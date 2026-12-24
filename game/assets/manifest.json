@@ -1,5 +1,5 @@
 {
-  "asset_count": 15,
+  "asset_count": 21,
   "assets": {
     "a_barracks": {
       "asset_id": "a_barracks",
@@ -48,6 +48,78 @@
       "phase": "P0",
       "res_path": "res://assets/models/a_construction_yard.glb",
       "source_glb": "ra2_assets/p0_3d/a_construction_yard/a_construction_yard.glb"
+    },
+    "a_grenadier": {
+      "asset_id": "a_grenadier",
+      "bbox_m": {
+        "max": [
+          0.373,
+          0.334,
+          1.855
+        ],
+        "min": [
+          -0.305,
+          -0.364,
+          0.0
+        ]
+      },
+      "dimensions_m": {
+        "x": 0.678,
+        "y": 0.699,
+        "z": 1.855
+      },
+      "kind": "infantry",
+      "phase": "P0",
+      "res_path": "res://assets/models/a_grenadier.glb",
+      "source_glb": "ra2_assets/p0_3d/a_grenadier/a_grenadier.glb"
+    },
+    "a_light_tank": {
+      "asset_id": "a_light_tank",
+      "bbox_m": {
+        "max": [
+          2.865,
+          1.23,
+          2.783
+        ],
+        "min": [
+          -2.81,
+          -1.23,
+          0.0
+        ]
+      },
+      "dimensions_m": {
+        "x": 5.675,
+        "y": 2.46,
+        "z": 2.783
+      },
+      "kind": "vehicle",
+      "phase": "P0",
+      "res_path": "res://assets/models/a_light_tank.glb",
+      "source_glb": "ra2_assets/p0_3d/a_light_tank/a_light_tank.glb"
+    },
+    "a_medium_tank": {
+      "asset_id": "a_medium_tank",
+      "bbox_m": {
+        "max": [
+          3.415,
+          1.4,
+          3.053
+        ],
+        "min": [
+          -3.08,
+          -1.4,
+          0.0
+        ]
+      },
+      "dimensions_m": {
+        "x": 6.495,
+        "y": 2.8,
+        "z": 3.053
+      },
+      "kind": "vehicle",
+      "phase": "P0",
+      "res_path": "res://assets/models/a_medium_tank.glb",
+      "source_glb": "ra2_assets/p0_3d/a_medium_tank/a_medium_tank.glb"
     },
     "a_ore_refinery": {
       "asset_id": "a_ore_refinery",
@@ -264,6 +336,78 @@
       "phase": "P0",
       "res_path": "res://assets/models/fx_explosion_small.glb",
       "source_glb": "ra2_assets/p0_3d/fx_explosion_small/fx_explosion_small.glb"
+    },
+    "gaorep": {
+      "asset_id": "gaorep",
+      "bbox_m": {
+        "max": [
+          7.396,
+          7.515,
+          7.311
+        ],
+        "min": [
+          -7.58,
+          -7.671,
+          -0.002
+        ]
+      },
+      "dimensions_m": {
+        "x": 14.976,
+        "y": 15.186,
+        "z": 7.313
+      },
+      "kind": "building",
+      "phase": "P1",
+      "res_path": "res://assets/models/gaorep.glb",
+      "source_glb": "ra2_assets/p1_3d/gaorep/gaorep.glb"
+    },
+    "gapill": {
+      "asset_id": "gapill",
+      "bbox_m": {
+        "max": [
+          2.31,
+          2.203,
+          2.367
+        ],
+        "min": [
+          -2.202,
+          -2.201,
+          -0.004
+        ]
+      },
+      "dimensions_m": {
+        "x": 4.512,
+        "y": 4.404,
+        "z": 2.371
+      },
+      "kind": "building",
+      "phase": "P1",
+      "res_path": "res://assets/models/gapill.glb",
+      "source_glb": "ra2_assets/p1_3d/gapill/gapill.glb"
+    },
+    "gatech": {
+      "asset_id": "gatech",
+      "bbox_m": {
+        "max": [
+          5.502,
+          5.794,
+          14.255
+        ],
+        "min": [
+          -5.8,
+          -5.532,
+          -0.005
+        ]
+      },
+      "dimensions_m": {
+        "x": 11.302,
+        "y": 11.326,
+        "z": 14.26
+      },
+      "kind": "building",
+      "phase": "P1",
+      "res_path": "res://assets/models/gatech.glb",
+      "source_glb": "ra2_assets/p1_3d/gatech/gatech.glb"
     },
     "t_dirt_00": {
       "asset_id": "t_dirt_00",

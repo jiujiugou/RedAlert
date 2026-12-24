@@ -17,10 +17,11 @@ Client-first RTS project in the Red Alert 2 / Yuri's Revenge style.
 - [ ] Raw RA2/YR rules + one map sample (not present; M2 uses route B `custom:m2_slice_v1`, see `docs/rules.md`).
 - [x] M1 graybox Steps 1–5 completed and frozen: deterministic Core/Protocol, 31 tests passing, Godot graybox client verified (V01–V08).
 - [x] M2 vertical slice implementation and acceptance complete: 61 automated tests pass, 0 warnings, Godot headless/windowed startup smoke clean, V01–V09 interactive acceptance passed (custom-slice data baseline); frozen as tag `m2`.
+- [x] M3 single-player MVP implemented and accepted on `feat/m3-implementation`: 106 automated tests pass (M1 31 + M2 30 + M3 45), 21 runtime models, 13 deterministic synthetic SFX, 2 skirmish maps, Normal AI, shroud/fog, minimap, HUD/menu/pause/result flow, procedural presentation; Godot 0 error/warning and MV13 60+ unit performance gate passed. Not committed/merged/tagged yet (pending explicit user request).
 
 ## Working docs
 
-Start with `docs/scope.md`, then `docs/tech_architecture.md`. M1 and M2 are complete and frozen; do not add features to them. Future milestones should use a feature branch and merge back to `main` only after acceptance.
+Start with `docs/scope.md`, then `docs/tech_architecture.md`. M1 and M2 are complete and frozen; do not add features to them. M3 is **Single-player MVP** (accepted on `feat/m3-implementation`, not yet merged); M4 is post-MVP Server/Multiplayer. Future milestones should use a feature branch and merge back to `main` only after acceptance and explicit user request.
 
 M1 execution docs (on `main`):
 - `docs/m1_plan.md` — 目标、范围、冻结类型契约、完成定义
@@ -31,3 +32,8 @@ M2 execution docs (M2a data/core, M2b assets/playable):
 - `docs/m2_plan.md` — 第 0 节分支约定、目标、数据口径决策门、扩展类型契约、完成定义
 - `docs/m2_dev_steps.md` — M2a Step 1–5 与 M2b Step 6–8 开发清单
 - `docs/m2_test_steps.md` — 30 条新增用例、M1 回归门与 V01–V09 交互验收
+
+M3 execution docs (M3a data/loader, M3b core AI/fog/skirmish, M3c assets/client/MV):
+- `docs/m3_plan.md` — M3 Single-player MVP 总纲、决策默认值、数据/类型契约与完成定义
+- `docs/m3_dev_steps.md` — M3a/M3b/M3c Step 1–12 开发顺序与完成判据
+- `docs/m3_test_steps.md` — 45 条新增测试、确定性门、P1 视觉门、MV01–MV13 与性能验收

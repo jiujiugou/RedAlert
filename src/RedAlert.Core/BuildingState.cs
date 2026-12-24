@@ -12,5 +12,7 @@ public sealed class BuildingState
     public int Hp { get; set; }
     public int MaxHp { get; init; }
     public string Armor { get; init; } = "none";
+    public string WeaponId { get; init; } = string.Empty;
+    public int AttackCooldown { get; set; }
     public bool IsVictoryTarget { get; init; }
 }

@@ -23,41 +23,48 @@ public partial class Hud : CanvasLayer
         "a_ore_refinery",
         "a_barracks",
         "a_war_factory",
+        "gapill",
+        "gatech",
+        "gaorep",
     };
 
     private static readonly string[] TrainButtonOrder =
     {
         "a_rifleman",
         "a_rocket",
+        "a_grenadier",
         "a_ore_truck",
+        "a_light_tank",
+        "a_medium_tank",
     };
 
-    private static readonly string[] TrainHotkeys = { "F1", "F2", "F3" };
+    private static readonly string[] TrainHotkeys = { "F1", "F2", "F3", "F4", "F5", "F6" };
 
     private LocalGameSession _session = null!;
     private InputController _input = null!;
     private RulesDatabase _rules = null!;
+    private AudioManager? _audio;
     private Label _resourcesLabel = null!;
     private PanelContainer _selectionPanel = null!;
     private Label _selectionLabel = null!;
     private PanelContainer _productionPanel = null!;
     private Label _productionLabel = null!;
     private Label _statusLabel = null!;
-    private Label _victoryLabel = null!;
     private string _statusText = "Ready";
     private int _lastStatusVersion = -1;
 
-    public void Initialize(LocalGameSession session, InputController input)
+    public void Initialize(LocalGameSession session, InputController input, AudioManager? audio = null)
     {
         _session = session;
         _input = input;
+        _audio = audio;
         _rules = session.Rules;
 
         BuildResourcePanel();
         BuildSelectionPanel();
         BuildProductionPanel();
-        BuildBar();
-        BuildStatusAndVictory();
+        BuildCommandBar();
+        BuildStatusLabel();
     }
 
     public void UpdateView(SimulationSnapshot snapshot)
@@ -88,10 +95,6 @@ public partial class Hud : CanvasLayer
         {
             switch (simulationEvent.Kind)
             {
-                case "Victory":
-                    _victoryLabel.Visible = true;
-                    SetStatus("VICTORY", SuccessColor);
-                    break;
                 case "production_completed":
                     SetStatus($"Completed: {DisplayName(simulationEvent.Detail)}", SuccessColor);
                     break;
@@ -131,7 +134,7 @@ public partial class Hud : CanvasLayer
 
         var hint = new Label
         {
-            Text = "1-4 build | F1-F3 train | LMB select | RMB move/harvest/attack | ESC cancel",
+            Text = "1-7 build | F1-F6 train | LMB select | RMB move/harvest/attack | ESC cancel | P pause | M mute",
             MouseFilter = Control.MouseFilterEnum.Ignore,
         };
         hint.AddThemeFontSizeOverride("font_size", 12);
@@ -141,7 +144,7 @@ public partial class Hud : CanvasLayer
 
     private void BuildSelectionPanel()
     {
-        _selectionPanel = CreatePanel(new Vector2(16f, 92f), 360f);
+        _selectionPanel = CreatePanel(new Vector2(16f, 92f), 340f);
         AddChild(_selectionPanel);
         _selectionLabel = new Label
         {
@@ -156,7 +159,7 @@ public partial class Hud : CanvasLayer
 
     private void BuildProductionPanel()
     {
-        _productionPanel = CreatePanel(new Vector2(16f, 252f), 360f);
+        _productionPanel = CreatePanel(new Vector2(16f, 252f), 340f);
         AddChild(_productionPanel);
         _productionLabel = new Label
         {
@@ -178,67 +181,51 @@ public partial class Hud : CanvasLayer
         _productionPanel.ResetSize();
     }
 
-    private void BuildBar()
+    private void BuildCommandBar()
     {
-        var panel = CreatePanel(new Vector2(130f, 658f), 0f);
-        AddChild(panel);
-        var bar = new HBoxContainer
-        {
-            MouseFilter = Control.MouseFilterEnum.Ignore,
-        };
-        panel.AddChild(bar);
-
+        var buildRow = CreatePanel(new Vector2(16f, 606f), 0f);
+        AddChild(buildRow);
+        var buildButtons = new HBoxContainer();
+        buildButtons.AddThemeConstantOverride("separation", 4);
+        buildRow.AddChild(buildButtons);
         for (var i = 0; i < BuildButtonOrder.Length; i++)
         {
             var typeId = BuildButtonOrder[i];
             if (!_rules.Buildings.TryGetValue(typeId, out var spec)) continue;
-            var hotkey = i + 1;
             AddBarButton(
-                bar,
-                $"[{hotkey}] {spec.DisplayName} {spec.Cost}",
+                buildButtons,
+                $"[{i + 1}] {ShortName(spec.DisplayName)} {spec.Cost}",
                 () => _input.SelectBuildItem(typeId));
         }
 
-        var spacer = new Control { CustomMinimumSize = new Vector2(14f, 0f) };
-        bar.AddChild(spacer);
-
+        var trainRow = CreatePanel(new Vector2(16f, 650f), 0f);
+        AddChild(trainRow);
+        var trainButtons = new HBoxContainer();
+        trainButtons.AddThemeConstantOverride("separation", 4);
+        trainRow.AddChild(trainButtons);
         for (var i = 0; i < TrainButtonOrder.Length; i++)
         {
             var typeId = TrainButtonOrder[i];
             if (!_rules.Units.TryGetValue(typeId, out var spec)) continue;
             AddBarButton(
-                bar,
-                $"[{TrainHotkeys[i]}] {spec.DisplayName} {spec.Cost}",
+                trainButtons,
+                $"[{TrainHotkeys[i]}] {ShortName(spec.DisplayName)} {spec.Cost}",
                 () => _input.IssueTrain(typeId));
         }
     }
 
-    private void BuildStatusAndVictory()
+    private void BuildStatusLabel()
     {
         _statusLabel = new Label
         {
-            Position = new Vector2(130f, 626f),
-            Size = new Vector2(1020f, 26f),
-            HorizontalAlignment = HorizontalAlignment.Center,
+            Position = new Vector2(16f, 574f),
+            Size = new Vector2(1000f, 28f),
             Text = "Ready",
             MouseFilter = Control.MouseFilterEnum.Ignore,
         };
         _statusLabel.AddThemeFontSizeOverride("font_size", 16);
         _statusLabel.AddThemeColorOverride("font_color", NormalTextColor);
         AddChild(_statusLabel);
-
-        _victoryLabel = new Label
-        {
-            Position = new Vector2(340f, 270f),
-            Size = new Vector2(600f, 90f),
-            HorizontalAlignment = HorizontalAlignment.Center,
-            Text = "VICTORY",
-            Visible = false,
-            MouseFilter = Control.MouseFilterEnum.Ignore,
-        };
-        _victoryLabel.AddThemeFontSizeOverride("font_size", 64);
-        _victoryLabel.AddThemeColorOverride("font_color", SuccessColor);
-        AddChild(_victoryLabel);
     }
 
     private void UpdateSelectionText(SimulationSnapshot snapshot)
@@ -347,6 +334,9 @@ public partial class Hud : CanvasLayer
             snapshot.Resources.LowPower ? WarningColor : NormalTextColor);
     }
 
+    private static string ShortName(string displayName) =>
+        displayName.Length <= 12 ? displayName : displayName[..12];
+
     private string DisplayName(string itemTypeId)
     {
         var separator = itemTypeId.IndexOf(':');
@@ -380,24 +370,28 @@ public partial class Hud : CanvasLayer
             BorderWidthRight = 1,
             BorderWidthBottom = 1,
             ContentMarginLeft = 10f,
-            ContentMarginTop = 7f,
+            ContentMarginTop = 5f,
             ContentMarginRight = 10f,
-            ContentMarginBottom = 7f,
+            ContentMarginBottom = 5f,
         };
         panel.AddThemeStyleboxOverride("panel", style);
         return panel;
     }
 
-    private static void AddBarButton(HBoxContainer bar, string text, Action onPressed)
+    private void AddBarButton(HBoxContainer bar, string text, Action onPressed)
     {
         var button = new Button
         {
             Text = text,
             FocusMode = Control.FocusModeEnum.None,
-            CustomMinimumSize = new Vector2(0f, 34f),
+            CustomMinimumSize = new Vector2(146f, 34f),
         };
         button.AddThemeFontSizeOverride("font_size", 13);
-        button.Pressed += onPressed;
+        button.Pressed += () =>
+        {
+            _audio?.Play("ui_click");
+            onPressed();
+        };
         bar.AddChild(button);
     }
 }

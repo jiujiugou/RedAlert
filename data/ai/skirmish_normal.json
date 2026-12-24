@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "normal",
+  "display_name": "Normal",
+  "provenance": "custom:m3_mvp_v1",
+  "decision_interval_ticks": 10,
+  "first_attack_units": 4,
+  "attack_wave_size": 3,
+  "max_combat_units": 24,
+  "desired_harvesters": 2,
+  "harvester_unit_id": "a_ore_truck",
+  "power_building_id": "a_power_plant",
+  "build_order": [
+    "a_power_plant",
+    "a_ore_refinery",
+    "a_barracks",
+    "a_power_plant",
+    "a_war_factory",
+    "gapill",
+    "gaorep",
+    "gatech"
+  ],
+  "train_order": [
+    "a_rifleman",
+    "a_grenadier",
+    "a_rocket",
+    "a_light_tank",
+    "a_medium_tank"
+  ]
+}
