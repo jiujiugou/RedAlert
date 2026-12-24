@@ -44,7 +44,7 @@ dotnet test tests/RedAlert.Core.Tests/RedAlert.Core.Tests.csproj -c Debug -- --f
 python tools/AssetSync/sync_assets.py --check
 
 # M3c 客户端构建与启动（改完客户端 C# 必先 build）
-dotnet build game/RedAlert.Client.csproj -c Debug
+dotnet build src/desktop/RedAlert.Client.csproj -c Debug
 "D:/Godot/Godot_v4.8-stable_mono_win64/Godot_v4.8-stable_mono_win64.exe" --path "D:/Code/RedAlert/game"
 ```
 
@@ -147,9 +147,9 @@ dotnet build game/RedAlert.Client.csproj -c Debug
 
 | 编号 | 输入/场景 | 期望 |
 |---|---|---|
-| A05 | 运行 `tools/AssetSync/sync_assets.py --check` 并扫描 `game/assets/models` 与 manifest | 输出 `ASSET_SYNC_OK assets=21`；磁盘 GLB 集合严格等于 21 个预期 ID（M2 15 + `a_grenadier`/`a_light_tank`/`a_medium_tank`/`gapill`/`gatech`/`gaorep`）；manifest `asset_count=21`，每项 `res_path` 存在非空；无 P2/P3/额外 631 文件 |
+| A05 | 运行 `tools/AssetSync/sync_assets.py --check` 并扫描 `src/desktop/assets/models` 与 manifest | 输出 `ASSET_SYNC_OK assets=21`；磁盘 GLB 集合严格等于 21 个预期 ID（M2 15 + `a_grenadier`/`a_light_tank`/`a_medium_tank`/`gapill`/`gatech`/`gaorep`）；manifest `asset_count=21`，每项 `res_path` 存在非空；无 P2/P3/额外 631 文件 |
 | A06 | 校验 21 项 manifest 元数据、P1 来源与同步确定性 | 每项 `source_glb` 指向 `data/assets/asset_inventory.json` 中真实条目，`kind`/`phase`/`dimensions_m`/`bbox_m` 与 inventory 一致；3 个新建筑 phase 均为 P1 且 3 个新单位为 P0；重复运行同步/检查结果不变，删除/多放/篡改文件时 `--check` 失败；A06 测试本身不替代手动 P1 视觉门（见第 7 节） |
-| A07 | 运行/复核 `tools/generate_m3_sfx.py` 产物与 `game/assets/audio/audio_manifest.json` | manifest 含 13 个固定 SFX id 与 `provenance="generated:m3_sfx_v1"`，每个 id 对应存在的合法 PCM WAV、非空且格式/字节数/哈希一致；生成两次字节/哈希相同；无外部下载、无 MIX 提取路径/原版音频来源 |
+| A07 | 运行/复核 `tools/generate_m3_sfx.py` 产物与 `src/desktop/assets/audio/audio_manifest.json` | manifest 含 13 个固定 SFX id 与 `provenance="generated:m3_sfx_v1"`，每个 id 对应存在的合法 PCM WAV、非空且格式/字节数/哈希一致；生成两次字节/哈希相同；无外部下载、无 MIX 提取路径/原版音频来源 |
 
 ## 4. 确定性回归门
 
@@ -165,7 +165,7 @@ dotnet build game/RedAlert.Client.csproj -c Debug
 
 ## 5. Godot 交互验收（MV01–MV13）
 
-前置条件：M3b 103 条自动测试全绿；Step 9 完成 A05–A07 与 P1 视觉门（第 7 节），最终 106 条全绿；`dotnet build game/RedAlert.Client.csproj -c Debug` 0 error / 0 warning；窗口启动无 error/warning 洪泛。验收使用真实输入事件 + 截图/性能记录；受控场景脚本仅验收期使用，验收后移除，不留在产品代码。
+前置条件：M3b 103 条自动测试全绿；Step 9 完成 A05–A07 与 P1 视觉门（第 7 节），最终 106 条全绿；`dotnet build src/desktop/RedAlert.Client.csproj -c Debug` 0 error / 0 warning；窗口启动无 error/warning 洪泛。验收使用真实输入事件 + 截图/性能记录；受控场景脚本仅验收期使用，验收后移除，不留在产品代码。
 
 | 编号 | 操作 | 期望 |
 |---|---|---|
@@ -217,7 +217,7 @@ FX/音频活跃池：固定池 8 flash + 12 explosion / 12 AudioStreamPlayer  �
 | `gatech`（P1） | 同上 | 归一化后通过（`VisualGateScales["gatech"]=0.90`；内嵌纹理） |
 | `gaorep`（P1） | 同上 | 归一化后通过（`VisualGateScales["gaorep"]=0.67`；内嵌纹理） |
 | `a_grenadier` / `a_light_tank` / `a_medium_tank`（P0） | 朝向 +X、贴地、尺度合理、无异常缩放/破损 | 通过（静态烘焙合并，无骨架运行时开销） |
-| 运行时集合 | 仅 21 模型；无 P2/P3/631 资产；manifest 与磁盘一致 | 是（`ASSET_SYNC_OK assets=21`；`game/assets/models` 严格 21 GLB + 21 `.import`） |
+| 运行时集合 | 仅 21 模型；无 P2/P3/631 资产；manifest 与磁盘一致 | 是（`ASSET_SYNC_OK assets=21`；`src/desktop/assets/models` 严格 21 GLB + 21 `.import`） |
 
 若 P1 未过门：先做导入变换/尺度/朝向归一化；仍不通过则用手写 P0 风格替代模型并保持 roster ID，同步记录实际来源/provenance 到 `docs/asset_pipeline.md` / `docs/m3_plan.md`，重跑 `A05–A06` 后再继续。
 
@@ -227,7 +227,7 @@ FX/音频活跃池：固定池 8 flash + 12 explosion / 12 AudioStreamPlayer  �
 - [x] `dotnet test` 全绿：M1 31 + M2 30 + M3 45 = **106 条自动用例**（M3a 72 / M3b 103 / M3c 106 分段门均通过）
 - [x] M3 确定性回归门通过：DT01–DT03 + 原有 D03–D06/B07/Q07；反假阳性与静态约束通过
 - [x] 架构边界 `BOUNDARY_OK` / `NO_PACKAGES_OK` 仍成立；Core/Protocol 无 Godot/第三方包/非确定时间随机
-- [x] `dotnet build game/RedAlert.Client.csproj -c Debug` 0 error / 0 warning；Godot 启动/切换/对局无 error/warning 洪泛
+- [x] `dotnet build src/desktop/RedAlert.Client.csproj -c Debug` 0 error / 0 warning；Godot 启动/切换/对局无 error/warning 洪泛
 - [x] 8 建筑、6 单位、6 武器、2 张 Skirmish 地图、1 个 AI profile 均从数据加载并校验；每条规则 provenance 规范
 - [x] 双 owner 资金/电力/生产/矿车/卸矿/退款完全隔离；命令所有权校验生效；非法命令零副作用；AI 不作弊、纯决策、经同一命令校验
 - [x] 防御建筑自动开火、`a_medium_tank` 需 `gatech`、Ore Purifier 最大加成取整、shroud/fog 投影与探索保留、淘汰/胜负/平局/结束锁定全部通过

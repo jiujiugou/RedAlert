@@ -44,7 +44,7 @@ tools/RuleConverter/...（路线 A：INI 解析；路线 B：custom 表生成器
 
 **目标**：Core 以强类型读取规则表，缺字段/坏值在加载期直接失败。
 
-**产出文件**：`src/RedAlert.Core/RulesDatabase.cs`
+**产出文件**：`src/common/Core/RulesDatabase.cs`
 
 **实现要点**
 
@@ -62,7 +62,7 @@ tools/RuleConverter/...（路线 A：INI 解析；路线 B：custom 表生成器
 
 **目标**：矿车采集/卸货、资金变动、电力生产/消耗与低电状态进入 Core。
 
-**产出文件**：`src/RedAlert.Core/EconomySystem.cs`，扩展 `Simulation.cs`
+**产出文件**：`src/common/Core/EconomySystem.cs`，扩展 `Simulation.cs`
 
 **实现要点**
 
@@ -81,7 +81,7 @@ tools/RuleConverter/...（路线 A：INI 解析；路线 B：custom 表生成器
 
 **目标**：建筑建造流程与单位训练流程数据驱动、可取消、有明确时间成本。
 
-**产出文件**：`src/RedAlert.Core/ProductionSystem.cs`，扩展 `Simulation.cs`
+**产出文件**：`src/common/Core/ProductionSystem.cs`，扩展 `Simulation.cs`
 
 **实现要点**
 
@@ -101,7 +101,7 @@ tools/RuleConverter/...（路线 A：INI 解析；路线 B：custom 表生成器
 
 **目标**：单位可攻击静态目标并造成基于武器/护甲的伤害，击毁后释放占用。
 
-**产出文件**：`src/RedAlert.Core/CombatSystem.cs`，扩展 `Simulation.cs`
+**产出文件**：`src/common/Core/CombatSystem.cs`，扩展 `Simulation.cs`
 
 **实现要点**
 
@@ -130,7 +130,7 @@ dotnet test tests/RedAlert.Core.Tests/RedAlert.Core.Tests.csproj -c Debug
 
 **目标**：只把切片需要的模型复制进客户端，并核验轴向与尺度。
 
-**产出文件**：`tools/AssetSync/...`、`game/assets/manifest.json`、`game/assets/models/...`
+**产出文件**：`tools/AssetSync/...`、`src/desktop/assets/manifest.json`、`src/desktop/assets/models/...`
 
 **实现要点**
 
@@ -148,7 +148,7 @@ dotnet test tests/RedAlert.Core.Tests/RedAlert.Core.Tests.csproj -c Debug
 
 **目标**：把 M2a 的规则能力暴露给玩家操作。
 
-**产出文件**：`src/RedAlert.Protocol/` 追加 DTO、`game/scripts/World/AssetLoader.cs`、`game/scripts/UI/Hud.cs`，扩展 `InputController.cs` / `EntityView.cs` / `LocalGameSession.cs`
+**产出文件**：`src/common/Protocol/` 追加 DTO、`src/desktop/scripts/World/AssetLoader.cs`、`src/desktop/scripts/UI/Hud.cs`，扩展 `InputController.cs` / `EntityView.cs` / `LocalGameSession.cs`
 
 **实现要点**
 
@@ -170,7 +170,7 @@ dotnet test tests/RedAlert.Core.Tests/RedAlert.Core.Tests.csproj -c Debug
 
 1. 按 `docs/m2_test_steps.md` 跑完全部自动测试与 V01–V09 交互检查。
 2. 按 `docs/vertical_slice.md` 的 Acceptance checklist 逐条勾选。
-3. 检查越界：`git status --short` 无 M3/M4 产物，`game/assets/` 只有切片子集。
+3. 检查越界：`git status --short` 无 M3/M4 产物，`src/desktop/assets/` 只有切片子集。
 4. 将 `docs/m2_plan.md` 状态改为 `done`，`README.md` 更新里程碑；启动 M3 内容扩展规划。
 
 **完成判据**：DoD 全勾；M2 冻结后不再追加新单位/新阵营。

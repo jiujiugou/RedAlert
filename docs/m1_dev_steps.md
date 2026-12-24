@@ -50,11 +50,11 @@ dotnet test tests/RedAlert.Core.Tests/RedAlert.Core.Tests.csproj -c Debug
 **产出文件**
 
 ```text
-src/RedAlert.Protocol/Commands.cs
-src/RedAlert.Protocol/Snapshots.cs
-src/RedAlert.Protocol/IGameSession.cs
-src/RedAlert.Core/GrayboxConstants.cs
-src/RedAlert.Core/MapGrid.cs
+src/common/Protocol/Commands.cs
+src/common/Protocol/Snapshots.cs
+src/common/Protocol/IGameSession.cs
+src/common/Core/GrayboxConstants.cs
+src/common/Core/MapGrid.cs
 tests/RedAlert.Core.Tests/GridTests.cs
 tests/RedAlert.Core.Tests/FootprintTests.cs
 tests/RedAlert.Core.Tests/ProtocolTests.cs
@@ -86,11 +86,11 @@ tests/RedAlert.Core.Tests/ProtocolTests.cs
 **产出文件**
 
 ```text
-src/RedAlert.Core/UnitState.cs
-src/RedAlert.Core/BuildingState.cs
-src/RedAlert.Core/AStarPathfinder.cs
-src/RedAlert.Core/DeterministicRandom.cs
-src/RedAlert.Core/StateHasher.cs
+src/common/Core/UnitState.cs
+src/common/Core/BuildingState.cs
+src/common/Core/AStarPathfinder.cs
+src/common/Core/DeterministicRandom.cs
+src/common/Core/StateHasher.cs
 tests/RedAlert.Core.Tests/PathfindingTests.cs
 tests/RedAlert.Core.Tests/DeterminismTests.cs
 ```
@@ -119,7 +119,7 @@ tests/RedAlert.Core.Tests/DeterminismTests.cs
 **产出文件**
 
 ```text
-src/RedAlert.Core/Simulation.cs
+src/common/Core/Simulation.cs
 tests/RedAlert.Core.Tests/DeterminismTests.cs
 tests/RedAlert.Core.Tests/ProtocolTests.cs
 ```
@@ -151,18 +151,18 @@ tests/RedAlert.Core.Tests/ProtocolTests.cs
 **产出文件**
 
 ```text
-game/scripts/Session/LocalGameSession.cs
-game/scripts/Bootstrap/Bootstrap.cs
-game/scripts/Input/InputController.cs
-game/scripts/World/MapRenderer.cs
-game/scripts/World/EntityView.cs
-game/scenes/Main.tscn
-game/project.godot（如需要注册脚本入口）
+src/desktop/scripts/Session/LocalGameSession.cs
+src/desktop/scripts/Bootstrap/Bootstrap.cs
+src/desktop/scripts/Input/InputController.cs
+src/desktop/scripts/World/MapRenderer.cs
+src/desktop/scripts/World/EntityView.cs
+src/desktop/scenes/Main.tscn
+src/desktop/project.godot（如需要注册脚本入口）
 ```
 
 **实现要点**
 
-- `LocalGameSession : IGameSession`：包装 `Simulation`，`SendCommand` 直接转发；`AdvanceTick` 调 `AdvanceOneTick`；`GetSnapshot` 调 `GetSnapshot`。不含任何 Godot 依赖也可以，放在 `game/scripts/Session/` 作为客户端会话适配层。
+- `LocalGameSession : IGameSession`：包装 `Simulation`，`SendCommand` 直接转发；`AdvanceTick` 调 `AdvanceOneTick`；`GetSnapshot` 调 `GetSnapshot`。不含任何 Godot 依赖也可以，放在 `src/desktop/scripts/Session/` 作为客户端会话适配层。
 - `Bootstrap` 持有 `LocalGameSession` 单例与 `float _accumulator`，在 `_Process(double delta)` 中：
   ```csharp
   _accumulator += (float)delta;
@@ -187,7 +187,7 @@ game/project.godot（如需要注册脚本入口）
 
 ```bash
 cd D:/Code/RedAlert
-dotnet build game/RedAlert.Client.csproj -c Debug
+dotnet build src/desktop/RedAlert.Client.csproj -c Debug
 "D:/Godot/Godot_v4.8-stable_mono_win64/Godot_v4.8-stable_mono_win64.exe" --path "D:/Code/RedAlert/game"
 ```
 
@@ -212,7 +212,7 @@ dotnet build game/RedAlert.Client.csproj -c Debug
 
 ## 禁止事项（每步都适用）
 
-- 不把 `godot_mvp` 的 C# 代码拷进 `game/`（那版以节点树为状态源，与架构冲突）。
+- 不把 `godot_mvp` 的 C# 代码拷进 `src/desktop/`（那版以节点树为状态源，与架构冲突）。
 - 不在 Core 使用 `GD.Randf()`、`DateTime.Now`、`System.Random`、Godot 物理或 `AStarGrid2D`。
 - 不导出或导入 631 个 GLB；不写经济、生产、战斗、AI、HUD、音效。
 - 不因「先把画面做出来」而跳过 Step 1–3 的测试先行步骤。

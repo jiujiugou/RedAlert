@@ -33,7 +33,7 @@ dotnet test tests/RedAlert.Core.Tests/RedAlert.Core.Tests.csproj -c Debug -- --f
 dotnet test tests/RedAlert.Core.Tests/RedAlert.Core.Tests.csproj -c Debug -- --filter "FullyQualifiedName~D0"
 
 # M2b 客户端构建与启动（改完 C# 必先 build）
-dotnet build game/RedAlert.Client.csproj -c Debug
+dotnet build src/desktop/RedAlert.Client.csproj -c Debug
 "D:/Godot/Godot_v4.8-stable_mono_win64/Godot_v4.8-stable_mono_win64.exe" --path "D:/Code/RedAlert/game"
 ```
 
@@ -93,8 +93,8 @@ dotnet build game/RedAlert.Client.csproj -c Debug
 |---|---|---|
 | A01 | 读取 `data/maps/slice_64x64.json` | `MapGrid` 尺寸 64×64，矿格/阻挡/出生点与目标坐标一致 |
 | A02 | 规则表 footprint 与地图校验 | 所有建筑的 `Footprint` 与 `dimensions_m` 无推导关系，来源为 `rules.json` |
-| A03 | 运行 `tools/AssetSync` | `game/assets/models/` 仅含切片子集（5 建筑 + 3 单位 + 选定地形/特效），无 631 全量文件 |
-| A04 | 校验 `game/assets/manifest.json` | 每个 `asset_id` 对应的 `.glb` 存在且非空，预期尺寸与冻结清单一致 |
+| A03 | 运行 `tools/AssetSync` | `src/desktop/assets/models/` 仅含切片子集（5 建筑 + 3 单位 + 选定地形/特效），无 631 全量文件 |
+| A04 | 校验 `src/desktop/assets/manifest.json` | 每个 `asset_id` 对应的 `.glb` 存在且非空，预期尺寸与冻结清单一致 |
 
 ## 4. 确定性回归门（M2a 必过）
 
@@ -105,7 +105,7 @@ dotnet build game/RedAlert.Client.csproj -c Debug
 
 ## 5. Godot 灰盒/切片交互测试（V01–V09）
 
-前置：`dotnet build game/RedAlert.Client.csproj -c Debug` 成功、窗口启动、控制台 0 error / 0 warning。
+前置：`dotnet build src/desktop/RedAlert.Client.csproj -c Debug` 成功、窗口启动、控制台 0 error / 0 warning。
 
 | 编号 | 操作 | 期望 |
 |---|---|---|
@@ -127,10 +127,10 @@ dotnet build game/RedAlert.Client.csproj -c Debug
 - [x] `dotnet test` 全绿：M1 31 条 + M2 30 条 = **61 条自动用例**
 - [x] M2 确定性回归门（含 600 tick 完整闭环双跑 + 反假阳性）通过
 - [x] 架构边界静态检查 `BOUNDARY_OK` / `NO_PACKAGES_OK` 仍成立
-- [x] `dotnet build game/RedAlert.Client.csproj -c Debug` 0 error / 0 warning
+- [x] `dotnet build src/desktop/RedAlert.Client.csproj -c Debug` 0 error / 0 warning
 - [x] V01–V09 交互验收全部通过（21 单位批量移动平均 60.1 FPS，节点 267→267）
 - [x] `docs/rules.md` 口径已更新，每条规则值可追溯 provenance
-- [x] `game/assets/` 仅含切片子集；`git status --short` 无 M3/M4 越界产物
+- [x] `src/desktop/assets/` 仅含切片子集；`git status --short` 无 M3/M4 越界产物
 - [x] `docs/vertical_slice.md` Acceptance checklist 逐条勾选完毕
 
 ## 7. 常见故障排查

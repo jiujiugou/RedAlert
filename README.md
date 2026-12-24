@@ -2,11 +2,31 @@
 
 Client-first RTS project in the Red Alert 2 / Yuri's Revenge style.
 
-- Engine/client: Godot 4.8 (.NET/C#), `game/project.godot`.
-- Simulation core: plain C# in `src/RedAlert.Core` (no Godot dependency).
-- Shared contracts: `src/RedAlert.Protocol`.
+- Engine/client: Godot 4.8 (.NET/C#), `src/desktop/project.godot`.
+- Simulation core: plain C# in `src/common/Core` (no Godot dependency).
+- Shared contracts: `src/common/Protocol`.
 - Offline data tools: `tools/`.
-- Server: planned only, `server/README.md`.
+- Server: planned only, `src/server/README.md` (placeholder, no implementation).
+- Launch: `start_game.bat` (points to `src/desktop/project.godot`).
+
+## Directory organization
+
+```text
+src/
+  common/                 pure C# deterministic core + shared contracts
+    Core/                 Simulation, World, Entities, Economy, Combat, Visibility, Ai, Rules
+    Protocol/             Commands, Snapshots, IGameSession
+  desktop/                Godot 4.8 client project (project.godot, scenes, scripts, assets)
+  server/                 future server placeholder
+ra2_assets/               frozen 631-model source root (referenced by asset_inventory.json; do not rename)
+data/                     rules, maps, AI profiles, frozen inventory
+tools/AssetSync/          M9 pipeline: syncs 21 selected GLBs into src/desktop/assets
+tests/                    xUnit test suite (106 tests)
+tools/                    offline sync, SFX generation, converters
+docs/                     scope, architecture, pipeline, milestone plans and acceptance
+```
+
+See `docs/tech_architecture.md` for the functional module → directory mapping.
 
 ## Phase 0 status
 
@@ -17,11 +37,11 @@ Client-first RTS project in the Red Alert 2 / Yuri's Revenge style.
 - [ ] Raw RA2/YR rules + one map sample (not present; M2 uses route B `custom:m2_slice_v1`, see `docs/rules.md`).
 - [x] M1 graybox Steps 1–5 completed and frozen: deterministic Core/Protocol, 31 tests passing, Godot graybox client verified (V01–V08).
 - [x] M2 vertical slice implementation and acceptance complete: 61 automated tests pass, 0 warnings, Godot headless/windowed startup smoke clean, V01–V09 interactive acceptance passed (custom-slice data baseline); frozen as tag `m2`.
-- [x] M3 single-player MVP implemented and accepted on `feat/m3-implementation`: 106 automated tests pass (M1 31 + M2 30 + M3 45), 21 runtime models, 13 deterministic synthetic SFX, 2 skirmish maps, Normal AI, shroud/fog, minimap, HUD/menu/pause/result flow, procedural presentation; Godot 0 error/warning and MV13 60+ unit performance gate passed. Not committed/merged/tagged yet (pending explicit user request).
+- [x] M3 single-player MVP implemented and accepted on `feat/m3-implementation`: 106 automated tests pass (M1 31 + M2 30 + M3 45), 21 runtime models, 13 deterministic synthetic SFX, 2 skirmish maps, Normal AI, shroud/fog, minimap, HUD/menu/pause/result flow, procedural presentation; Godot 0 error/warning and MV13 60+ unit performance gate passed. Merged into `main` (`5427db3`) and pushed; `m3` tag not created.
 
 ## Working docs
 
-Start with `docs/scope.md`, then `docs/tech_architecture.md`. M1 and M2 are complete and frozen; do not add features to them. M3 is **Single-player MVP** (accepted on `feat/m3-implementation`, not yet merged); M4 is post-MVP Server/Multiplayer. Future milestones should use a feature branch and merge back to `main` only after acceptance and explicit user request.
+Start with `docs/scope.md`, then `docs/tech_architecture.md`. M1 and M2 are complete and frozen; do not add features to them. M3 is **Single-player MVP** (accepted and merged into `main` at `5427db3`); M4 is post-MVP Server/Multiplayer. Future milestones should use a feature branch and merge back to `main` only after acceptance and explicit user request.
 
 M1 execution docs (on `main`):
 - `docs/m1_plan.md` — 目标、范围、冻结类型契约、完成定义

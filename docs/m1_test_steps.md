@@ -32,7 +32,7 @@ dotnet test tests/RedAlert.Core.Tests/RedAlert.Core.Tests.csproj -c Debug --filt
 dotnet test tests/RedAlert.Core.Tests/RedAlert.Core.Tests.csproj -c Debug --filter "FullyQualifiedName~C0"
 
 # 客户端构建（改完 C# 必跑，Godot 不自动编译）
-dotnet build game/RedAlert.Client.csproj -c Debug
+dotnet build src/desktop/RedAlert.Client.csproj -c Debug
 "D:/Godot/Godot_v4.8-stable_mono_win64/Godot_v4.8-stable_mono_win64.exe" --path "D:/Code/RedAlert/game"
 ```
 
@@ -106,17 +106,17 @@ D03 + D04 + D05 + D06 **必须同时通过**才算过硬门槛。只通过「两
 cd D:/Code/RedAlert
 
 # Core / Protocol 禁止引用 Godot 与 ASP.NET
-grep -RniE "Godot|Microsoft\.AspNetCore|System\.Random|DateTime\.Now|GD\.Randf" src/RedAlert.Core src/RedAlert.Protocol || echo "BOUNDARY_OK"
+grep -RniE "Godot|Microsoft\.AspNetCore|System\.Random|DateTime\.Now|GD\.Randf" src/common/Core src/common/Protocol || echo "BOUNDARY_OK"
 
 # 不允许存在任何第三方 PackageReference
-grep -R "PackageReference" src/RedAlert.Core/RedAlert.Core.csproj src/RedAlert.Protocol/RedAlert.Protocol.csproj || echo "NO_PACKAGES_OK"
+grep -R "PackageReference" src/common/Core/RedAlert.Core.csproj src/common/Protocol/RedAlert.Protocol.csproj || echo "NO_PACKAGES_OK"
 ```
 
 期望输出 `BOUNDARY_OK` 与 `NO_PACKAGES_OK`。
 
 ## 5. Godot 灰盒手动测试步骤（V01–V08）
 
-前置：`dotnet build game/RedAlert.Client.csproj -c Debug` 成功，窗口已启动，控制台 0 error / 0 warning。
+前置：`dotnet build src/desktop/RedAlert.Client.csproj -c Debug` 成功，窗口已启动，控制台 0 error / 0 warning。
 
 | 编号 | 操作 | 期望 |
 |---|---|---|
@@ -137,7 +137,7 @@ grep -R "PackageReference" src/RedAlert.Core/RedAlert.Core.csproj src/RedAlert.P
 - [x] `dotnet test` 通过 ≥ 25 条（G01–G06、F01–F06、C01–C05、P01–P07、D01–D07，共 31 条）
 - [x] D03/D04/D05/D06 确定性门通过
 - [x] 架构边界静态检查输出 `BOUNDARY_OK` 与 `NO_PACKAGES_OK`
-- [x] `dotnet build game/RedAlert.Client.csproj -c Debug` 0 error / 0 warning
+- [x] `dotnet build src/desktop/RedAlert.Client.csproj -c Debug` 0 error / 0 warning
 - [x] V01–V08 手动检查全部通过
 - [x] `git status --short` 无 GLB、无 `data/rules/` 数值文件、无 M2 越界产物
 
@@ -146,7 +146,7 @@ grep -R "PackageReference" src/RedAlert.Core/RedAlert.Core.csproj src/RedAlert.P
 - `dotnet build RedAlert.sln -c Debug`：0 warning / 0 error。
 - `dotnet test tests/RedAlert.Core.Tests/RedAlert.Core.Tests.csproj -c Debug`：31/31 通过，0 失败，0 跳过；D03–D07 全部通过。
 - 架构边界：源码扫描 `BOUNDARY_OK`，`.csproj` 依赖检查 `NO_PACKAGES_OK`；无 GLB、无 `data/rules/` 数值文件。
-- `dotnet build game/RedAlert.Client.csproj -c Debug`：0 warning / 0 error。
+- `dotnet build src/desktop/RedAlert.Client.csproj -c Debug`：0 warning / 0 error。
 - Godot headless 冒烟：退出码 0；实窗手动 V01–V08 通过（相机平移/缩放、点选/框选、右键移动、建造绿/红预览与合法/非法点击、24 单位批量移动）。
 
 ## 7. 常见故障排查
@@ -155,7 +155,7 @@ grep -R "PackageReference" src/RedAlert.Core/RedAlert.Core.csproj src/RedAlert.P
 |---|---|---|
 | `dotnet` 报 SDK 版本不符 | 本机默认 11.0.101 | `global.json` 锁 10.0.201，在 `D:/Code/RedAlert` 下执行即可 |
 | NuGet 报 `Could not find a part of the path` | `~/.nuget/packages` 符号链接目标缺失 | 确认 `D:/DevCache/nuget-packages` 存在 |
-| Godot 里跑的是旧逻辑 | Godot 不自动编译 C# | 每次改 `.cs` 后先 `dotnet build game/RedAlert.Client.csproj` 再启动 |
+| Godot 里跑的是旧逻辑 | Godot 不自动编译 C# | 每次改 `.cs` 后先 `dotnet build src/desktop/RedAlert.Client.csproj` 再启动 |
 | 确定性测试偶发失败 | Core 引入了时间/随机全局源或依赖 Dictionary 枚举顺序 | 查 `grep` 静态检查，核对 A* tie-break 与实体排序 |
 | `dotnet test` 提示未找到测试 | 测试方法漏标 `[Fact]` / `[Theory]`，或测试类非 `public` | 检查类名与方法可见性，重跑 `dotnet test` |
 | NuGet 还原超时 | `api.nuget.org` 302 到 `nuget.azure.cn` | 检查网络与 `~/.nuget/NuGet/NuGet.Config`，已还原的包在本地缓存可离线复用 |

@@ -55,7 +55,7 @@ public sealed class AssetSyncTests
         var stdout = RunPython("tools/AssetSync/sync_assets.py --check");
         Assert.Contains("ASSET_SYNC_OK assets=21", stdout, StringComparison.Ordinal);
 
-        var modelsDir = Path.Combine(TestData.RepoRoot, "game", "assets", "models");
+        var modelsDir = Path.Combine(TestData.RepoRoot, "src", "desktop", "assets", "models");
         Assert.True(Directory.Exists(modelsDir));
         var actualFiles = Directory.GetFiles(modelsDir)
             .Select(path => Path.GetFileName(path))
@@ -83,7 +83,7 @@ public sealed class AssetSyncTests
     [Fact]
     public void A04_Manifest_MapsEverySliceAssetToExistingGlbWithFrozenDimensions()
     {
-        var assetsDir = Path.Combine(TestData.RepoRoot, "game", "assets");
+        var assetsDir = Path.Combine(TestData.RepoRoot, "src", "desktop", "assets");
         var manifest = JsonNode.Parse(File.ReadAllText(Path.Combine(assetsDir, "manifest.json")))!;
         var inventory = JsonNode.Parse(File.ReadAllText(
             Path.Combine(TestData.RepoRoot, "data", "assets", "asset_inventory.json")))!;
@@ -143,7 +143,7 @@ public sealed class AssetSyncTests
         Assert.Contains("ASSET_SYNC_OK assets=21", first, StringComparison.Ordinal);
         Assert.Equal(first, second);
 
-        var assetsDir = Path.Combine(TestData.RepoRoot, "game", "assets");
+        var assetsDir = Path.Combine(TestData.RepoRoot, "src", "desktop", "assets");
         var manifest = JsonNode.Parse(File.ReadAllText(Path.Combine(assetsDir, "manifest.json")))!;
         Assert.Equal(21, manifest["asset_count"]!.GetValue<int>());
         var assets = manifest["assets"]!.AsObject();
@@ -170,7 +170,7 @@ public sealed class AssetSyncTests
     [Fact]
     public void A06_ManifestMetadataMatchesFrozenInventoryAndCheckDetectsTampering()
     {
-        var assetsDir = Path.Combine(TestData.RepoRoot, "game", "assets");
+        var assetsDir = Path.Combine(TestData.RepoRoot, "src", "desktop", "assets");
         var manifest = JsonNode.Parse(File.ReadAllText(Path.Combine(assetsDir, "manifest.json")))!;
         var inventory = JsonNode.Parse(File.ReadAllText(
             Path.Combine(TestData.RepoRoot, "data", "assets", "asset_inventory.json")))!;
@@ -238,7 +238,7 @@ print('CHECK_CONTRACT_OK')
     [Fact]
     public void A07_M3Sfx_AreDeterministicPcmWavWithProvenance()
     {
-        var audioDir = Path.Combine(TestData.RepoRoot, "game", "assets", "audio");
+        var audioDir = Path.Combine(TestData.RepoRoot, "src", "desktop", "assets", "audio");
         var manifestPath = Path.Combine(audioDir, "audio_manifest.json");
         var firstManifest = File.ReadAllBytes(manifestPath);
         var firstHashes = ExpectedSfxIds

@@ -9,8 +9,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\src\RedAlert.Core\RedAlert.Core.csproj" />
-    <ProjectReference Include="..\..\src\RedAlert.Protocol\RedAlert.Protocol.csproj" />
+    <ProjectReference Include="..\..\src\common\Core\RedAlert.Core.csproj" />
+    <ProjectReference Include="..\..\src\common\Protocol\RedAlert.Protocol.csproj" />
   </ItemGroup>
 
   <ItemGroup>

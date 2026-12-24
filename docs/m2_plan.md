@@ -52,7 +52,7 @@ M2 把 M1 的灰盒骨架变成**第一个能玩一局、能录屏写进简历�
 
 ## 4. 冻结的类型契约（在 M1 契约上扩展）
 
-### `src/RedAlert.Protocol` 追加
+### `src/common/Protocol` 追加
 
 ```csharp
 public sealed record StartProductionCommand(int OwnerId, string ItemTypeId) : Command;
@@ -83,7 +83,7 @@ public sealed record SimulationSnapshot(
 
 `UnitSnapshot` 在 M1 基础上追加 `int OreLoad`；`BuildingSnapshot` 追加 `bool DockedHarvester`。`IGameSession` 追加 `IReadOnlyList<SimulationEvent> DrainEvents()`。
 
-### `src/RedAlert.Core` 追加
+### `src/common/Core` 追加
 
 ```csharp
 public sealed record UnitSpec(
@@ -135,15 +135,15 @@ public sealed class RulesDatabase
 data/rules/rules.json                  # 规则表（M2a-1 产出，带 provenance）
 data/maps/slice_64x64.json             # 切片地图：地形/阻挡/矿格/出生点/静态目标
 tools/RuleConverter/                   # 路线 A：INI -> rules.json；路线 B：custom 生成器
-tools/AssetSync/                       # 8 个 P0 GLB + 选定地形/特效 -> game/assets + manifest
-src/RedAlert.Core/
+tools/AssetSync/                       # 8 个 P0 GLB + 选定地形/特效 -> src/desktop/assets + manifest
+src/common/Core/
   RulesDatabase.cs
   EconomySystem.cs
   ProductionSystem.cs
   CombatSystem.cs
   Simulation.cs                        # 在 M1 骨架上扩展
-src/RedAlert.Protocol/                 # 第 4 节追加 DTO
-game/scripts/
+src/common/Protocol/                 # 第 4 节追加 DTO
+src/desktop/scripts/
   World/AssetLoader.cs                 # 按 manifest 加载 GLB，校验 Y-up 与尺度
   UI/Hud.cs                            # 资源栏、建造栏、选中信息
   Input/InputController.cs             # 追加 Attack / Harvest / 生产快捷键
@@ -170,7 +170,7 @@ docs/
 - [x] 生产扣费、校验前置、受建造时间约束；战斗伤害与击毁正常
 - [x] 20+ 单位移动无掉帧；Core 仍无 Godot 依赖、画布状态仍由快照驱动
 - [x] 每个规则值可追溯到 `rules.json` 的 provenance 字段；`data/raw/` 中原始文件未入库
-- [x] `game/assets/` 只含切片子集（8 个 P0 建筑/单位 + 选定地形/特效），非 631 个
+- [x] `src/desktop/assets/` 只含切片子集（8 个 P0 建筑/单位 + 选定地形/特效），非 631 个
 
 ## 7. 风险与应对
 

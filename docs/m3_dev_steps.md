@@ -52,10 +52,10 @@ data/ai/skirmish_normal.json
 **产出文件**
 
 ```text
-src/RedAlert.Core/RulesDatabase.cs       # BuildingSpec 可选字段、扩展校验
-src/RedAlert.Core/SkirmishMap.cs
-src/RedAlert.Core/SkirmishMapCatalog.cs
-src/RedAlert.Core/SkirmishAiProfile.cs
+src/common/Core/RulesDatabase.cs       # BuildingSpec 可选字段、扩展校验
+src/common/Core/SkirmishMap.cs
+src/common/Core/SkirmishMapCatalog.cs
+src/common/Core/SkirmishAiProfile.cs
 tests/RedAlert.Core.Tests/M3ContentTests.cs
 tests/RedAlert.Core.Tests/M3MapTests.cs
 tests/RedAlert.Core.Tests/M3AiTests.cs     # 先落 AI01
@@ -97,15 +97,15 @@ dotnet test tests/RedAlert.Core.Tests/RedAlert.Core.Tests.csproj -c Debug
 **产出文件**
 
 ```text
-src/RedAlert.Protocol/Commands.cs
-src/RedAlert.Protocol/Snapshots.cs
-src/RedAlert.Protocol/IGameSession.cs
-src/RedAlert.Core/Simulation.cs
-src/RedAlert.Core/EconomySystem.cs
-src/RedAlert.Core/ProductionSystem.cs
-src/RedAlert.Core/BuildingState.cs
-src/RedAlert.Core/UnitState.cs
-src/RedAlert.Core/Simulation.Skirmish.cs   # 场景初始化（可放在 Simulation.cs 分部类）
+src/common/Protocol/Commands.cs
+src/common/Protocol/Snapshots.cs
+src/common/Protocol/IGameSession.cs
+src/common/Core/Simulation.cs
+src/common/Core/EconomySystem.cs
+src/common/Core/ProductionSystem.cs
+src/common/Core/BuildingState.cs
+src/common/Core/UnitState.cs
+src/common/Core/Simulation.Skirmish.cs   # 场景初始化（可放在 Simulation.cs 分部类）
 tests/RedAlert.Core.Tests/M3OwnershipEconomyTests.cs
 tests/RedAlert.Core.Tests/M3SkirmishTests.cs   # 先落 SK01–SK02
 ```
@@ -133,10 +133,10 @@ tests/RedAlert.Core.Tests/M3SkirmishTests.cs   # 先落 SK01–SK02
 **产出文件**
 
 ```text
-src/RedAlert.Core/BuildingState.cs      # WeaponId / AttackCooldown 等
-src/RedAlert.Core/CombatSystem.cs
-src/RedAlert.Core/EconomySystem.cs      # 卸矿加成
-src/RedAlert.Core/Simulation.cs         # tick 建筑开火结算
+src/common/Core/BuildingState.cs      # WeaponId / AttackCooldown 等
+src/common/Core/CombatSystem.cs
+src/common/Core/EconomySystem.cs      # 卸矿加成
+src/common/Core/Simulation.cs         # tick 建筑开火结算
 tests/RedAlert.Core.Tests/M3BuildingCombatTests.cs
 tests/RedAlert.Core.Tests/M3OwnershipEconomyTests.cs   # 补 OE06–OE07
 ```
@@ -162,8 +162,8 @@ tests/RedAlert.Core.Tests/M3OwnershipEconomyTests.cs   # 补 OE06–OE07
 **产出文件**
 
 ```text
-src/RedAlert.Core/VisibilitySystem.cs
-src/RedAlert.Core/Simulation.cs          # GetSnapshotFor / DrainEventsFor / 初始视野
+src/common/Core/VisibilitySystem.cs
+src/common/Core/Simulation.cs          # GetSnapshotFor / DrainEventsFor / 初始视野
 tests/RedAlert.Core.Tests/M3FogTests.cs
 tests/RedAlert.Core.Tests/M3SkirmishTests.cs   # 补 SK04
 ```
@@ -191,9 +191,9 @@ tests/RedAlert.Core.Tests/M3SkirmishTests.cs   # 补 SK04
 **产出文件**
 
 ```text
-src/RedAlert.Core/Simulation.cs          # AdvanceOneTick 顺序、胜负判定、结束锁定
-src/RedAlert.Core/Simulation.Skirmish.cs # CreateSkirmishScenario 完整化
-src/RedAlert.Core/StateHasher.cs         # M3 状态纳入哈希
+src/common/Core/Simulation.cs          # AdvanceOneTick 顺序、胜负判定、结束锁定
+src/common/Core/Simulation.Skirmish.cs # CreateSkirmishScenario 完整化
+src/common/Core/StateHasher.cs         # M3 状态纳入哈希
 tests/RedAlert.Core.Tests/M3SkirmishTests.cs        # 补 SK03
 tests/RedAlert.Core.Tests/M3DeterminismTests.cs     # 先落 DT01 / DT03
 ```
@@ -219,10 +219,10 @@ tests/RedAlert.Core.Tests/M3DeterminismTests.cs     # 先落 DT01 / DT03
 **产出文件**
 
 ```text
-src/RedAlert.Core/SkirmishAi.cs
-src/RedAlert.Core/SkirmishAiProfile.cs   # 如需补充只读辅助
-src/RedAlert.Core/Simulation.cs          # tick 起点调用 Decide 并入队
-src/RedAlert.Core/Simulation.Skirmish.cs # CreateSkirmishScenario 接入 aiProfile
+src/common/Core/SkirmishAi.cs
+src/common/Core/SkirmishAiProfile.cs   # 如需补充只读辅助
+src/common/Core/Simulation.cs          # tick 起点调用 Decide 并入队
+src/common/Core/Simulation.Skirmish.cs # CreateSkirmishScenario 接入 aiProfile
 tests/RedAlert.Core.Tests/M3AiTests.cs        # AI02–AI08
 tests/RedAlert.Core.Tests/M3DeterminismTests.cs # 补 DT02
 ```
@@ -278,11 +278,11 @@ dotnet test tests/RedAlert.Core.Tests/RedAlert.Core.Tests.csproj -c Debug
 
 ```text
 tools/AssetSync/sync_assets.py           # 21 个 SELECTED_ASSET_IDS / manifest
-game/assets/manifest.json                # asset_count=21
-game/assets/models/*.glb                 # 严格 21 个
+src/desktop/assets/manifest.json                # asset_count=21
+src/desktop/assets/models/*.glb                 # 严格 21 个
 tools/generate_m3_sfx.py
-game/assets/audio/audio_manifest.json
-game/assets/audio/*.wav                  # 13 个
+src/desktop/assets/audio/audio_manifest.json
+src/desktop/assets/audio/*.wav                  # 13 个
 tests/RedAlert.Core.Tests/AssetSyncTests.cs  # A05–A07
 ```
 
@@ -308,13 +308,13 @@ tests/RedAlert.Core.Tests/AssetSyncTests.cs  # A05–A07
 **产出文件**
 
 ```text
-game/scripts/Session/LocalGameSession.cs
-game/scripts/Bootstrap/Bootstrap.cs
-game/scripts/UI/MainMenu.cs
-game/scripts/UI/PauseMenu.cs
-game/scripts/UI/ResultOverlay.cs
-game/scripts/UI/Hud.cs          # 资源/选择/队列及后续按钮布局
-game/scripts/Input/InputController.cs  # 菜单/暂停拦截与热键
+src/desktop/scripts/Session/LocalGameSession.cs
+src/desktop/scripts/Bootstrap/Bootstrap.cs
+src/desktop/scripts/UI/MainMenu.cs
+src/desktop/scripts/UI/PauseMenu.cs
+src/desktop/scripts/UI/ResultOverlay.cs
+src/desktop/scripts/UI/Hud.cs          # 资源/选择/队列及后续按钮布局
+src/desktop/scripts/Input/InputController.cs  # 菜单/暂停拦截与热键
 ```
 
 **实现要点**
@@ -326,7 +326,7 @@ game/scripts/Input/InputController.cs  # 菜单/暂停拦截与热键
 - 重开/返回主菜单：彻底释放旧 `MatchRoot`、视图节点、FX/音频播放器、事件连接；不残留旧 session 的 tick/更新/回调；连续多次 Restart/切图/回菜单无节点/内存/音频泄漏。
 - 保持本地命令只经 `IGameSession` 发出，客户端不预扣费、不自行判定胜负或规则。
 
-**对应测试/验收**：`MV01–MV02`、`MV10–MV12`；`dotnet build game/RedAlert.Client.csproj -c Debug` 以及窗口启动 0 error/0 warning。
+**对应测试/验收**：`MV01–MV02`、`MV10–MV12`；`dotnet build src/desktop/RedAlert.Client.csproj -c Debug` 以及窗口启动 0 error/0 warning。
 
 **完成判据**：两图均可从菜单启动；暂停冻结且可恢复；Restart/返回菜单/切图干净；三种结果在受控场景正确显示且结束后输入锁定。
 
@@ -339,15 +339,15 @@ game/scripts/Input/InputController.cs  # 菜单/暂停拦截与热键
 **产出文件**
 
 ```text
-game/scripts/UI/Hud.cs
-game/scripts/UI/Minimap.cs
-game/scripts/World/FogOverlay.cs
-game/scripts/World/MapRenderer.cs
-game/scripts/World/EntityView.cs
-game/scripts/World/AssetLoader.cs
-game/scripts/Input/InputController.cs
-game/scripts/Audio/AudioManager.cs
-game/scripts/Session/LocalGameSession.cs
+src/desktop/scripts/UI/Hud.cs
+src/desktop/scripts/UI/Minimap.cs
+src/desktop/scripts/World/FogOverlay.cs
+src/desktop/scripts/World/MapRenderer.cs
+src/desktop/scripts/World/EntityView.cs
+src/desktop/scripts/World/AssetLoader.cs
+src/desktop/scripts/Input/InputController.cs
+src/desktop/scripts/Audio/AudioManager.cs
+src/desktop/scripts/Session/LocalGameSession.cs
 ```
 
 **实现要点**
@@ -376,7 +376,7 @@ game/scripts/Session/LocalGameSession.cs
 cd D:/Code/RedAlert
 dotnet build RedAlert.sln -c Debug
 dotnet test tests/RedAlert.Core.Tests/RedAlert.Core.Tests.csproj -c Debug
-dotnet build game/RedAlert.Client.csproj -c Debug
+dotnet build src/desktop/RedAlert.Client.csproj -c Debug
 "D:/Godot/Godot_v4.8-stable_mono_win64/Godot_v4.8-stable_mono_win64.exe" --path "D:/Code/RedAlert/game"
 ```
 

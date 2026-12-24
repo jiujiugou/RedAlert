@@ -21,7 +21,7 @@ M1 只做一件事：**用最低成本验证「纯 C# 确定性 Core + Godot 表
 |---|---|
 | `RedAlert.Core` | 网格数据模型、占用/footprint 校验、A* 寻路、固定 tick 模拟、单位移动、确定性 PRNG、状态哈希 |
 | `RedAlert.Protocol` | Command / Snapshot / Event / CommandResult DTO，`IGameSession` 接口 |
-| `game/` Godot 客户端 | 正交相机、屏幕射线拾取格子、灰盒地形/建筑/单位渲染、框选、右键移动、建造绿/红占位预览、固定步长累加器 |
+| `src/desktop/` Godot 客户端 | 正交相机、屏幕射线拾取格子、灰盒地形/建筑/单位渲染、框选、右键移动、建造绿/红占位预览、固定步长累加器 |
 | `tests/RedAlert.Core.Tests` | xUnit 2.9.3 测试工程 + 网格/占位/寻路/移动/确定性/协议契约测试 |
 
 ### 不做（M1 越界即视为失败）
@@ -49,10 +49,10 @@ M1 只做一件事：**用最低成本验证「纯 C# 确定性 Core + Godot 表
 ## 4. 架构边界（不可突破）
 
 ```text
-game/RedAlert.Client.csproj  -->  src/RedAlert.Core, src/RedAlert.Protocol
-tests/RedAlert.Core.Tests    -->  src/RedAlert.Core, src/RedAlert.Protocol
-src/RedAlert.Core            -->  src/RedAlert.Protocol + 仅 .NET BCL，零 Godot / ASP.NET / 第三方包
-src/RedAlert.Protocol        -->  仅 .NET BCL，零 Godot / ASP.NET / 第三方包
+src/desktop/RedAlert.Client.csproj  -->  src/common/Core, src/common/Protocol
+tests/RedAlert.Core.Tests    -->  src/common/Core, src/common/Protocol
+src/common/Core            -->  src/common/Protocol + 仅 .NET BCL，零 Godot / ASP.NET / 第三方包
+src/common/Protocol        -->  仅 .NET BCL，零 Godot / ASP.NET / 第三方包
 ```
 
 运行时单向流（与 `docs/tech_architecture.md` 一致）：
@@ -78,7 +78,7 @@ MapRenderer / UnitView（按 EntityId 做 diff，只处理增/删/位置变化�
 
 ## 5. 冻结的类型契约
 
-### `src/RedAlert.Protocol`
+### `src/common/Protocol`
 
 ```csharp
 public readonly record struct GridPos(int X, int Y);
@@ -114,7 +114,7 @@ public interface IGameSession
 
 说明：`PrevCell` 供渲染层在两次 tick 之间插值；`BlockedCells` 是灰盒阶段把地形阻挡与建筑占用合并后的只读快照，避免客户端自己算占用。
 
-### `src/RedAlert.Core`
+### `src/common/Core`
 
 ```csharp
 [Flags] public enum CellFlags : byte
@@ -183,7 +183,7 @@ public static class GrayboxConstants
 ## 6. 文件落地清单
 
 ```text
-src/RedAlert.Core/
+src/common/Core/
   GrayboxConstants.cs
   MapGrid.cs
   UnitState.cs
@@ -192,11 +192,11 @@ src/RedAlert.Core/
   DeterministicRandom.cs
   Simulation.cs
   StateHasher.cs
-src/RedAlert.Protocol/
+src/common/Protocol/
   Commands.cs
   Snapshots.cs
   IGameSession.cs
-game/scripts/
+src/desktop/scripts/
   Session/LocalGameSession.cs
   Bootstrap/Bootstrap.cs
   Input/InputController.cs
@@ -222,7 +222,7 @@ docs/
 - [x] `dotnet test tests/RedAlert.Core.Tests/RedAlert.Core.Tests.csproj -c Debug` 31 条全部通过（G01–G06、F01–F06、P01–P07、C01–C05、D01–D07，≥ 25 条）
 - [x] 确定性双跑哈希一致，且命令序列不同时哈希必不同
 - [x] `RedAlert.Core` / `RedAlert.Protocol` 的 `.csproj` 无任何 Godot/ASP.NET/第三方包引用，源码无 `GD.Randf` / `DateTime.Now` / `System.Random`
-- [x] `dotnet build game/RedAlert.Client.csproj -c Debug` 通过
+- [x] `dotnet build src/desktop/RedAlert.Client.csproj -c Debug` 通过
 - [x] Godot 灰盒可启动：正交相机、20+ 方块单位可框选与右键移动、建造预览绿/红校验、无控制台错误
 - [x] 不使用 M2 资产与规则；冻结本文件范围后再进入 M2
 
@@ -231,7 +231,7 @@ docs/
 | 风险 | 表现 | 应对 |
 |---|---|---|
 | NuGet 源被重定向 | `api.nuget.org` 会 302 到 `nuget.azure.cn`，个别包拉取可能慢 | 已实测 xUnit 三个包可正常还原；若失败检查 `~/.nuget/NuGet/NuGet.Config` 与 `D:\DevCache\nuget-packages` |
-| Godot 不自动编译 C# | 改完 `.cs` 运行的是旧 DLL | 固定顺序：先 `dotnet build game/RedAlert.Client.csproj`，再启动 Godot |
+| Godot 不自动编译 C# | 改完 `.cs` 运行的是旧 DLL | 固定顺序：先 `dotnet build src/desktop/RedAlert.Client.csproj`，再启动 Godot |
 | `\.nuget\packages` 悬空符号链接 | NuGet 解压报 `Could not find a part of the path` | 已补建 `D:\DevCache\nuget-packages`；`global.json` 锁 SDK 10.0.201 离线构建 |
 | 确定性被悄悄破坏 | 双跑哈希偶尔不同 | 每步开发都跑 `DeterminismTests`，禁止 Core 引入时间/随机全局源 |
 | 范围膨胀 | 忍不住导 GLB、加经济或 HUD | M1 越界项一律记入 `docs/vertical_slice.md`，不进 M1 分支 |

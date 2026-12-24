@@ -1,7 +1,7 @@
 """Sync the frozen M3 runtime asset subset into the Godot client.
 
-Only the selected 21 runtime assets are copied into game/assets/models and
-described by game/assets/manifest.json. All other modeled assets remain in
+Only the selected 21 runtime assets are copied into src/desktop/assets/models and
+described by src/desktop/assets/manifest.json. All other modeled assets remain in
 ra2_assets/.
 """
 
@@ -17,7 +17,7 @@ from pathlib import Path
 TOOLS_DIR = Path(__file__).resolve().parent
 ROOT = TOOLS_DIR.parents[1]
 INVENTORY_PATH = ROOT / "data" / "assets" / "asset_inventory.json"
-GAME_ASSETS = ROOT / "game" / "assets"
+GAME_ASSETS = ROOT / "src" / "desktop" / "assets"
 MODELS_DIR = GAME_ASSETS / "models"
 MANIFEST_PATH = GAME_ASSETS / "manifest.json"
 
@@ -120,7 +120,7 @@ def sync(assets: list[dict], manifest: dict) -> None:
 def check(assets: list[dict], manifest: dict) -> list[str]:
     errors: list[str] = []
     if not MODELS_DIR.is_dir():
-        errors.append("game/assets/models directory is missing")
+        errors.append("src/desktop/assets/models directory is missing")
         return errors
 
     expected_names = {asset["target_name"] for asset in assets}
@@ -148,9 +148,9 @@ def check(assets: list[dict], manifest: dict) -> list[str]:
 
     expected_manifest = json.dumps(manifest, indent=2, ensure_ascii=False, sort_keys=True) + "\n"
     if not MANIFEST_PATH.is_file():
-        errors.append("game/assets/manifest.json is missing")
+        errors.append("src/desktop/assets/manifest.json is missing")
     elif MANIFEST_PATH.read_text(encoding="utf-8") != expected_manifest:
-        errors.append("game/assets/manifest.json is stale or differs from generated manifest")
+        errors.append("src/desktop/assets/manifest.json is stale or differs from generated manifest")
 
     return errors
 

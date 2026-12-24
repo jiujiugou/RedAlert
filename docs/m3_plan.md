@@ -1,7 +1,7 @@
 # M3 实施总纲（Single-player MVP）
 
 Status: acceptance complete — M3a/M3b/M3c Step 1–12 已执行并验收 — 2026-12-24
-分支状态：全部实现留在 `feat/m3-implementation`，未 commit / push / merge / tag（等待用户明确要求）。
+分支状态：实现提交 `11f011a` 已推送 `origin/feat/m3-implementation`，并以合并提交 `5427db3` 合入 `main` 推送；未打 `m3` tag。
 前置：M1（tag `m1`）与 M2（tag `m2`）已验收冻结；范围与架构依据 `docs/scope.md`、`docs/tech_architecture.md`、`docs/rules.md`、`docs/asset_pipeline.md`、`docs/vertical_slice.md`。
 
 ## 0. 分支与版本控制约定
@@ -130,7 +130,7 @@ M3 的目标是交付一个**从主菜单开始、可完整重开和退出、与
   - 移动朝向按格位移更新；步兵移动轻微上下起伏，车辆移动轻微俯仰/侧倾；静止保持直立贴地。
   - `weapon_fired` 触发可见攻击者的枪口闪光/后坐；`entity_destroyed` 触发既有 `fx_explosion_small/medium/large` 临时实例（单位 small、车辆/建筑按规模选择 medium/large），按类型回收，不得每次事件创建永不释放的节点。
   - 建筑完成短暂弹出/缩放反馈；采集卸载由资源刷新 + 音效/状态提示反馈。**不要求骨骼动画、复杂粒子或最终美术打磨。**
-- 音频（默认路线）：无用户提供的授权原始音频时，使用 `tools/generate_m3_sfx.py` 生成确定性的短 WAV 占位音效并写入 `game/assets/audio/` 与 `audio_manifest.json`，provenance `generated:m3_sfx_v1`；禁止从 MIX 提取/分发原版音频、禁止付费音效服务。
+- 音频（默认路线）：无用户提供的授权原始音频时，使用 `tools/generate_m3_sfx.py` 生成确定性的短 WAV 占位音效并写入 `src/desktop/assets/audio/` 与 `audio_manifest.json`，provenance `generated:m3_sfx_v1`；禁止从 MIX 提取/分发原版音频、禁止付费音效服务。
   - 计划 13 个 SFX id：`ui_click`、`build_start`、`build_complete`、`unit_ready`、`rifle_shot`、`rocket_shot`、`cannon_shot`、`explosion_small`、`explosion_large`、`ore_unload`、`victory`、`defeat`、`error`。
   - 客户端 `AudioManager` 只监听 UI/`SimulationEvent`，使用池化 `AudioStreamPlayer`，限制同帧同音效并发；`M` 静音只影响客户端音频，不影响 Core。若用户提供授权音频，可在 M3c 验收前替换映射并记录实际来源。
 
@@ -339,16 +339,16 @@ data/maps/m3_iron_crossing.json          # 96x96
 data/ai/skirmish_normal.json             # AI profile
 tools/AssetSync/                         # M3 扩展到 21 个模型（保留既有工具模式）
 tools/generate_m3_sfx.py                 # 确定性生成 13 个 WAV + audio_manifest.json
-src/RedAlert.Protocol/
+src/common/Protocol/
   Commands.cs / Snapshots.cs / IGameSession.cs  # 第 6.1 节
-src/RedAlert.Core/
+src/common/Core/
   RulesDatabase.cs                       # optional building fields + 校验
   SkirmishMap.cs / SkirmishMapCatalog.cs # 地图加载/目录
   SkirmishAiProfile.cs / SkirmishAi.cs   # profile 加载 + 纯决策 AI
   VisibilitySystem.cs                    # per-owner visible/explored
   Simulation.cs / EconomySystem.cs / ProductionSystem.cs / CombatSystem.cs
   Movement / Visibility / MatchOutcome   # 按第 6.2 节语义扩展；StateHasher.cs 更新
-game/scripts/
+src/desktop/scripts/
   Session/LocalGameSession.cs            # ViewerOwnerId=0, CreateSkirmish(mapId), 投影/事件过滤
   Bootstrap/Bootstrap.cs                 # 菜单/对局切换/暂停/重开/清理
   UI/Hud.cs / MainMenu.cs / PauseMenu.cs / ResultOverlay.cs / Minimap.cs
@@ -357,7 +357,7 @@ game/scripts/
   World/FogOverlay.cs / MapRenderer.cs
   Audio/AudioManager.cs
   World/AssetLoader.cs                   # 21 模型 manifest
-game/assets/
+src/desktop/assets/
   manifest.json                          # asset_count=21
   models/                                # 只含选择的 21 个模型
   audio/audio_manifest.json + *.wav      # 13 个生成音效
@@ -375,7 +375,7 @@ docs/
 对齐 `docs/m3_test_steps.md` 的自动测试、确定性门与 MV01–MV13：
 
 - [x] `dotnet build RedAlert.sln -c Debug` 0 error / 0 warning；`dotnet test` 全绿（原 61 条 + M3 新增 45 条 = 106 条，以 `docs/m3_test_steps.md` 清单为准）
-- [x] `game/RedAlert.Client.csproj` 构建 0 error / 0 warning；Godot 启动/切换菜单/对局无 error/warning 洪泛
+- [x] `src/desktop/RedAlert.Client.csproj` 构建 0 error / 0 warning；Godot 启动/切换菜单/对局无 error/warning 洪泛
 - [x] 架构边界 `BOUNDARY_OK` / `NO_PACKAGES_OK`；Core/Protocol 无 Godot/ASP.NET/时间/非确定随机/第三方包；AI 不做状态直写
 - [x] 8 建筑、6 单位、2 张地图、21 个运行时模型、13 个合成 SFX 全部可从数据加载并有 provenance；无 P2/P3/631 全量运行时资产
 - [x] 两名 owner 的资金/电力/生产/矿车/卸矿/退款独立；所有用户/AI 命令所有权校验生效；非法命令零副作用

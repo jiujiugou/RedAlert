@@ -21,7 +21,7 @@ obj/
 *.suo
 
 # Godot
-game/.godot/
+**/.godot/
 *.translation
 
 # OS / editor temp

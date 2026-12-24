@@ -18,7 +18,7 @@ from pathlib import Path
 
 TOOLS_DIR = Path(__file__).resolve().parent
 ROOT = TOOLS_DIR.parent
-AUDIO_DIR = ROOT / "game" / "assets" / "audio"
+AUDIO_DIR = ROOT / "src" / "desktop" / "assets" / "audio"
 MANIFEST_PATH = AUDIO_DIR / "audio_manifest.json"
 
 SAMPLE_RATE = 22050
@@ -196,7 +196,7 @@ def sync(wavs: dict[str, bytes], manifest: dict) -> None:
 def check(wavs: dict[str, bytes], manifest: dict) -> list[str]:
     errors: list[str] = []
     if not AUDIO_DIR.is_dir():
-        return ["game/assets/audio directory is missing"]
+        return ["src/desktop/assets/audio directory is missing"]
     expected = {f"{sfx_id}.wav" for sfx_id in SFX_IDS} | {"audio_manifest.json"}
     actual = {
         child.name
@@ -211,9 +211,9 @@ def check(wavs: dict[str, bytes], manifest: dict) -> list[str]:
             errors.append(f"SFX WAV differs from generated output: {path}")
     expected_manifest = json.dumps(manifest, indent=2, ensure_ascii=False, sort_keys=True) + "\n"
     if not MANIFEST_PATH.is_file():
-        errors.append("game/assets/audio/audio_manifest.json is missing")
+        errors.append("src/desktop/assets/audio/audio_manifest.json is missing")
     elif MANIFEST_PATH.read_text(encoding="utf-8") != expected_manifest:
-        errors.append("game/assets/audio/audio_manifest.json is stale or differs from generated manifest")
+        errors.append("src/desktop/assets/audio/audio_manifest.json is stale or differs from generated manifest")
     return errors
 
 

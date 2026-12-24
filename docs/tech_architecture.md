@@ -17,33 +17,62 @@ RedAlert.Protocol                -> no Godot, no ASP.NET
 - Single-player: `LocalGameSession` runs `RedAlert.Core` inside the client process.
 - Online later: `RemoteGameSession` sends the same commands to an authoritative server running the same core.
 - The client is a presentation shell: input, camera, models, UI, audio. It does not own rules or pathfinding.
-- The server does not exist yet; `server/README.md` is only a placeholder.
+- The server does not exist yet; `src/server/README.md` is only a placeholder.
 
 ## Repository map
 
 ```text
 RedAlert.sln                 Core + Protocol (Godot project stays separate)
+src/
+  common/                    pure C# deterministic core + shared contracts (no Godot, no IO)
+    Core/
+      Simulation/            tick, command queue, StateHasher, DeterministicRandom
+      World/                 MapGrid, SkirmishMap*, SliceMap, GrayboxConstants
+      Entities/              UnitState, BuildingState
+      Economy/               EconomySystem, ProductionSystem
+      Combat/                CombatSystem, AStarPathfinder
+      Visibility/            VisibilitySystem
+      Ai/                    SkirmishAi, SkirmishAiProfile
+      Rules/                 RulesDatabase
+      RedAlert.Core.csproj
+    Protocol/
+      Commands.cs, Snapshots.cs, IGameSession.cs
+      RedAlert.Protocol.csproj
+  desktop/                   Godot 4.8 C# client project
+    project.godot
+    RedAlert.Client.csproj   references ..\common\Core and ..\common\Protocol
+    scenes/Main.tscn
+    scripts/Bootstrap, World, Input, UI, Session, Audio
+    assets/                  selected runtime assets only (21 GLB + 13 WAV)
+  server/                    future server placeholder (no code)
+start_game.bat               launches src/desktop/project.godot
+tools/                       offline converters, AssetSync, SFX generator
+tests/RedAlert.Core.Tests/   xUnit 106 tests
+data/                        rules, maps, AI profiles, frozen asset inventory
+ra2_assets/                  frozen 631-model source root (do not rename)
 docs/                        scope/rules/architecture/pipeline/vertical slice
-src/RedAlert.Core/           pure C# map, simulation, orders, rules, pathfinding
-src/RedAlert.Protocol/       shared command/snapshot/event DTOs
-game/                        Godot 4.8 C# client project
-  project.godot
-  RedAlert.Client.csproj     references Core + Protocol
-  scenes/Main.tscn           empty Node3D skeleton
-  scenes/World, scenes/UI
-  scripts/Bootstrap, World, Input, UI, Session
-  assets/                    selected runtime assets only
-server/                      future server placeholder
-tools/                       offline converters and asset sync
-tests/RedAlert.Core.Tests/   placeholder; test project created in code phase
-data/raw/                    original files, gitignored
-data/maps/                   converted map data
-data/rules/                  converted rules data
-data/assets/                 frozen asset inventory
-ra2_assets/                  existing modeling outputs and local derived data
 ```
 
-The Godot project is intentionally not in `RedAlert.sln`; open `game/project.godot` in Godot. The solution builds Core/Protocol. The test project is created in the code phase.
+The Godot project is intentionally not in `RedAlert.sln`; open `src/desktop/project.godot` in Godot (or double-click `start_game.bat`). The solution builds Core/Protocol. Namespaces and assembly names (`RedAlert.Core`, `RedAlert.Protocol`) are kept unchanged across the directory reorganization.
+
+## Functional module → directory mapping
+
+Directories are named after functional modules, not milestones (M1/M2/M3). Ownership boundary: `src/common` = zero Godot dependency and zero disk IO; `src/desktop` = Godot presentation and input; `ra2_assets` + `tools` = asset source and pipeline; `tests` + `tools` = quality and operations.
+
+| Functional module | Directory |
+|---|---|
+| World & map | `src/common/Core/World` + `src/desktop/scripts/World/MapRenderer.cs` + `data/maps` |
+| Entities & state | `src/common/Core/Entities` + `src/desktop/scripts/World/EntityView.cs` |
+| Simulation & protocol | `src/common/Core/Simulation` + `src/common/Protocol` + `src/desktop/scripts/Session` |
+| Economy & production | `src/common/Core/Economy` |
+| Combat, pathfinding & visibility | `src/common/Core/Combat`, `src/common/Core/Visibility` + `src/desktop/scripts/World/FogOverlay.cs` |
+| Opponent AI | `src/common/Core/Ai` + `data/ai` |
+| Presentation & media | `src/desktop/scripts/World`, `Audio`, `UI` |
+| Input & control | `src/desktop/scripts/Input` |
+| Asset & data pipeline | `ra2_assets`, `tools/AssetSync`, `tools/generate_m3_sfx.py`, `data/assets`, `src/desktop/assets` |
+| Engineering & operations | `tests`, `tools`, `start_game.bat`, `docs`, `RedAlert.sln` |
+
+Note: `ra2_assets/` stays at its original path because every `files.glb` entry in the frozen `data/assets/asset_inventory.json` references it. Renaming it would break `sync_assets.py` and tests A03/A05.
 
 ## Runtime flow
 
@@ -120,7 +149,7 @@ Intermediate map format (proposal, freeze before coding):
 
 ## Server later (dependencies only, no code now)
 
-- ASP.NET Core project under `server/RedAlert.Server`.
+- ASP.NET Core project under `src/server/RedAlert.Server`.
 - Hosts authoritative `RedAlert.Core`; receives commands, advances fixed tick, broadcasts snapshots/events.
 - Transport: WebSocket/SignalR or gRPC chosen after client protocol shape is stable.
 - Protocol DTOs live in `RedAlert.Protocol`; no transport-specific types in Core.

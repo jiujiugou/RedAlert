@@ -69,7 +69,7 @@ Run this after adding/changing modeled assets; never hand-edit the frozen JSON/C
 ## Runtime audio (M3 implemented)
 
 - No original RA2/YR audio or MIX files are present; do not extract, redistribute, or download original audio.
-- `tools/generate_m3_sfx.py` deterministically synthesizes 13 short PCM WAV placeholders and writes `game/assets/audio/audio_manifest.json` with `provenance="generated:m3_sfx_v1"`.
+- `tools/generate_m3_sfx.py` deterministically synthesizes 13 short PCM WAV placeholders and writes `src/desktop/assets/audio/audio_manifest.json` with `provenance="generated:m3_sfx_v1"`.
 - Shipped IDs: `ui_click`, `build_start`, `build_complete`, `unit_ready`, `rifle_shot`, `rocket_shot`, `cannon_shot`, `explosion_small`, `explosion_large`, `ore_unload`, `victory`, `defeat`, `error`.
 - `AudioManager` loads all 13 streams via manifest and plays them through a fixed 12-player pool with per-frame per-ID concurrency caps.
 - If user-provided licensed audio is supplied, replace mappings and record actual provenance; never use paid audio services or game-file extraction.
@@ -88,19 +88,19 @@ Run this after adding/changing modeled assets; never hand-edit the frozen JSON/C
 
 ## Runtime import policy
 
-- Do not import all 631 models into Godot. `tools/AssetSync` copies only the approved runtime subset into `game/assets/` with `manifest.json` mapping `asset_id -> res://...`.
-- Keep the 3D source-of-truth under `ra2_assets/`; `game/assets` contains selected runtime copies. `sync_assets.py --check` must reject missing, extra, or stale files.
+- Do not import all 631 models into Godot. `tools/AssetSync` copies only the approved runtime subset into `src/desktop/assets/` with `manifest.json` mapping `asset_id -> res://...`.
+- Keep the 3D source-of-truth under `ra2_assets/`; `src/desktop/assets` contains selected runtime copies. `sync_assets.py --check` must reject missing, extra, or stale files.
 - **M2 frozen runtime subset (15, tag `m2`):**
   - Buildings (5): `a_construction_yard`, `a_power_plant`, `a_ore_refinery`, `a_barracks`, `a_war_factory`.
   - Units (3): `a_rifleman`, `a_rocket`, `a_ore_truck`.
   - Terrain tiles (4): `t_dirt_00`, `t_grass_00`, `t_ore_00`, `t_pave_00`.
   - FX (3): `fx_explosion_small`, `fx_explosion_medium`, `fx_explosion_large`.
-  - M2 `game/assets/manifest.json` baseline had `asset_count=15`.
+  - M2 `src/desktop/assets/manifest.json` baseline had `asset_count=15`.
 - **M3 runtime subset (21, synced and accepted):**
   - M2 15 above, plus new P0 units `a_grenadier`, `a_light_tank`, `a_medium_tank`.
   - Plus P1 candidate buildings `gapill`, `gatech`, `gaorep`.
-  - `game/assets/manifest.json` has `asset_count=21`; `sync_assets.py --check` reports `ASSET_SYNC_OK assets=21`. All three P1 buildings passed the visual gate after client-side normalization (`AssetLoader.VisualGateScales`: `gapill=1.50`, `gatech=0.90`, `gaorep=0.67`), with roster IDs, frozen GLBs/inventory unchanged.
-  - P1 GLBs with embedded textures use `gltf/embedded_image_handling=3` (Embed as Uncompressed) so no extracted PNGs are written into `game/assets/models/`; the directory stays strictly 21 GLB + 21 `.import`.
+  - `src/desktop/assets/manifest.json` has `asset_count=21`; `sync_assets.py --check` reports `ASSET_SYNC_OK assets=21`. All three P1 buildings passed the visual gate after client-side normalization (`AssetLoader.VisualGateScales`: `gapill=1.50`, `gatech=0.90`, `gaorep=0.67`), with roster IDs, frozen GLBs/inventory unchanged.
+  - P1 GLBs with embedded textures use `gltf/embedded_image_handling=3` (Embed as Uncompressed) so no extracted PNGs are written into `src/desktop/assets/models/`; the directory stays strictly 21 GLB + 21 `.import`.
 - No P2/P3 assets, no full 631 runtime import, and no `dimensions_m`-derived building footprints (`footprint` comes from rules JSON).
 
 ## Known limitations
