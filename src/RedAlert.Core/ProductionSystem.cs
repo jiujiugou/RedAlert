@@ -23,13 +23,18 @@ public sealed partial class Simulation
         var validation = ValidateStartProduction(command);
         if (!validation.Accepted)
         {
-            _events.Add(new SimulationEvent(_tick, "production_rejected", 0, $"{command.ItemTypeId}:{validation.Reason}"));
+            Emit(new SimulationEvent(
+                _tick,
+                "production_rejected",
+                0,
+                $"{command.ItemTypeId}:{validation.Reason}",
+                command.OwnerId));
             return;
         }
 
         if (_rules!.Buildings.TryGetValue(command.ItemTypeId, out var building))
         {
-            _credits -= building.Cost;
+            AddCredits(command.OwnerId, -building.Cost);
             _production.Add(new ProductionOrder
             {
                 QueueKey = GetBuildingQueueKey(building.Id),
@@ -45,7 +50,7 @@ public sealed partial class Simulation
         }
 
         var unit = _rules.Units[command.ItemTypeId];
-        _credits -= unit.Cost;
+        AddCredits(command.OwnerId, -unit.Cost);
         _production.Add(new ProductionOrder
         {
             QueueKey = unit.QueueKey,
@@ -61,24 +66,28 @@ public sealed partial class Simulation
     private void ExecuteCancelProduction(CancelProductionCommand command)
     {
         var order = _production
-            .OrderBy(p => p.QueueKey, StringComparer.Ordinal)
+            .OrderBy(p => p.OwnerId)
+            .ThenBy(p => p.QueueKey, StringComparer.Ordinal)
             .FirstOrDefault(p => p.OwnerId == command.OwnerId && p.QueueKey == command.QueueKey);
         if (order is null) return;
 
         _production.Remove(order);
         var refund = order.CostPaid * _rules!.CancelRefundPercent / 100;
-        _credits += refund;
-        _events.Add(new SimulationEvent(_tick, "production_cancelled", 0, order.QueueKey));
+        AddCredits(order.OwnerId, refund);
+        Emit(new SimulationEvent(_tick, "production_cancelled", 0, order.QueueKey, order.OwnerId));
     }
 
     private void AdvanceProduction()
     {
-        var lowPower = ComputeResources().LowPower;
-        var speed = lowPower ? _rules!.LowPowerSpeedPercent : 100;
-
-        foreach (var order in _production.OrderBy(p => p.QueueKey, StringComparer.Ordinal).ToArray())
+        foreach (var order in _production
+                     .OrderBy(p => p.OwnerId)
+                     .ThenBy(p => p.QueueKey, StringComparer.Ordinal)
+                     .ToArray())
         {
             if (order.CreatedTick == _tick) continue;
+
+            var lowPower = ComputeResources(order.OwnerId).LowPower;
+            var speed = lowPower ? _rules!.LowPowerSpeedPercent : 100;
 
             order.ProgressAccumulator += speed;
             while (order.ProgressAccumulator >= 100)
@@ -113,8 +122,8 @@ public sealed partial class Simulation
         var origin = order.Origin ?? default;
         if (order.Origin is null || !_map.CanPlaceFootprint(origin, spec.Footprint, out _))
         {
-            _credits += order.CostPaid;
-            _events.Add(new SimulationEvent(_tick, "production_failed", 0, order.QueueKey));
+            AddCredits(order.OwnerId, order.CostPaid);
+            Emit(new SimulationEvent(_tick, "production_failed", 0, order.QueueKey, order.OwnerId));
             return;
         }
 
@@ -129,9 +138,10 @@ public sealed partial class Simulation
             Hp = spec.Strength,
             MaxHp = spec.Strength,
             Armor = spec.Armor,
+            WeaponId = spec.WeaponId,
         });
         _map.SetOccupancy(origin, spec.Footprint, entityId);
-        _events.Add(new SimulationEvent(_tick, "production_completed", entityId, spec.Id));
+        Emit(new SimulationEvent(_tick, "production_completed", entityId, spec.Id, order.OwnerId));
     }
 
     private void CompleteUnit(ProductionOrder order)
@@ -140,8 +150,8 @@ public sealed partial class Simulation
         var spawn = FindUnitSpawnCell(order.OwnerId, spec.QueueKey);
         if (spawn is null)
         {
-            _credits += order.CostPaid;
-            _events.Add(new SimulationEvent(_tick, "production_failed", 0, order.QueueKey));
+            AddCredits(order.OwnerId, order.CostPaid);
+            Emit(new SimulationEvent(_tick, "production_failed", 0, order.QueueKey, order.OwnerId));
             return;
         }
 
@@ -162,7 +172,7 @@ public sealed partial class Simulation
             SpeedCellsPerTick = spec.SpeedCellsPerTick,
             OreCapacity = spec.OreCapacity,
         });
-        _events.Add(new SimulationEvent(_tick, "production_completed", entityId, spec.Id));
+        Emit(new SimulationEvent(_tick, "production_completed", entityId, spec.Id, order.OwnerId));
     }
 
     private GridPos? FindUnitSpawnCell(int ownerId, string queueKey)
@@ -228,6 +238,10 @@ public sealed partial class Simulation
     private CommandResult ValidateStartProduction(StartProductionCommand command)
     {
         if (_rules is null) return new CommandResult(false, "unsupported_command");
+        if (command.OwnerId is < 0 or >= OwnerCount)
+        {
+            return new CommandResult(false, "invalid_owner");
+        }
 
         if (_rules.Buildings.TryGetValue(command.ItemTypeId, out var building))
         {
@@ -236,12 +250,13 @@ public sealed partial class Simulation
                 return new CommandResult(false, "missing_prerequisite");
             }
 
-            if (command.Origin is null || !_map.CanPlaceFootprint(command.Origin.Value, building.Footprint, out _))
+            if (command.Origin is null ||
+                !_map.CanPlaceFootprint(command.Origin.Value, building.Footprint, out _))
             {
                 return new CommandResult(false, "invalid_footprint");
             }
 
-            if (_credits < building.Cost)
+            if (CreditsFor(command.OwnerId) < building.Cost)
             {
                 return new CommandResult(false, "insufficient_credits");
             }
@@ -267,7 +282,7 @@ public sealed partial class Simulation
                 return new CommandResult(false, "missing_producer");
             }
 
-            if (_credits < unit.Cost)
+            if (CreditsFor(command.OwnerId) < unit.Cost)
             {
                 return new CommandResult(false, "insufficient_credits");
             }
@@ -328,6 +343,11 @@ public sealed partial class Simulation
     private CommandResult ValidateCancelProduction(CancelProductionCommand command)
     {
         if (_rules is null) return new CommandResult(false, "unsupported_command");
+        if (command.OwnerId is < 0 or >= OwnerCount)
+        {
+            return new CommandResult(false, "invalid_owner");
+        }
+
         return HasQueue(command.OwnerId, command.QueueKey)
             ? new CommandResult(true)
             : new CommandResult(false, "no_queue");
@@ -335,15 +355,18 @@ public sealed partial class Simulation
 
     private static string GetBuildingQueueKey(string buildingTypeId) => $"building:{buildingTypeId}";
 
-    private ProductionSnapshot[] GetProductionSnapshot()
+    private ProductionSnapshot[] GetProductionSnapshot(int? ownerId)
     {
         return _production
-            .OrderBy(p => p.QueueKey, StringComparer.Ordinal)
+            .Where(p => ownerId is null || p.OwnerId == ownerId)
+            .OrderBy(p => p.OwnerId)
+            .ThenBy(p => p.QueueKey, StringComparer.Ordinal)
             .Select(p => new ProductionSnapshot(
                 p.QueueKey,
                 p.ItemTypeId,
                 p.ProgressTicks,
-                p.TotalTicks))
+                p.TotalTicks,
+                p.OwnerId))
             .ToArray();
     }
 }

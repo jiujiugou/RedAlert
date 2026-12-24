@@ -1,7 +1,8 @@
-"""Sync the frozen vertical-slice asset subset into the Godot client.
+"""Sync the frozen M3 runtime asset subset into the Godot client.
 
-Only the selected slice assets are copied into game/assets/models and described
-by game/assets/manifest.json. All other modeled assets remain in ra2_assets/.
+Only the selected 21 runtime assets are copied into game/assets/models and
+described by game/assets/manifest.json. All other modeled assets remain in
+ra2_assets/.
 """
 
 from __future__ import annotations
@@ -26,9 +27,15 @@ SELECTED_ASSET_IDS = (
     "a_ore_refinery",
     "a_barracks",
     "a_war_factory",
+    "gapill",
+    "gatech",
+    "gaorep",
     "a_rifleman",
     "a_rocket",
+    "a_grenadier",
     "a_ore_truck",
+    "a_light_tank",
+    "a_medium_tank",
     "t_dirt_00",
     "t_grass_00",
     "t_ore_00",

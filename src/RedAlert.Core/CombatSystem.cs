@@ -4,12 +4,92 @@ namespace RedAlert.Core;
 
 public sealed partial class Simulation
 {
+    private void AdvanceBuildingCombat()
+    {
+        foreach (var building in _buildings.OrderBy(b => b.Id).ToArray())
+        {
+            if (!_buildings.Contains(building)) continue;
+            if (building.Hp <= 0) continue;
+            if (string.IsNullOrEmpty(building.WeaponId)) continue;
+            if (!_rules!.Weapons.TryGetValue(building.WeaponId, out var weapon)) continue;
+
+            if (building.AttackCooldown > 0)
+            {
+                building.AttackCooldown--;
+                if (building.AttackCooldown > 0) continue;
+            }
+
+            var target = FindAutoTarget(building, weapon.RangeCells);
+            if (target is null) continue;
+
+            Emit(new SimulationEvent(
+                _tick,
+                "weapon_fired",
+                building.Id,
+                weapon.Id,
+                OwnerId: -1,
+                TargetEntityId: target.Value.EntityId));
+            ApplyWeaponDamage(weapon, target.Value.EntityId);
+            building.AttackCooldown = weapon.ReloadTicks;
+        }
+    }
+
+    private (int EntityId, int Distance)? FindAutoTarget(BuildingState attacker, int rangeCells)
+    {
+        (int EntityId, int Distance)? best = null;
+
+        foreach (var unit in _units)
+        {
+            if (unit.OwnerId == attacker.OwnerId) continue;
+            var distance = DistanceToFootprint(unit.Cell, attacker);
+            if (distance > rangeCells) continue;
+            if (best is null ||
+                distance < best.Value.Distance ||
+                (distance == best.Value.Distance && unit.Id < best.Value.EntityId))
+            {
+                best = (unit.Id, distance);
+            }
+        }
+
+        foreach (var building in _buildings)
+        {
+            if (building.Id == attacker.Id || building.OwnerId == attacker.OwnerId) continue;
+            var distance = DistanceBetweenFootprints(attacker, building);
+            if (distance > rangeCells) continue;
+            if (best is null ||
+                distance < best.Value.Distance ||
+                (distance == best.Value.Distance && building.Id < best.Value.EntityId))
+            {
+                best = (building.Id, distance);
+            }
+        }
+
+        return best;
+    }
+
+    private static int DistanceBetweenFootprints(BuildingState first, BuildingState second)
+    {
+        var best = int.MaxValue;
+        for (var dy = 0; dy < first.Footprint.Height; dy++)
+        {
+            for (var dx = 0; dx < first.Footprint.Width; dx++)
+            {
+                var cell = new GridPos(first.Origin.X + dx, first.Origin.Y + dy);
+                var distance = DistanceToFootprint(cell, second);
+                if (distance < best) best = distance;
+            }
+        }
+
+        return best;
+    }
+
     private CommandResult ValidateAttack(AttackCommand command)
     {
         if (_rules is null) return new CommandResult(false, "unsupported_command");
 
         var attacker = _units.Find(u => u.Id == command.UnitId);
         if (attacker is null) return new CommandResult(false, "unknown_unit");
+        if (attacker.OwnerId != command.OwnerId) return new CommandResult(false, "invalid_owner");
         if (attacker.Hp <= 0) return new CommandResult(false, "unit_destroyed");
         if (!_rules.Units.TryGetValue(attacker.TypeId, out var unitSpec) ||
             string.IsNullOrEmpty(unitSpec.WeaponId) ||
@@ -128,13 +208,31 @@ public sealed partial class Simulation
 
     private void FireAtTarget(UnitState attacker, int targetId, WeaponSpec weapon)
     {
-        var targetUnit = _units.Find(u => u.Id == targetId);
-        var targetBuilding = targetUnit is null ? _buildings.Find(b => b.Id == targetId) : null;
-        if (targetUnit is null && targetBuilding is null)
+        if (!TryFindTarget(targetId, out _, out _))
         {
             attacker.AttackTargetId = 0;
             return;
         }
+
+        Emit(new SimulationEvent(
+            _tick,
+            "weapon_fired",
+            attacker.Id,
+            weapon.Id,
+            OwnerId: -1,
+            TargetEntityId: targetId));
+
+        if (!ApplyWeaponDamage(weapon, targetId)) return;
+
+        attacker.AttackTargetId = 0;
+        attacker.AttackCooldown = 0;
+    }
+
+    private bool ApplyWeaponDamage(WeaponSpec weapon, int targetId)
+    {
+        var targetUnit = _units.Find(u => u.Id == targetId);
+        var targetBuilding = targetUnit is null ? _buildings.Find(b => b.Id == targetId) : null;
+        if (targetUnit is null && targetBuilding is null) return false;
 
         var targetArmor = targetUnit?.Armor ?? targetBuilding!.Armor;
         var multiplier = weapon.ArmorMultiplier.TryGetValue(targetArmor, out var value) ? value : 1.0f;
@@ -143,30 +241,42 @@ public sealed partial class Simulation
         if (targetUnit is not null)
         {
             targetUnit.Hp -= damage;
-            if (targetUnit.Hp > 0) return;
+            if (targetUnit.Hp > 0) return false;
 
             _units.Remove(targetUnit);
-            _events.Add(new SimulationEvent(_tick, "entity_destroyed", targetUnit.Id, targetUnit.TypeId));
-            attacker.AttackTargetId = 0;
-            attacker.AttackCooldown = 0;
-            return;
+            Emit(new SimulationEvent(
+                _tick,
+                "entity_destroyed",
+                targetUnit.Id,
+                targetUnit.TypeId,
+                OwnerId: -1));
+            return true;
         }
 
         targetBuilding!.Hp -= damage;
-        if (targetBuilding.Hp > 0) return;
+        if (targetBuilding.Hp > 0) return false;
 
         _buildings.Remove(targetBuilding);
         _map.ClearOccupancy(targetBuilding.Origin, targetBuilding.Footprint, targetBuilding.Id);
-        _events.Add(new SimulationEvent(_tick, "entity_destroyed", targetBuilding.Id, targetBuilding.TypeId));
+        Emit(new SimulationEvent(
+            _tick,
+            "entity_destroyed",
+            targetBuilding.Id,
+            targetBuilding.TypeId,
+            OwnerId: -1));
 
         if (targetBuilding.IsVictoryTarget && !_victory)
         {
             _victory = true;
-            _events.Add(new SimulationEvent(_tick, "Victory", targetBuilding.Id, targetBuilding.TypeId));
+            Emit(new SimulationEvent(
+                _tick,
+                "Victory",
+                targetBuilding.Id,
+                targetBuilding.TypeId,
+                PlayerOwnerId));
         }
 
-        attacker.AttackTargetId = 0;
-        attacker.AttackCooldown = 0;
+        return true;
     }
 
     private bool TryFindTarget(int targetId, out UnitState? unit, out BuildingState? building)

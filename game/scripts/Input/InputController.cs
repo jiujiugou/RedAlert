@@ -15,13 +15,19 @@ public partial class InputController : Node3D
         "a_ore_refinery",
         "a_barracks",
         "a_war_factory",
+        "gapill",
+        "gatech",
+        "gaorep",
     };
 
     private static readonly string[] TrainHotkeyOrder =
     {
         "a_rifleman",
         "a_rocket",
+        "a_grenadier",
         "a_ore_truck",
+        "a_light_tank",
+        "a_medium_tank",
     };
 
     private const float MinCameraSize = 30f;
@@ -47,6 +53,11 @@ public partial class InputController : Node3D
     private Vector2 _lastMousePosition;
     private Vector3 _focus;
 
+    public event Action? PauseRequested;
+    public event Action? MuteRequested;
+
+    private bool _inputBlocked;
+
     public IReadOnlySet<int> SelectedIds => _selectedIds;
     public int SelectedBuildingId => _selectedBuildingId;
     public string StatusMessage { get; private set; } = "Ready";
@@ -59,7 +70,7 @@ public partial class InputController : Node3D
         SetProcessUnhandledInput(true);
         _lastMousePosition = GetViewport().GetMousePosition();
 
-        var initial = session.GetSnapshot();
+        var initial = session.GetViewSnapshot();
         var cellSize = GrayboxConstants.CellSizeM;
         _focus = new Vector3(
             initial.MapWidth * cellSize * 0.5f,
@@ -83,9 +94,33 @@ public partial class InputController : Node3D
         AddChild(_buildPreview);
     }
 
+    public void SetInputBlocked(bool blocked)
+    {
+        _inputBlocked = blocked;
+        if (blocked)
+        {
+            _leftPressed = false;
+            CancelBuildMode(silent: true);
+        }
+    }
+
+    public void ClearSelection()
+    {
+        _selectedIds.Clear();
+        _selectedBuildingId = 0;
+        CancelBuildMode(silent: true);
+    }
+
+    public void FocusOnWorld(Vector3 focus)
+    {
+        _focus.X = Mathf.Clamp(focus.X, 0f, _session.GetViewSnapshot().MapWidth * GrayboxConstants.CellSizeM);
+        _focus.Z = Mathf.Clamp(focus.Z, 0f, _session.GetViewSnapshot().MapHeight * GrayboxConstants.CellSizeM);
+        ApplyCameraTransform();
+    }
+
     public override void _Process(double delta)
     {
-        if (_camera is null) return;
+        if (_camera is null || _inputBlocked) return;
 
         UpdateCameraPan((float)delta);
         if (_buildMode)
@@ -97,6 +132,26 @@ public partial class InputController : Node3D
     public override void _UnhandledInput(InputEvent @event)
     {
         if (_camera is null) return;
+
+        if (@event is InputEventKey globalKey &&
+            globalKey.Pressed &&
+            !globalKey.Echo &&
+            globalKey.Keycode is Key.P or Key.M)
+        {
+            if (globalKey.Keycode == Key.P)
+            {
+                PauseRequested?.Invoke();
+            }
+            else
+            {
+                MuteRequested?.Invoke();
+            }
+
+            GetViewport().SetInputAsHandled();
+            return;
+        }
+
+        if (_inputBlocked) return;
 
         switch (@event)
         {
@@ -160,6 +215,9 @@ public partial class InputController : Node3D
             Key.Key2 => 1,
             Key.Key3 => 2,
             Key.Key4 => 3,
+            Key.Key5 => 4,
+            Key.Key6 => 5,
+            Key.Key7 => 6,
             _ => -1,
         };
         if (buildIndex >= 0 && buildIndex < BuildHotkeyOrder.Length)
@@ -174,6 +232,9 @@ public partial class InputController : Node3D
             Key.F1 => 0,
             Key.F2 => 1,
             Key.F3 => 2,
+            Key.F4 => 3,
+            Key.F5 => 4,
+            Key.F6 => 5,
             _ => -1,
         };
         if (trainIndex >= 0 && trainIndex < TrainHotkeyOrder.Length)
@@ -258,7 +319,7 @@ public partial class InputController : Node3D
         _selectedBuildingId = 0;
         if (!TryScreenToCell(screenPosition, out var cell)) return;
 
-        var snapshot = _session.GetSnapshot();
+        var snapshot = _session.GetViewSnapshot();
         foreach (var unit in snapshot.Units)
         {
             if (unit.Cell == cell)
@@ -282,7 +343,7 @@ public partial class InputController : Node3D
     {
         _selectedIds.Clear();
         _selectedBuildingId = 0;
-        var snapshot = _session.GetSnapshot();
+        var snapshot = _session.GetViewSnapshot();
         var cellSize = GrayboxConstants.CellSizeM;
         var minX = Math.Min(start.X, end.X);
         var maxX = Math.Max(start.X, end.X);
@@ -309,7 +370,7 @@ public partial class InputController : Node3D
         if (_selectedIds.Count == 0) return;
         if (!TryScreenToCell(screenPosition, out var target)) return;
 
-        var snapshot = _session.GetSnapshot();
+        var snapshot = _session.GetViewSnapshot();
         var selectedUnitIds = _selectedIds.OrderBy(id => id).ToArray();
 
         if (IsOreCell(target, snapshot.OreCells))
@@ -438,7 +499,7 @@ public partial class InputController : Node3D
             return;
         }
 
-        var snapshot = _session.GetSnapshot();
+        var snapshot = _session.GetViewSnapshot();
         var valid = IsValidBuildOrigin(origin, spec, snapshot);
         var cellSize = GrayboxConstants.CellSizeM;
         _buildPreview.Position = new Vector3(
@@ -459,15 +520,30 @@ public partial class InputController : Node3D
         if (!TryScreenToCell(screenPosition, out origin)) return false;
         if (!_session.Rules.Buildings.TryGetValue(_buildItemId, out var spec)) return false;
 
-        valid = IsValidBuildOrigin(origin, spec, _session.GetSnapshot());
+        valid = IsValidBuildOrigin(origin, spec, _session.GetViewSnapshot());
         return true;
     }
 
     private bool IsValidBuildOrigin(GridPos origin, BuildingSpec spec, SimulationSnapshot snapshot)
     {
-        if (!_session.Simulation.Map.CanPlaceFootprint(origin, spec.Footprint, out _))
+        if (origin.X < 0 || origin.Y < 0 ||
+            origin.X + spec.Footprint.Width > snapshot.MapWidth ||
+            origin.Y + spec.Footprint.Height > snapshot.MapHeight)
         {
             return false;
+        }
+
+        for (var dy = 0; dy < spec.Footprint.Height; dy++)
+        {
+            for (var dx = 0; dx < spec.Footprint.Width; dx++)
+            {
+                var cell = new GridPos(origin.X + dx, origin.Y + dy);
+                if (snapshot.BlockedCells.Contains(cell) || snapshot.OreCells.Contains(cell) ||
+                    snapshot.Units.Any(u => u.Cell == cell))
+                {
+                    return false;
+                }
+            }
         }
 
         if (snapshot.Resources.Credits < spec.Cost) return false;
@@ -476,7 +552,7 @@ public partial class InputController : Node3D
         foreach (var prerequisite in spec.Prerequisites)
         {
             var present = snapshot.Buildings.Any(b =>
-                b.OwnerId == 0 && b.TypeId == prerequisite);
+                b.OwnerId == _session.ViewerOwnerId && b.TypeId == prerequisite);
             if (!present) return false;
         }
 
@@ -517,14 +593,14 @@ public partial class InputController : Node3D
         return false;
     }
 
-    private static bool TryFindEnemyEntityAt(
+    private bool TryFindEnemyEntityAt(
         GridPos cell,
         SimulationSnapshot snapshot,
         out int targetEntityId)
     {
         foreach (var unit in snapshot.Units)
         {
-            if (unit.OwnerId != 0 && unit.Cell == cell)
+            if (unit.OwnerId != _session.ViewerOwnerId && unit.Cell == cell)
             {
                 targetEntityId = unit.Id;
                 return true;
@@ -533,7 +609,7 @@ public partial class InputController : Node3D
 
         foreach (var building in snapshot.Buildings)
         {
-            if (building.OwnerId != 0 &&
+            if (building.OwnerId != _session.ViewerOwnerId &&
                 IsCellInFootprint(cell, building.Origin, building.Footprint))
             {
                 targetEntityId = building.Id;
@@ -581,7 +657,7 @@ public partial class InputController : Node3D
         if (direction == Vector3.Zero) return;
 
         _focus += direction.Normalized() * (_camera.Size * PanSpeedFactor * delta);
-        var snapshot = _session.GetSnapshot();
+        var snapshot = _session.GetViewSnapshot();
         var cellSize = GrayboxConstants.CellSizeM;
         _focus.X = Mathf.Clamp(_focus.X, 0f, snapshot.MapWidth * cellSize);
         _focus.Z = Mathf.Clamp(_focus.Z, 0f, snapshot.MapHeight * cellSize);

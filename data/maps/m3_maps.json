@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "maps": [
+    {
+      "map_id": "m3_twin_basins",
+      "display_name": "Twin Basins",
+      "file": "m3_twin_basins.json",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "map_id": "m3_iron_crossing",
+      "display_name": "Iron Crossing",
+      "file": "m3_iron_crossing.json",
+      "width": 96,
+      "height": 96
+    }
+  ]
+}

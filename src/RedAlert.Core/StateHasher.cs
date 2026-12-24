@@ -1,4 +1,4 @@
-using System.Security.Cryptography;
+﻿using System.Security.Cryptography;
 using System.Text;
 using RedAlert.Protocol;
 
@@ -20,7 +20,11 @@ public static class StateHasher
             Array.Empty<int>(),
             Array.Empty<ProductionOrder>(),
             credits: 0,
-            victory: false);
+            victory: false,
+            ownerCredits: new[] { 0, 0 },
+            outcomes: new[] { "ongoing", "ongoing" },
+            visibility: null,
+            skirmishEnded: false);
     }
 
     internal static string Compute(
@@ -31,7 +35,11 @@ public static class StateHasher
         int[] oreRemaining,
         IReadOnlyList<ProductionOrder> production,
         int credits,
-        bool victory)
+        bool victory,
+        int[]? ownerCredits = null,
+        string[]? outcomes = null,
+        VisibilitySystem? visibility = null,
+        bool skirmishEnded = false)
     {
         ArgumentNullException.ThrowIfNull(grid);
         ArgumentNullException.ThrowIfNull(units);
@@ -47,6 +55,38 @@ public static class StateHasher
             writer.Write(grid.Height);
             writer.Write(credits);
             writer.Write(victory ? (byte)1 : (byte)0);
+            writer.Write(skirmishEnded ? (byte)1 : (byte)0);
+
+            var creditsByOwner = ownerCredits ?? new[] { credits, 0 };
+            writer.Write(creditsByOwner.Length);
+            foreach (var ownerCredit in creditsByOwner)
+            {
+                writer.Write(ownerCredit);
+            }
+
+            var matchOutcomes = outcomes ?? new[] { "ongoing", "ongoing" };
+            foreach (var outcome in matchOutcomes)
+            {
+                writer.Write(outcome);
+            }
+
+            if (visibility is null)
+            {
+                writer.Write(0);
+            }
+            else
+            {
+                writer.Write(2);
+                for (var owner = 0; owner < 2; owner++)
+                {
+                    var visible = visibility.VisibleForHash(owner);
+                    writer.Write(visible.Length);
+                    foreach (var state in visible) writer.Write(state ? (byte)1 : (byte)0);
+                    var explored = visibility.ExploredForHash(owner);
+                    writer.Write(explored.Length);
+                    foreach (var state in explored) writer.Write(state ? (byte)1 : (byte)0);
+                }
+            }
 
             for (var y = 0; y < grid.Height; y++)
             {
@@ -112,12 +152,14 @@ public static class StateHasher
                 writer.Write(building.Hp);
                 writer.Write(building.MaxHp);
                 writer.Write(building.Armor);
+                writer.Write(building.WeaponId);
+                writer.Write(building.AttackCooldown);
                 writer.Write(building.IsVictoryTarget ? (byte)1 : (byte)0);
             }
 
             foreach (var order in production
-                         .OrderBy(p => p.QueueKey, StringComparer.Ordinal)
-                         .ThenBy(p => p.OwnerId))
+                         .OrderBy(p => p.OwnerId)
+                         .ThenBy(p => p.QueueKey, StringComparer.Ordinal))
             {
                 writer.Write(order.QueueKey);
                 writer.Write(order.ItemTypeId);

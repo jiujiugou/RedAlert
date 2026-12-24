@@ -1,4 +1,4 @@
-using RedAlert.Protocol;
+﻿using RedAlert.Protocol;
 
 namespace RedAlert.Core;
 
@@ -10,7 +10,7 @@ public sealed partial class Simulation
 
         var unit = _units.Find(u => u.Id == command.UnitId);
         if (unit is null) return new CommandResult(false, "unknown_unit");
-        if (unit.OwnerId != PlayerOwnerId) return new CommandResult(false, "invalid_owner");
+        if (unit.OwnerId != command.OwnerId) return new CommandResult(false, "invalid_owner");
         if (unit.OreCapacity <= 0) return new CommandResult(false, "not_harvester");
         if (!_map.InBounds(command.OreCell)) return new CommandResult(false, "invalid_ore_target");
 
@@ -107,7 +107,7 @@ public sealed partial class Simulation
 
     private void StartDocking(UnitState unit)
     {
-        var refinery = FindNearestRefinery(unit.Cell);
+        var refinery = FindNearestRefinery(unit.Cell, unit.OwnerId);
         if (refinery is null)
         {
             unit.DockBuildingId = 0;
@@ -181,9 +181,17 @@ public sealed partial class Simulation
 
         if (unit.OreLoad > 0)
         {
-            _credits += unit.OreLoad * _rules!.CreditsPerOre;
+            var bonus = MaxOreBonusPercent(unit.OwnerId);
+            var gross = unit.OreLoad * _rules!.CreditsPerOre;
+            var gain = gross * (100 + bonus) / 100;
+            AddCredits(unit.OwnerId, gain);
             unit.OreLoad = 0;
-            _events.Add(new SimulationEvent(_tick, "harvester_unloaded", refinery.Id, unit.TypeId));
+            Emit(new SimulationEvent(
+                _tick,
+                "harvester_unloaded",
+                refinery.Id,
+                unit.TypeId,
+                unit.OwnerId));
         }
 
         unit.DockBuildingId = 0;
@@ -210,12 +218,31 @@ public sealed partial class Simulation
                spec.Id == "a_ore_refinery";
     }
 
-    private BuildingState? FindNearestRefinery(GridPos from)
+    private int MaxOreBonusPercent(int ownerId)
+    {
+        var best = 0;
+        foreach (var building in _buildings)
+        {
+            if (building.OwnerId != ownerId) continue;
+            if (!_rules!.Buildings.TryGetValue(building.TypeId, out var spec)) continue;
+            if (spec.OreBonusPercent > best) best = spec.OreBonusPercent;
+        }
+
+        return best;
+    }
+
+    private void AddCredits(int ownerId, int delta)
+    {
+        if (ownerId is < 0 or >= OwnerCount) return;
+        _ownerCredits[ownerId] += delta;
+    }
+
+    private BuildingState? FindNearestRefinery(GridPos from, int ownerId)
     {
         BuildingState? best = null;
         var bestDistance = int.MaxValue;
         foreach (var building in _buildings
-                     .Where(b => b.OwnerId == PlayerOwnerId && IsRefinery(b.TypeId))
+                     .Where(b => b.OwnerId == ownerId && IsRefinery(b.TypeId))
                      .OrderBy(b => b.Id))
         {
             var distance = DistanceToFootprint(from, building);
@@ -250,7 +277,7 @@ public sealed partial class Simulation
         return _oreRemaining[cell.Y * _map.Width + cell.X];
     }
 
-    private ResourceSnapshot ComputeResources()
+    private ResourceSnapshot ComputeResources(int ownerId)
     {
         var produced = 0;
         var consumed = 0;
@@ -258,14 +285,14 @@ public sealed partial class Simulation
         {
             foreach (var building in _buildings)
             {
-                if (building.OwnerId != PlayerOwnerId) continue;
+                if (building.OwnerId != ownerId) continue;
                 if (!_rules.Buildings.TryGetValue(building.TypeId, out var spec)) continue;
                 produced += spec.PowerProduced;
                 consumed += spec.PowerConsumed;
             }
         }
 
-        return new ResourceSnapshot(_credits, produced, consumed, consumed > produced);
+        return new ResourceSnapshot(CreditsFor(ownerId), produced, consumed, consumed > produced);
     }
 
     private static void ClearUnitPath(UnitState unit)

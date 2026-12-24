@@ -1,55 +1,54 @@
 # Project Scope
 
-Status: Phase 0 scaffold (client-first, server-later).
+Status: M1/M2 frozen; M3 Single-player MVP implemented and accepted on `feat/m3-implementation` (not committed/merged/tagged).
 Last updated: 2026-12-24.
 
 ## Goal
 
-Build a Red Alert 2 / Yuri's Revenge-style RTS, starting with a playable single-player vertical slice in Godot 4.8 (.NET/C#).
-The simulation core is plain C# and must remain independent of Godot so the same core can later run on an authoritative server.
+Build a Red Alert 2 / Yuri's Revenge-style RTS, starting with a playable single-player experience in Godot 4.8 (.NET/C#). The simulation core is plain C# and must remain independent of Godot so the same core can later run on an authoritative server.
 
 ## Current baseline
 
-- Modeled assets: **631** (P0 97, P1 126, P2 66, P3 342), frozen in `data/assets/asset_inventory.json`.
-- Godot client project: `game/` (empty skeleton, no gameplay code).
-- Core/Protocol projects: `src/RedAlert.Core`, `src/RedAlert.Protocol` (empty class libraries).
-- Tests project: `tests/RedAlert.Core.Tests`.
-- Offline tools: `tools/` (only the inventory builder exists so far).
-- Original RA2/YR rules, maps and audio are **not** in this repository yet. `data/raw/` is reserved and gitignored.
-- No official RA2/YR map files (`.mpr/.yrm/.map`) are present. `ra2_assets/ra2_explorer_data` is a units/sounds pages bundle, not a map pack.
-
-## MVP scope (first vertical slice)
-
-- One small isometric map (64x64 cells or one converted official/sample map).
-- One playable faction: Allied-style slice using P0 assets as visual placeholders.
-- 5 buildings: Construction Yard, Power Plant, Ore Refinery, Barracks, War Factory.
-- 3 units: Rifleman, Rocket Soldier, Ore Truck.
-- Core loop: place buildings -> power -> ore refinery/harvester -> income -> barracks/war factory -> produce units -> select and move -> attack a static enemy target.
-- Orthographic RTS camera, cell picking, building footprint validation, grid pathfinding, simple fog or shroud placeholder.
-- Deterministic simulation tick separated from render frames.
-
-## Out of scope for the vertical slice
-
-- Full campaign, all factions, all 631 assets at runtime.
-- Naval/air/superweapons/triggers/scripts/technologies tree beyond the slice.
-- Multiplayer/netcode, matchmaking, accounts, persistence.
-- Server-authoritative online play.
-- Final art polish, final UI, full animation set, final map production.
-- Custom shaders, GI, continuous heightmap terrain, physics-based terrain.
+- **M1** (tag `m1`) and **M2** (tag `m2`) are complete and frozen; `main` is at the M2 merge commit `d481fdf`. The current feature branch is `feat/m3-implementation`; M3 is implemented and accepted there, awaiting explicit user request to commit/merge/tag.
+- M2 delivered the **Vertical Slice**: 5 buildings, 3 units, 2 weapons, 1 64×64 map, custom-slice rules `data/rules/rules.json` (`baseline="custom-slice"`, provenance `custom:m2_slice_v1`), 61 automated tests, and 15 runtime models.
+- M3 **Single-player MVP** is implemented and accepted (`docs/m3_plan.md`, `docs/m3_dev_steps.md`, `docs/m3_test_steps.md`): 106 automated tests, 21 runtime models, 13 synthetic SFX, 2 skirmish maps, Normal AI, shroud/fog, HUD/menu/pause/result flow, MV01–MV13 and 60+ unit performance gate.
+- Modeled assets: **631** (P0 97, P1 126, P2 66, P3 342), frozen in `data/assets/asset_inventory.json`. M3 uses a strict runtime subset of 21 models; P2/P3 and full 631 import are forbidden.
+- Original RA2/YR rules, maps, and audio are **not** in this repository. `data/raw/` is reserved and gitignored. M2 uses route B custom rules; M3 defaults to route B `data/rules/m3_rules.json` unless user-supplied owned source files are provided. No official map files (`.mpr/.yrm/.map`) are present.
+- `ra2_assets/ra2_explorer_data` is a units/sounds page bundle, not a map pack or complete original game data set.
 
 ## Milestones
 
-- **M0 - Scaffold (done):** Git, backup, solution/project skeleton, frozen inventory, startup docs.
-- **M1 - Graybox:** one map grid, orthographic camera, picking, footprints, pathfinding, movement, no art.
-- **M2 - Vertical slice:** P0 models + core loop + acceptance checklist in `docs/vertical_slice.md`.
-- **M3 - Content expansion:** animation, more units/buildings/maps, UI/audio/AI.
-- **M4 - Server:** authoritative core over a network transport, only after M2 is stable.
+- **M0 — Scaffold (done):** Git, backup, solution/project skeleton, frozen inventory, startup docs.
+- **M1 — Graybox (done, frozen):** one map grid, orthographic camera, picking, footprints, pathfinding, deterministic Core/Protocol.
+- **M2 — Vertical Slice (done, frozen):** P0 models, core loop, 61 tests, acceptance checklist in `docs/vertical_slice.md`; tag `m2`.
+- **M3 — Single-player MVP (done, accepted on branch):** 1 playable Allied-style faction against a deterministic same-rules AI; skirmish menu flow, shroud/fog, deeper economy/tech/defense, 2 skirmish maps, procedural presentation + synthetic audio, performance acceptance. See `docs/m3_plan.md`.
+- **M4 — Server/Multiplayer (post-MVP):** authoritative `RedAlert.Core` over a network transport with multiplayer/persistence; not an M3 prerequisite.
+
+## M3 Single-player MVP scope (implemented)
+
+- 1 playable Allied-style roster using placeholders: **8 buildings** (Construction Yard, Power Plant, Ore Refinery, Barracks, War Factory, Pillbox, Battle Lab, Ore Purifier), **6 units** (Rifleman, Rocket Soldier, Grenadier, Ore Truck, Light Tank, Medium Tank), **6 weapons**.
+- 2 self-built skirmish maps: `m3_twin_basins` (64×64) and `m3_iron_crossing` (96×96), selected from `data/maps/m3_maps.json`; no static victory targets.
+- Two-owner simulation with isolated credits, power, production queues, harvesting, refunds, and ownership validation; player is owner 0; AI is owner 1 and uses the same `Command`/validation path (no state cheating or hidden-information targeting).
+- Deterministic Normal AI (`data/ai/skirmish_normal.json`) with build/train order, harvesters, vision-only targeting, attack wave staging, and skirmish elimination outcomes.
+- Per-owner shroud/fog (`VisibilitySnapshot`), projected snapshots and filtered events; row-major visibility arrays; explored persists while visible recomputes. Advanced line-of-sight/map clipping is deferred.
+- Defense building auto-fire, tech prerequisites (`a_medium_tank` requires `gatech`), and Ore Purifier max-bonus economy with integer floor.
+- Main menu → skirmish (map selection) → pause (`P`) → result overlay (`Victory`/`Defeat`/`Draw`), clean Restart/Main Menu, two-row HUD at 1280×720, minimap, 3D fog rendering, procedural animation/feedback, pooled audio.
+- Runtime assets strictly 21 models: M2's 15 + 3 new P0 units + 3 P1 candidate buildings (`gapill`, `gatech`, `gaorep`) that must pass the M3c Step 9 visual gate (normalize or replace if failed).
+- 13 deterministic locally synthesized SFX generated by `tools/generate_m3_sfx.py` unless user-provided licensed audio is supplied; no MIX extraction or paid asset services.
+- Acceptance: 61 M1/M2 regressions + 45 M3 tests = 106 automated tests, 0 error / 0 warning, MV01–MV13 interactive acceptance, and ≥60 active units with AI/fog at average ≥55 FPS and p95 frame time ≤25ms.
+
+## Out of scope for M3
+
+- Second faction, full campaign/mission scripts/triggers, superweapons, naval/air forces, engineer capture, walls/terrain modification, full Allied/Soviet rosters.
+- Full 631-asset runtime import, P2/P3 core assets, final art polish, full skeletal animation set, final balance, full music/voice production.
+- Multiplayer/server/accounts/save-load/replay (M4 and later).
+- Advanced fog-of-war (line-of-sight occlusion, sound exposure, per-observer map clipping), advanced pathfinding caches/flow fields, complex UI themes.
 
 ## Working rules
 
-- Do not invent RA2 rule values or map layouts; extract them from original files/docs and record provenance.
-- Client never contains hidden game rules; it sends commands to `IGameSession` and renders state.
-- Server must reuse `RedAlert.Core`; do not depend on Godot types.
-- Freeze and review data schemas before bulk content generation.
-- Keep each delegated task small and acceptance-based; do not ask an agent to "build the whole game".
-- Use local/free tools only; no paid APIs.
+- Do not invent RA2 rule values or map layouts; use self-made values or real extracted values and record provenance honestly. Route A and route B sources must not be mixed.
+- M1/M2 frozen semantics, `data/rules/rules.json`, `data/maps/slice_64x64.json`, `docs/vertical_slice.md`, and existing tests must not be broken; M3 extends with optional fields/defaults and independent data files.
+- Client never contains hidden game rules; it sends commands to `IGameSession` and renders projected state. Core/Protocol stay Godot-free, deterministic, and free of paid/third-party dependencies.
+- Freeze and review data schemas/contracts before implementation. Server must reuse `RedAlert.Core`; do not depend on Godot types.
+- Use local/free tools only; no paid model/image/audio APIs, no accelerated paid tiers, no autopoweroff. Never commit secrets or redistribute original game files.
+- Only commit, amend, push, merge, or tag when the user explicitly requests it.

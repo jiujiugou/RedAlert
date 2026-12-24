@@ -7,6 +7,7 @@ public sealed partial class Simulation : IGameSession
     private const int GrayboxBlockedCellCount = 12;
     private const int GrayboxUnitCount = 8;
     private const int PlayerOwnerId = 0;
+    private const int OwnerCount = 2;
 
     private readonly MapGrid _map;
     private readonly List<UnitState> _units;
@@ -14,13 +15,23 @@ public sealed partial class Simulation : IGameSession
     private readonly List<Command> _pendingCommands = new();
     private readonly RulesDatabase? _rules;
     private readonly bool _isSlice;
+    private readonly bool _isSkirmish;
     private readonly int[] _oreRemaining;
     private readonly List<ProductionOrder> _production = new();
     private readonly List<SimulationEvent> _events = new();
+    private readonly List<SimulationEvent>[] _viewerEvents =
+    {
+        new(),
+        new(),
+    };
+    private readonly int[] _ownerCredits = new int[OwnerCount];
+    private readonly string[] _outcomes = { "ongoing", "ongoing" };
+    private readonly VisibilitySystem _visibility;
+    private readonly SkirmishAi? _ai;
     private int _tick;
     private int _nextEntityId;
-    private int _credits;
     private bool _victory;
+    private bool _skirmishEnded;
 
     private Simulation(
         MapGrid map,
@@ -29,8 +40,11 @@ public sealed partial class Simulation : IGameSession
         int nextEntityId,
         RulesDatabase? rules,
         bool isSlice,
+        bool isSkirmish,
         int[] oreRemaining,
-        int credits)
+        int owner0Credits,
+        int owner1Credits,
+        SkirmishAi? ai = null)
     {
         _map = map;
         _units = units;
@@ -38,15 +52,21 @@ public sealed partial class Simulation : IGameSession
         _nextEntityId = nextEntityId;
         _rules = rules;
         _isSlice = isSlice;
+        _isSkirmish = isSkirmish;
         _oreRemaining = oreRemaining;
-        _credits = credits;
+        _ownerCredits[0] = owner0Credits;
+        _ownerCredits[1] = owner1Credits;
+        _visibility = new VisibilitySystem(map.Width, map.Height);
+        _ai = ai;
     }
 
     public int TickCount => _tick;
     public int NextEntityId => _nextEntityId;
     public MapGrid Map => _map;
-    public int Credits => _credits;
+    public int Credits => CreditsFor(PlayerOwnerId);
     public bool HasVictory => _victory;
+    public int ViewerOwnerId => PlayerOwnerId;
+    public SkirmishAiProfile? AiProfile => _ai?.Profile;
 
     public static Simulation CreateGrayboxScenario(uint seed, int unitCount = GrayboxUnitCount)
     {
@@ -124,8 +144,10 @@ public sealed partial class Simulation : IGameSession
             nextEntityId,
             rules: null,
             isSlice: false,
+            isSkirmish: false,
             oreRemaining: Array.Empty<int>(),
-            credits: 0);
+            owner0Credits: 0,
+            owner1Credits: 0);
     }
 
     public static Simulation CreateSliceScenario(
@@ -151,9 +173,12 @@ public sealed partial class Simulation : IGameSession
             nextEntityId: 1,
             rules,
             isSlice: true,
+            isSkirmish: false,
             oreRemaining,
-            startingCredits ?? rules.StartingCredits);
+            owner0Credits: startingCredits ?? rules.StartingCredits,
+            owner1Credits: 0);
         simulation.PopulateSlice(map);
+        simulation.RecalculateVisibility();
         return simulation;
     }
 
@@ -183,6 +208,7 @@ public sealed partial class Simulation : IGameSession
                 Hp = spec.Strength,
                 MaxHp = spec.Strength,
                 Armor = spec.Armor,
+                WeaponId = spec.WeaponId,
             });
             _map.SetOccupancy(spawn.Cell, spec.Footprint, entityId);
         }
@@ -255,6 +281,7 @@ public sealed partial class Simulation : IGameSession
                 Hp = spec.Strength,
                 MaxHp = spec.Strength,
                 Armor = spec.Armor,
+                WeaponId = spec.WeaponId,
                 IsVictoryTarget = true,
             });
             _map.SetOccupancy(target.Cell, spec.Footprint, entityId);
@@ -288,6 +315,10 @@ public sealed partial class Simulation : IGameSession
     public CommandResult ApplyCommand(Command command)
     {
         ArgumentNullException.ThrowIfNull(command);
+        if (_isSkirmish && _skirmishEnded)
+        {
+            return new CommandResult(false, "match_over");
+        }
 
         switch (command)
         {
@@ -300,7 +331,7 @@ public sealed partial class Simulation : IGameSession
             }
             case PlaceBuildingCommand place:
             {
-                if (_isSlice) return new CommandResult(false, "unsupported_command");
+                if (_isSlice || _isSkirmish) return new CommandResult(false, "unsupported_command");
 
                 var footprint = GetBuildingFootprint(place.BuildingTypeId);
                 if (!_map.CanPlaceFootprint(place.Origin, footprint, out _))
@@ -346,7 +377,18 @@ public sealed partial class Simulation : IGameSession
 
     public void AdvanceOneTick()
     {
+        if (_isSkirmish && _skirmishEnded) return;
+
         _tick++;
+
+        if (_isSkirmish && _ai is not null && _tick % _ai.Profile.DecisionIntervalTicks == 0)
+        {
+            var commands = _ai.Decide(GetSnapshotFor(1), _tick);
+            foreach (var command in commands)
+            {
+                ApplyCommand(command);
+            }
+        }
 
         if (_pendingCommands.Count > 0)
         {
@@ -358,7 +400,7 @@ public sealed partial class Simulation : IGameSession
             }
         }
 
-        if (_isSlice)
+        if (_isSlice || _isSkirmish)
         {
             AdvanceProduction();
         }
@@ -369,12 +411,27 @@ public sealed partial class Simulation : IGameSession
             AdvanceUnit(unit);
         }
 
-        if (_isSlice)
+        if (_isSlice || _isSkirmish)
         {
             foreach (var unit in orderedUnits)
             {
                 AdvanceSettlement(unit);
             }
+        }
+
+        if (_rules is not null && (_isSlice || _isSkirmish))
+        {
+            AdvanceBuildingCombat();
+        }
+
+        if (_isSkirmish && !_skirmishEnded)
+        {
+            EvaluateSkirmishOutcome();
+        }
+
+        if (_rules is not null && (_isSlice || _isSkirmish))
+        {
+            RecalculateVisibility();
         }
     }
 
@@ -400,6 +457,95 @@ public sealed partial class Simulation : IGameSession
 
     public SimulationSnapshot GetSnapshot()
     {
+        var units = _units
+            .OrderBy(u => u.Id)
+            .Select(ToUnitSnapshot)
+            .ToArray();
+
+        var buildings = _buildings
+            .OrderBy(b => b.Id)
+            .Select(ToBuildingSnapshot)
+            .ToArray();
+
+        return new SimulationSnapshot(
+            _tick,
+            _map.Width,
+            _map.Height,
+            BuildBlockedCells(),
+            BuildOreCells(),
+            units,
+            buildings,
+            GetProductionSnapshot(null),
+            ComputeResources(PlayerOwnerId),
+            ViewerOwnerId,
+            GetMatchOutcome(PlayerOwnerId),
+            Visibility: null);
+    }
+
+    public SimulationSnapshot GetSnapshotFor(int ownerId)
+    {
+        if (ownerId is < 0 or >= OwnerCount)
+        {
+            throw new ArgumentOutOfRangeException(nameof(ownerId));
+        }
+
+        var units = _units
+            .Where(u => u.OwnerId == ownerId || _visibility.IsVisible(ownerId, u.Cell))
+            .OrderBy(u => u.Id)
+            .Select(ToUnitSnapshot)
+            .ToArray();
+
+        var buildings = _buildings
+            .Where(b => b.OwnerId == ownerId || _visibility.IsAnyFootprintVisible(ownerId, b))
+            .OrderBy(b => b.Id)
+            .Select(ToBuildingSnapshot)
+            .ToArray();
+
+        return new SimulationSnapshot(
+            _tick,
+            _map.Width,
+            _map.Height,
+            BuildBlockedCells(),
+            BuildOreCells(),
+            units,
+            buildings,
+            GetProductionSnapshot(ownerId),
+            ComputeResources(ownerId),
+            ownerId,
+            GetMatchOutcome(ownerId),
+            _visibility.GetSnapshot(ownerId));
+    }
+
+    private UnitSnapshot ToUnitSnapshot(UnitState unit)
+    {
+        return new UnitSnapshot(
+            unit.Id,
+            unit.OwnerId,
+            unit.Cell,
+            unit.PrevCell,
+            unit.Hp,
+            unit.MaxHp,
+            unit.Moving,
+            unit.OreLoad,
+            unit.TypeId,
+            unit.AttackTargetId);
+    }
+
+    private BuildingSnapshot ToBuildingSnapshot(BuildingState building)
+    {
+        return new BuildingSnapshot(
+            building.Id,
+            building.OwnerId,
+            building.TypeId,
+            building.Origin,
+            building.Footprint,
+            building.Hp,
+            building.MaxHp,
+            HasDockedHarvester(building));
+    }
+
+    private GridPos[] BuildBlockedCells()
+    {
         var blockedCells = new List<GridPos>();
         for (var y = 0; y < _map.Height; y++)
         {
@@ -413,6 +559,11 @@ public sealed partial class Simulation : IGameSession
             }
         }
 
+        return blockedCells.ToArray();
+    }
+
+    private GridPos[] BuildOreCells()
+    {
         var oreCells = new List<GridPos>();
         if (_oreRemaining.Length > 0)
         {
@@ -428,43 +579,7 @@ public sealed partial class Simulation : IGameSession
             }
         }
 
-        var units = _units
-            .OrderBy(u => u.Id)
-            .Select(u => new UnitSnapshot(
-                u.Id,
-                u.OwnerId,
-                u.Cell,
-                u.PrevCell,
-                u.Hp,
-                u.MaxHp,
-                u.Moving,
-                u.OreLoad,
-                u.TypeId))
-            .ToArray();
-
-        var buildings = _buildings
-            .OrderBy(b => b.Id)
-            .Select(b => new BuildingSnapshot(
-                b.Id,
-                b.OwnerId,
-                b.TypeId,
-                b.Origin,
-                b.Footprint,
-                b.Hp,
-                b.MaxHp,
-                HasDockedHarvester(b)))
-            .ToArray();
-
-        return new SimulationSnapshot(
-            _tick,
-            _map.Width,
-            _map.Height,
-            blockedCells.ToArray(),
-            oreCells.ToArray(),
-            units,
-            buildings,
-            GetProductionSnapshot(),
-            ComputeResources());
+        return oreCells.ToArray();
     }
 
     private bool HasDockedHarvester(BuildingState building)
@@ -482,6 +597,107 @@ public sealed partial class Simulation : IGameSession
         return false;
     }
 
+    public int CreditsFor(int ownerId)
+    {
+        return ownerId is >= 0 and < OwnerCount ? _ownerCredits[ownerId] : 0;
+    }
+
+    public ResourceSnapshot GetResources(int ownerId)
+    {
+        return ComputeResources(ownerId);
+    }
+
+    public string GetMatchOutcome(int ownerId)
+    {
+        if (_isSkirmish)
+        {
+            return ownerId is >= 0 and < OwnerCount ? _outcomes[ownerId] : "ongoing";
+        }
+
+        if (_victory && ownerId == PlayerOwnerId) return "victory";
+        return "ongoing";
+    }
+
+    private void EvaluateSkirmishOutcome()
+    {
+        var alive = new bool[OwnerCount];
+        for (var owner = 0; owner < OwnerCount; owner++)
+        {
+            foreach (var building in _buildings)
+            {
+                if (building.OwnerId == owner)
+                {
+                    alive[owner] = true;
+                    break;
+                }
+            }
+
+            if (alive[owner]) continue;
+            foreach (var unit in _units)
+            {
+                if (unit.OwnerId == owner)
+                {
+                    alive[owner] = true;
+                    break;
+                }
+            }
+        }
+
+        var aliveCount = 0;
+        for (var owner = 0; owner < OwnerCount; owner++)
+        {
+            if (alive[owner]) aliveCount++;
+        }
+
+        if (aliveCount == OwnerCount) return;
+
+        _skirmishEnded = true;
+        if (aliveCount == 0)
+        {
+            for (var owner = 0; owner < OwnerCount; owner++)
+            {
+                _outcomes[owner] = "draw";
+                Emit(new SimulationEvent(_tick, "Draw", 0, string.Empty, owner));
+            }
+
+            return;
+        }
+
+        for (var owner = 0; owner < OwnerCount; owner++)
+        {
+            if (alive[owner])
+            {
+                _outcomes[owner] = "victory";
+                Emit(new SimulationEvent(_tick, "Victory", 0, string.Empty, owner));
+            }
+            else
+            {
+                _outcomes[owner] = "defeat";
+                Emit(new SimulationEvent(_tick, "Defeat", 0, string.Empty, owner));
+            }
+        }
+    }
+
+    internal void Emit(SimulationEvent simulationEvent)
+    {
+        _events.Add(simulationEvent);
+        for (var owner = 0; owner < OwnerCount; owner++)
+        {
+            if (simulationEvent.OwnerId < 0 || simulationEvent.OwnerId == owner)
+            {
+                _viewerEvents[owner].Add(simulationEvent);
+            }
+        }
+    }
+
+    internal void RecalculateVisibility()
+    {
+        if (_rules is not null)
+        {
+            _visibility.Recalculate(_map, _units, _buildings, _rules);
+        }
+    }
+
     public string ComputeStateHash()
     {
         return StateHasher.Compute(
@@ -491,14 +707,30 @@ public sealed partial class Simulation : IGameSession
             _buildings,
             _oreRemaining,
             _production,
-            _credits,
-            _victory);
+            _ownerCredits[0],
+            _victory,
+            _ownerCredits,
+            _outcomes,
+            _visibility,
+            _skirmishEnded);
     }
 
     public IReadOnlyList<SimulationEvent> DrainEvents()
     {
         var drained = _events.ToArray();
         _events.Clear();
+        return drained;
+    }
+
+    public IReadOnlyList<SimulationEvent> DrainEventsFor(int ownerId)
+    {
+        if (ownerId is < 0 or >= OwnerCount)
+        {
+            return Array.Empty<SimulationEvent>();
+        }
+
+        var drained = _viewerEvents[ownerId].ToArray();
+        _viewerEvents[ownerId].Clear();
         return drained;
     }
 
@@ -514,6 +746,7 @@ public sealed partial class Simulation : IGameSession
     {
         var unit = _units.Find(u => u.Id == command.UnitId);
         if (unit is null) return new CommandResult(false, "no_path");
+        if (unit.OwnerId != command.OwnerId) return new CommandResult(false, "invalid_owner");
         if (!_map.InBounds(command.Target)) return new CommandResult(false, "no_path");
 
         var targetCell = _map.Get(command.Target);
@@ -557,8 +790,8 @@ public sealed partial class Simulation : IGameSession
 
     private void ExecuteMove(MoveUnitCommand command)
     {
-        var unit = _units.Find(u => u.Id == command.UnitId);
-        if (unit is null) return;
+        if (!ValidateMove(command).Accepted) return;
+        var unit = _units.Find(u => u.Id == command.UnitId)!;
         if (!_map.InBounds(command.Target)) return;
 
         var targetCell = _map.Get(command.Target);
@@ -566,7 +799,7 @@ public sealed partial class Simulation : IGameSession
 
         if (!AStarPathfinder.TryFindPath(_map, unit.Cell, command.Target, out var path)) return;
 
-        if (_isSlice)
+        if (_isSlice || _isSkirmish)
         {
             unit.AttackTargetId = 0;
             unit.AttackCooldown = 0;
