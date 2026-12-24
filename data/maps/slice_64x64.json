@@ -1,0 +1,33 @@
+{
+  "map_id": "slice_64x64",
+  "width": 64,
+  "height": 64,
+  "player_spawn": { "x": 8, "y": 8 },
+  "blocked_cells": [
+    { "x": 30, "y": 20 }, { "x": 30, "y": 21 }, { "x": 30, "y": 22 },
+    { "x": 30, "y": 23 }, { "x": 30, "y": 24 }, { "x": 30, "y": 25 },
+    { "x": 30, "y": 26 }, { "x": 30, "y": 27 }, { "x": 30, "y": 28 },
+    { "x": 40, "y": 32 }, { "x": 41, "y": 32 }, { "x": 42, "y": 32 },
+    { "x": 43, "y": 32 }, { "x": 44, "y": 32 }, { "x": 45, "y": 32 },
+    { "x": 46, "y": 32 }, { "x": 47, "y": 32 }
+  ],
+  "ore_cells": [
+    { "x": 22, "y": 12, "amount": 60 }, { "x": 23, "y": 12, "amount": 60 },
+    { "x": 24, "y": 12, "amount": 60 }, { "x": 25, "y": 12, "amount": 60 },
+    { "x": 22, "y": 13, "amount": 60 }, { "x": 23, "y": 13, "amount": 60 },
+    { "x": 24, "y": 13, "amount": 60 }, { "x": 25, "y": 13, "amount": 60 },
+    { "x": 42, "y": 38, "amount": 80 }, { "x": 43, "y": 38, "amount": 80 },
+    { "x": 42, "y": 39, "amount": 80 }, { "x": 43, "y": 39, "amount": 80 }
+  ],
+  "initial_buildings": [
+    { "type_id": "a_construction_yard", "owner_id": 0, "x": 8, "y": 8 }
+  ],
+  "initial_units": [
+    { "type_id": "a_rifleman", "owner_id": 0, "x": 14, "y": 10 },
+    { "type_id": "a_rocket", "owner_id": 0, "x": 16, "y": 10 },
+    { "type_id": "a_ore_truck", "owner_id": 0, "x": 18, "y": 10 }
+  ],
+  "enemy_targets": [
+    { "type_id": "a_power_plant", "owner_id": 1, "x": 52, "y": 48 }
+  ]
+}

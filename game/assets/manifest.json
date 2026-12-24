@@ -1,0 +1,370 @@
+{
+  "asset_count": 15,
+  "assets": {
+    "a_barracks": {
+      "asset_id": "a_barracks",
+      "bbox_m": {
+        "max": [
+          6.262,
+          5.06,
+          9.32
+        ],
+        "min": [
+          -6.0,
+          -5.0,
+          0.0
+        ]
+      },
+      "dimensions_m": {
+        "x": 12.262,
+        "y": 10.06,
+        "z": 9.32
+      },
+      "kind": "building",
+      "phase": "P0",
+      "res_path": "res://assets/models/a_barracks.glb",
+      "source_glb": "ra2_assets/p0_3d/a_barracks/a_barracks.glb"
+    },
+    "a_construction_yard": {
+      "asset_id": "a_construction_yard",
+      "bbox_m": {
+        "max": [
+          12.0,
+          11.0,
+          16.7
+        ],
+        "min": [
+          -12.2,
+          -11.0,
+          0.0
+        ]
+      },
+      "dimensions_m": {
+        "x": 24.2,
+        "y": 22.0,
+        "z": 16.7
+      },
+      "kind": "building",
+      "phase": "P0",
+      "res_path": "res://assets/models/a_construction_yard.glb",
+      "source_glb": "ra2_assets/p0_3d/a_construction_yard/a_construction_yard.glb"
+    },
+    "a_ore_refinery": {
+      "asset_id": "a_ore_refinery",
+      "bbox_m": {
+        "max": [
+          10.125,
+          8.125,
+          14.26
+        ],
+        "min": [
+          -10.125,
+          -8.125,
+          0.0
+        ]
+      },
+      "dimensions_m": {
+        "x": 20.25,
+        "y": 16.25,
+        "z": 14.26
+      },
+      "kind": "building",
+      "phase": "P0",
+      "res_path": "res://assets/models/a_ore_refinery.glb",
+      "source_glb": "ra2_assets/p0_3d/a_ore_refinery/a_ore_refinery.glb"
+    },
+    "a_ore_truck": {
+      "asset_id": "a_ore_truck",
+      "bbox_m": {
+        "max": [
+          4.259,
+          1.605,
+          3.42
+        ],
+        "min": [
+          -3.775,
+          -1.605,
+          -0.008
+        ]
+      },
+      "dimensions_m": {
+        "x": 8.034,
+        "y": 3.21,
+        "z": 3.428
+      },
+      "kind": "vehicle",
+      "phase": "P0",
+      "res_path": "res://assets/models/a_ore_truck.glb",
+      "source_glb": "ra2_assets/p0_3d/a_ore_truck/a_ore_truck.glb"
+    },
+    "a_power_plant": {
+      "asset_id": "a_power_plant",
+      "bbox_m": {
+        "max": [
+          7.0,
+          6.0,
+          11.84
+        ],
+        "min": [
+          -7.075,
+          -6.0,
+          0.0
+        ]
+      },
+      "dimensions_m": {
+        "x": 14.075,
+        "y": 12.0,
+        "z": 11.84
+      },
+      "kind": "building",
+      "phase": "P0",
+      "res_path": "res://assets/models/a_power_plant.glb",
+      "source_glb": "ra2_assets/p0_3d/a_power_plant/a_power_plant.glb"
+    },
+    "a_rifleman": {
+      "asset_id": "a_rifleman",
+      "bbox_m": {
+        "max": [
+          0.58,
+          0.293,
+          1.855
+        ],
+        "min": [
+          -0.302,
+          -0.321,
+          0.0
+        ]
+      },
+      "dimensions_m": {
+        "x": 0.882,
+        "y": 0.614,
+        "z": 1.855
+      },
+      "kind": "infantry",
+      "phase": "P0",
+      "res_path": "res://assets/models/a_rifleman.glb",
+      "source_glb": "ra2_assets/p0_3d/a_rifleman/a_rifleman.glb"
+    },
+    "a_rocket": {
+      "asset_id": "a_rocket",
+      "bbox_m": {
+        "max": [
+          1.15,
+          0.333,
+          1.855
+        ],
+        "min": [
+          -0.394,
+          -0.359,
+          0.0
+        ]
+      },
+      "dimensions_m": {
+        "x": 1.544,
+        "y": 0.693,
+        "z": 1.855
+      },
+      "kind": "infantry",
+      "phase": "P0",
+      "res_path": "res://assets/models/a_rocket.glb",
+      "source_glb": "ra2_assets/p0_3d/a_rocket/a_rocket.glb"
+    },
+    "a_war_factory": {
+      "asset_id": "a_war_factory",
+      "bbox_m": {
+        "max": [
+          11.0,
+          9.0,
+          12.69
+        ],
+        "min": [
+          -11.0,
+          -9.4,
+          0.0
+        ]
+      },
+      "dimensions_m": {
+        "x": 22.0,
+        "y": 18.4,
+        "z": 12.69
+      },
+      "kind": "building",
+      "phase": "P0",
+      "res_path": "res://assets/models/a_war_factory.glb",
+      "source_glb": "ra2_assets/p0_3d/a_war_factory/a_war_factory.glb"
+    },
+    "fx_explosion_large": {
+      "asset_id": "fx_explosion_large",
+      "bbox_m": {
+        "max": [
+          4.586,
+          4.814,
+          8.01
+        ],
+        "min": [
+          -4.343,
+          -4.174,
+          -0.133
+        ]
+      },
+      "dimensions_m": {
+        "x": 8.928,
+        "y": 8.987,
+        "z": 8.143
+      },
+      "kind": "fx",
+      "phase": "P0",
+      "res_path": "res://assets/models/fx_explosion_large.glb",
+      "source_glb": "ra2_assets/p0_3d/fx_explosion_large/fx_explosion_large.glb"
+    },
+    "fx_explosion_medium": {
+      "asset_id": "fx_explosion_medium",
+      "bbox_m": {
+        "max": [
+          3.013,
+          2.679,
+          5.17
+        ],
+        "min": [
+          -2.734,
+          -2.628,
+          -0.072
+        ]
+      },
+      "dimensions_m": {
+        "x": 5.748,
+        "y": 5.307,
+        "z": 5.242
+      },
+      "kind": "fx",
+      "phase": "P0",
+      "res_path": "res://assets/models/fx_explosion_medium.glb",
+      "source_glb": "ra2_assets/p0_3d/fx_explosion_medium/fx_explosion_medium.glb"
+    },
+    "fx_explosion_small": {
+      "asset_id": "fx_explosion_small",
+      "bbox_m": {
+        "max": [
+          1.755,
+          1.628,
+          3.226
+        ],
+        "min": [
+          -1.901,
+          -1.597,
+          -0.052
+        ]
+      },
+      "dimensions_m": {
+        "x": 3.656,
+        "y": 3.226,
+        "z": 3.278
+      },
+      "kind": "fx",
+      "phase": "P0",
+      "res_path": "res://assets/models/fx_explosion_small.glb",
+      "source_glb": "ra2_assets/p0_3d/fx_explosion_small/fx_explosion_small.glb"
+    },
+    "t_dirt_00": {
+      "asset_id": "t_dirt_00",
+      "bbox_m": {
+        "max": [
+          2.0,
+          2.0,
+          0.109
+        ],
+        "min": [
+          -2.0,
+          -2.0,
+          -0.35
+        ]
+      },
+      "dimensions_m": {
+        "x": 4.0,
+        "y": 4.0,
+        "z": 0.459
+      },
+      "kind": "terrain",
+      "phase": "P0",
+      "res_path": "res://assets/models/t_dirt_00.glb",
+      "source_glb": "ra2_assets/p0_3d/t_dirt_00/t_dirt_00.glb"
+    },
+    "t_grass_00": {
+      "asset_id": "t_grass_00",
+      "bbox_m": {
+        "max": [
+          2.0,
+          2.0,
+          0.261
+        ],
+        "min": [
+          -2.0,
+          -2.0,
+          -0.35
+        ]
+      },
+      "dimensions_m": {
+        "x": 4.0,
+        "y": 4.0,
+        "z": 0.611
+      },
+      "kind": "terrain",
+      "phase": "P0",
+      "res_path": "res://assets/models/t_grass_00.glb",
+      "source_glb": "ra2_assets/p0_3d/t_grass_00/t_grass_00.glb"
+    },
+    "t_ore_00": {
+      "asset_id": "t_ore_00",
+      "bbox_m": {
+        "max": [
+          2.0,
+          2.0,
+          0.631
+        ],
+        "min": [
+          -2.0,
+          -2.0,
+          -0.35
+        ]
+      },
+      "dimensions_m": {
+        "x": 4.0,
+        "y": 4.0,
+        "z": 0.981
+      },
+      "kind": "terrain",
+      "phase": "P0",
+      "res_path": "res://assets/models/t_ore_00.glb",
+      "source_glb": "ra2_assets/p0_3d/t_ore_00/t_ore_00.glb"
+    },
+    "t_pave_00": {
+      "asset_id": "t_pave_00",
+      "bbox_m": {
+        "max": [
+          2.0,
+          2.0,
+          0.014
+        ],
+        "min": [
+          -2.0,
+          -2.0,
+          -0.35
+        ]
+      },
+      "dimensions_m": {
+        "x": 4.0,
+        "y": 4.0,
+        "z": 0.364
+      },
+      "kind": "terrain",
+      "phase": "P0",
+      "res_path": "res://assets/models/t_pave_00.glb",
+      "source_glb": "ra2_assets/p0_3d/t_pave_00/t_pave_00.glb"
+    }
+  },
+  "forward_axis": "+X",
+  "schema_version": 1,
+  "source_inventory": "data/assets/asset_inventory.json",
+  "unit_scale_m": 1.0,
+  "up_axis": "+Y"
+}
