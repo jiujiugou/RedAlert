@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "baseline": "custom-slice",
+  "provenance": "custom:m2_slice_v1",
+  "cell_size_m": 4.0,
+  "tick_hz": 20,
+  "starting_credits": 2500,
+  "low_power_speed_percent": 50,
+  "cancel_refund_percent": 50,
+  "harvest_ore_per_tick": 2,
+  "credits_per_ore": 10,
+  "buildings": [
+    {
+      "id": "a_construction_yard",
+      "display_name": "Construction Yard",
+      "cost": 500,
+      "build_ticks": 60,
+      "strength": 1500,
+      "footprint": { "width": 3, "depth": 3 },
+      "power_produced": 0,
+      "power_consumed": 0,
+      "prerequisites": [],
+      "produces_item_id": "",
+      "produces_queue_key": "",
+      "armor": "building",
+      "provenance": "custom:m2_slice_v1"
+    },
+    {
+      "id": "a_power_plant",
+      "display_name": "Power Plant",
+      "cost": 300,
+      "build_ticks": 60,
+      "strength": 750,
+      "footprint": { "width": 2, "depth": 2 },
+      "power_produced": 100,
+      "power_consumed": 0,
+      "prerequisites": ["a_construction_yard"],
+      "produces_item_id": "",
+      "produces_queue_key": "",
+      "armor": "building",
+      "provenance": "custom:m2_slice_v1"
+    },
+    {
+      "id": "a_ore_refinery",
+      "display_name": "Ore Refinery",
+      "cost": 500,
+      "build_ticks": 80,
+      "strength": 900,
+      "footprint": { "width": 3, "depth": 2 },
+      "power_produced": 0,
+      "power_consumed": 30,
+      "prerequisites": ["a_power_plant"],
+      "produces_item_id": "a_ore_truck",
+      "produces_queue_key": "vehicle",
+      "armor": "building",
+      "provenance": "custom:m2_slice_v1"
+    },
+    {
+      "id": "a_barracks",
+      "display_name": "Barracks",
+      "cost": 300,
+      "build_ticks": 50,
+      "strength": 600,
+      "footprint": { "width": 2, "depth": 2 },
+      "power_produced": 0,
+      "power_consumed": 20,
+      "prerequisites": ["a_power_plant"],
+      "produces_item_id": "a_rifleman",
+      "produces_queue_key": "infantry",
+      "armor": "building",
+      "provenance": "custom:m2_slice_v1"
+    },
+    {
+      "id": "a_war_factory",
+      "display_name": "War Factory",
+      "cost": 700,
+      "build_ticks": 90,
+      "strength": 1000,
+      "footprint": { "width": 3, "depth": 2 },
+      "power_produced": 0,
+      "power_consumed": 40,
+      "prerequisites": ["a_ore_refinery", "a_barracks"],
+      "produces_item_id": "a_ore_truck",
+      "produces_queue_key": "vehicle",
+      "armor": "building",
+      "provenance": "custom:m2_slice_v1"
+    }
+  ],
+  "units": [
+    {
+      "id": "a_rifleman",
+      "display_name": "Rifleman",
+      "cost": 100,
+      "build_ticks": 30,
+      "strength": 100,
+      "speed_cells_per_tick": 1,
+      "armor": "infantry",
+      "weapon_id": "rifle",
+      "prerequisites": ["a_barracks"],
+      "sight_cells": 5,
+      "ore_capacity": 0,
+      "queue_key": "infantry",
+      "provenance": "custom:m2_slice_v1"
+    },
+    {
+      "id": "a_rocket",
+      "display_name": "Rocket Soldier",
+      "cost": 200,
+      "build_ticks": 40,
+      "strength": 80,
+      "speed_cells_per_tick": 1,
+      "armor": "infantry",
+      "weapon_id": "rocket_launcher",
+      "prerequisites": ["a_barracks"],
+      "sight_cells": 6,
+      "ore_capacity": 0,
+      "queue_key": "infantry",
+      "provenance": "custom:m2_slice_v1"
+    },
+    {
+      "id": "a_ore_truck",
+      "display_name": "Ore Truck",
+      "cost": 400,
+      "build_ticks": 60,
+      "strength": 200,
+      "speed_cells_per_tick": 1,
+      "armor": "vehicle",
+      "weapon_id": "",
+      "prerequisites": ["a_ore_refinery"],
+      "sight_cells": 4,
+      "ore_capacity": 20,
+      "queue_key": "vehicle",
+      "provenance": "custom:m2_slice_v1"
+    }
+  ],
+  "weapons": [
+    {
+      "id": "rifle",
+      "damage": 20,
+      "range_cells": 4,
+      "reload_ticks": 10,
+      "armor_multiplier": {
+        "none": 1.0,
+        "infantry": 1.0,
+        "vehicle": 0.5,
+        "building": 0.25
+      },
+      "provenance": "custom:m2_slice_v1"
+    },
+    {
+      "id": "rocket_launcher",
+      "damage": 50,
+      "range_cells": 6,
+      "reload_ticks": 20,
+      "armor_multiplier": {
+        "none": 1.0,
+        "infantry": 0.6,
+        "vehicle": 1.0,
+        "building": 1.0
+      },
+      "provenance": "custom:m2_slice_v1"
+    }
+  ]
+}

@@ -16,6 +16,15 @@ public sealed class ProtocolTests
         var place = new PlaceBuildingCommand(2, "a_power_plant", new GridPos(10, 12));
         var placeBack = JsonSerializer.Deserialize<PlaceBuildingCommand>(JsonSerializer.Serialize(place))!;
         Assert.Equal(place, placeBack);
+
+        var start = new StartProductionCommand(0, "a_power_plant", new GridPos(12, 8));
+        Assert.Equal(start, JsonSerializer.Deserialize<StartProductionCommand>(JsonSerializer.Serialize(start)));
+        var cancel = new CancelProductionCommand(0, "building:a_power_plant");
+        Assert.Equal(cancel, JsonSerializer.Deserialize<CancelProductionCommand>(JsonSerializer.Serialize(cancel)));
+        var harvest = new HarvestCommand(3, new GridPos(22, 12));
+        Assert.Equal(harvest, JsonSerializer.Deserialize<HarvestCommand>(JsonSerializer.Serialize(harvest)));
+        var attack = new AttackCommand(2, 5);
+        Assert.Equal(attack, JsonSerializer.Deserialize<AttackCommand>(JsonSerializer.Serialize(attack)));
     }
 
     [Fact]
@@ -26,14 +35,20 @@ public sealed class ProtocolTests
             MapWidth: 64,
             MapHeight: 64,
             BlockedCells: new[] { new GridPos(1, 2), new GridPos(3, 4) },
+            OreCells: new[] { new GridPos(22, 12) },
             Units: new[]
             {
-                new UnitSnapshot(1, 0, new GridPos(5, 6), new GridPos(4, 6), 100, 100, Moving: true),
+                new UnitSnapshot(1, 0, new GridPos(5, 6), new GridPos(4, 6), 100, 100, Moving: true, OreLoad: 8, TypeId: "a_ore_truck"),
             },
             Buildings: new[]
             {
-                new BuildingSnapshot(2, 0, "a_power_plant", new GridPos(10, 10), new Footprint(2, 2), 750, 750),
-            });
+                new BuildingSnapshot(2, 0, "a_power_plant", new GridPos(10, 10), new Footprint(2, 2), 750, 750, DockedHarvester: true),
+            },
+            ProductionQueues: new[]
+            {
+                new ProductionSnapshot("infantry", "a_rifleman", 5, 30),
+            },
+            Resources: new ResourceSnapshot(1800, 100, 50, false));
 
         var back = JsonSerializer.Deserialize<SimulationSnapshot>(JsonSerializer.Serialize(original))!;
 
@@ -41,8 +56,11 @@ public sealed class ProtocolTests
         Assert.Equal(original.MapWidth, back.MapWidth);
         Assert.Equal(original.MapHeight, back.MapHeight);
         Assert.Equal(original.BlockedCells, back.BlockedCells);
+        Assert.Equal(original.OreCells, back.OreCells);
         Assert.Equal(original.Units, back.Units);
         Assert.Equal(original.Buildings, back.Buildings);
+        Assert.Equal(original.ProductionQueues, back.ProductionQueues);
+        Assert.Equal(original.Resources, back.Resources);
     }
 
     [Fact]

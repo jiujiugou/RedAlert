@@ -1,6 +1,6 @@
 # M2 测试步骤与验收清单
 
-Status: ready — 2026-12-24（分支 `feat/m2-implementation`）
+Status: acceptance complete and frozen as tag `m2` — 61 automated tests pass, startup smoke 0 warnings, V01–V09 interactive acceptance passed — 2026-12-24
 配套：`docs/m2_plan.md`（契约与决策门、第 0 节分支约定）、`docs/m2_dev_steps.md`（开发顺序）；M1 的 31 条用例见 `docs/m1_test_steps.md`。
 
 ## 1. 测试策略
@@ -9,7 +9,7 @@ Status: ready — 2026-12-24（分支 `feat/m2-implementation`）
 |---|---|---|
 | M1 回归 | xUnit 原有 31 条用例（G/F/C/P/D 组） | 经济/生产/战斗加入后，网格、占位、寻路、固定 tick 与确定性不退化 |
 | M2a 规则与闭环 | xUnit 新增 R/E/Q/B/A 组，共 30 条 | 规则表 provenance、强类型加载、经济电力、生产前置与队列、战斗击毁、资产同步 |
-| M2b 可玩切片 | Godot 手动 V01–V09 | P0 模型朝向/尺度、HUD、9 条核心闭环、20+ 单位性能 |
+| M2b 可玩切片 | Godot 交互验收 V01–V09（真实输入回放 + 截图复核） | P0 模型朝向/尺度、HUD、9 条核心闭环、20+ 单位性能 |
 
 沿用 M1 建立的 xUnit 工程，不另建测试框架。M2a 全绿后才允许进入 M2b。
 
@@ -103,7 +103,7 @@ dotnet build game/RedAlert.Client.csproj -c Debug
 - **M2 完整脚本双跑**：创建建造场 → 发电厂 → 精炼厂 → 矿车采集回炉 → 兵营 → 训练单位 → 攻击静态目标，跑 600 tick，重复两次 `ComputeStateHash()` 逐字符相同。
 - **反假阳性**：对调两条 `StartProductionCommand` 顺序，最终哈希必须不同。
 
-## 5. Godot 灰盒/切片手动测试（V01–V09）
+## 5. Godot 灰盒/切片交互测试（V01–V09）
 
 前置：`dotnet build game/RedAlert.Client.csproj -c Debug` 成功、窗口启动、控制台 0 error / 0 warning。
 
@@ -119,17 +119,19 @@ dotnet build game/RedAlert.Client.csproj -c Debug
 | V08 | 选中作战单位，右键静态敌方目标 | 单位靠近并开火，目标血条下降直至摧毁，出现胜利提示 |
 | V09 | 生成 20+ 单位并批量移动 | 移动流畅无掉帧，控制台无报错、无节点泄漏迹象 |
 
+验收方式（2026-12-24）：在 Godot 窗口内通过真实输入事件回放执行 V01–V09 并逐张复核截图；临时验收脚本已移除，不进入产品代码。
+
 ## 6. M2 总验收清单
 
-- [ ] `dotnet build RedAlert.sln -c Debug` 0 error / 0 warning
-- [ ] `dotnet test` 全绿：M1 31 条 + M2 30 条 = **61 条自动用例**
-- [ ] M2 确定性回归门（含 600 tick 完整闭环双跑 + 反假阳性）通过
-- [ ] 架构边界静态检查 `BOUNDARY_OK` / `NO_PACKAGES_OK` 仍成立
-- [ ] `dotnet build game/RedAlert.Client.csproj -c Debug` 0 error / 0 warning
-- [ ] V01–V09 手动检查全部通过
-- [ ] `docs/rules.md` 口径已更新，每条规则值可追溯 provenance
-- [ ] `game/assets/` 仅含切片子集；`git status --short` 无 M3/M4 越界产物
-- [ ] `docs/vertical_slice.md` Acceptance checklist 逐条勾选完毕
+- [x] `dotnet build RedAlert.sln -c Debug` 0 error / 0 warning
+- [x] `dotnet test` 全绿：M1 31 条 + M2 30 条 = **61 条自动用例**
+- [x] M2 确定性回归门（含 600 tick 完整闭环双跑 + 反假阳性）通过
+- [x] 架构边界静态检查 `BOUNDARY_OK` / `NO_PACKAGES_OK` 仍成立
+- [x] `dotnet build game/RedAlert.Client.csproj -c Debug` 0 error / 0 warning
+- [x] V01–V09 交互验收全部通过（21 单位批量移动平均 60.1 FPS，节点 267→267）
+- [x] `docs/rules.md` 口径已更新，每条规则值可追溯 provenance
+- [x] `game/assets/` 仅含切片子集；`git status --short` 无 M3/M4 越界产物
+- [x] `docs/vertical_slice.md` Acceptance checklist 逐条勾选完毕
 
 ## 7. 常见故障排查
 

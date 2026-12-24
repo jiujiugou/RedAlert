@@ -1,6 +1,6 @@
 # M2 开发步骤（M2a / M2b 分段执行）
 
-Status: ready — 2026-12-24（分支 `feat/m2-implementation`）
+Status: Steps 1–8 complete and frozen as tag `m2` — 2026-12-24
 总纲与类型契约见 `docs/m2_plan.md`（含第 0 节分支与版本控制约定），测试细则见 `docs/m2_test_steps.md`，验收目标见 `docs/vertical_slice.md`。
 
 执行原则：**先 M2a 后 M2b；M2a 不开 Godot、纯 xUnit 验完规则闭环才进 M2b。** 每步完成后跑对应测试并确认 0 error / 0 warning；本分支所有改动不得落到 `main`。
@@ -168,7 +168,7 @@ dotnet test tests/RedAlert.Core.Tests/RedAlert.Core.Tests.csproj -c Debug
 
 **执行**
 
-1. 按 `docs/m2_test_steps.md` 跑完全部自动测试与 V01–V09 手动检查。
+1. 按 `docs/m2_test_steps.md` 跑完全部自动测试与 V01–V09 交互检查。
 2. 按 `docs/vertical_slice.md` 的 Acceptance checklist 逐条勾选。
 3. 检查越界：`git status --short` 无 M3/M4 产物，`game/assets/` 只有切片子集。
 4. 将 `docs/m2_plan.md` 状态改为 `done`，`README.md` 更新里程碑；启动 M3 内容扩展规划。

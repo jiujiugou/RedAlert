@@ -9,22 +9,38 @@ namespace RedAlert.Client;
 
 public partial class InputController : Node3D
 {
-    private const string BuildTypeId = "a_power_plant";
+    private static readonly string[] BuildHotkeyOrder =
+    {
+        "a_power_plant",
+        "a_ore_refinery",
+        "a_barracks",
+        "a_war_factory",
+    };
+
+    private static readonly string[] TrainHotkeyOrder =
+    {
+        "a_rifleman",
+        "a_rocket",
+        "a_ore_truck",
+    };
+
     private const float MinCameraSize = 30f;
     private const float MaxCameraSize = 320f;
     private const float DragThreshold = 6f;
     private const float PanSpeedFactor = 0.65f;
-    private const float BuildPreviewHeight = 2.8f;
+    private const float BuildPreviewHeight = 1.6f;
 
     private static readonly Vector3 CameraOffset = new Vector3(0f, 140f, 140f);
 
     private readonly HashSet<int> _selectedIds = new();
     private Camera3D _camera = null!;
-    private IGameSession _session = null!;
+    private LocalGameSession _session = null!;
     private MeshInstance3D _buildPreview = null!;
     private StandardMaterial3D _validBuildMaterial = null!;
     private StandardMaterial3D _invalidBuildMaterial = null!;
     private bool _buildMode;
+    private string _buildItemId = string.Empty;
+    private int _selectedBuildingId;
     private bool _leftPressed;
     private Vector2 _dragStart;
     private Vector2 _dragCurrent;
@@ -32,8 +48,11 @@ public partial class InputController : Node3D
     private Vector3 _focus;
 
     public IReadOnlySet<int> SelectedIds => _selectedIds;
+    public int SelectedBuildingId => _selectedBuildingId;
+    public string StatusMessage { get; private set; } = "Ready";
+    public int StatusVersion { get; private set; }
 
-    public void Initialize(Camera3D camera, IGameSession session)
+    public void Initialize(Camera3D camera, LocalGameSession session)
     {
         _camera = camera;
         _session = session;
@@ -48,8 +67,8 @@ public partial class InputController : Node3D
             initial.MapHeight * cellSize * 0.5f);
         ApplyCameraTransform();
 
-        _validBuildMaterial = CreatePreviewMaterial(new Color(0.20f, 0.95f, 0.35f));
-        _invalidBuildMaterial = CreatePreviewMaterial(new Color(0.95f, 0.20f, 0.20f));
+        _validBuildMaterial = CreatePreviewMaterial(new Color(0.20f, 0.95f, 0.35f, 0.55f));
+        _invalidBuildMaterial = CreatePreviewMaterial(new Color(0.95f, 0.20f, 0.20f, 0.55f));
         _buildPreview = new MeshInstance3D
         {
             Name = "BuildPreview",
@@ -99,20 +118,77 @@ public partial class InputController : Node3D
         }
     }
 
+    public void SelectBuildItem(string buildingTypeId)
+    {
+        if (!_session.Rules.Buildings.TryGetValue(buildingTypeId, out var spec)) return;
+        _buildMode = true;
+        _buildItemId = buildingTypeId;
+        SetStatus($"Placing {spec.DisplayName} ({spec.Cost})");
+        UpdateBuildPreview(_lastMousePosition);
+    }
+
+    public void IssueTrain(string unitTypeId)
+    {
+        if (!_session.Rules.Units.TryGetValue(unitTypeId, out var spec)) return;
+        var result = _session.SendCommand(new StartProductionCommand(0, unitTypeId));
+        SetStatus(result.Accepted
+            ? $"Queued {spec.DisplayName} ({spec.Cost})"
+            : $"Rejected: {result.Reason}");
+    }
+
     private void HandleKey(InputEventKey key)
     {
-        if (key.Keycode == Key.Key1)
+        if (key.Keycode == Key.Escape)
         {
-            _buildMode = true;
-            UpdateBuildPreview(_lastMousePosition);
+            if (_buildMode)
+            {
+                CancelBuildMode();
+            }
+            else
+            {
+                _selectedIds.Clear();
+                _selectedBuildingId = 0;
+            }
+
+            GetViewport().SetInputAsHandled();
+            return;
+        }
+
+        var buildIndex = key.Keycode switch
+        {
+            Key.Key1 => 0,
+            Key.Key2 => 1,
+            Key.Key3 => 2,
+            Key.Key4 => 3,
+            _ => -1,
+        };
+        if (buildIndex >= 0 && buildIndex < BuildHotkeyOrder.Length)
+        {
+            SelectBuildItem(BuildHotkeyOrder[buildIndex]);
+            GetViewport().SetInputAsHandled();
+            return;
+        }
+
+        var trainIndex = key.Keycode switch
+        {
+            Key.F1 => 0,
+            Key.F2 => 1,
+            Key.F3 => 2,
+            _ => -1,
+        };
+        if (trainIndex >= 0 && trainIndex < TrainHotkeyOrder.Length)
+        {
+            IssueTrain(TrainHotkeyOrder[trainIndex]);
             GetViewport().SetInputAsHandled();
         }
-        else if (key.Keycode == Key.Escape)
-        {
-            _buildMode = false;
-            _buildPreview.Visible = false;
-            GetViewport().SetInputAsHandled();
-        }
+    }
+
+    private void CancelBuildMode()
+    {
+        _buildMode = false;
+        _buildItemId = string.Empty;
+        _buildPreview.Visible = false;
+        SetStatus("Build cancelled");
     }
 
     private void HandleMouseButton(InputEventMouseButton mouseButton)
@@ -157,7 +233,7 @@ public partial class InputController : Node3D
 
         if (mouseButton.ButtonIndex == MouseButton.Right && mouseButton.Pressed && !_buildMode)
         {
-            IssueMoveCommand(mouseButton.Position);
+            IssueRightClickOrder(mouseButton.Position);
             GetViewport().SetInputAsHandled();
         }
     }
@@ -179,6 +255,7 @@ public partial class InputController : Node3D
     private void SelectAtScreenPosition(Vector2 screenPosition)
     {
         _selectedIds.Clear();
+        _selectedBuildingId = 0;
         if (!TryScreenToCell(screenPosition, out var cell)) return;
 
         var snapshot = _session.GetSnapshot();
@@ -187,7 +264,16 @@ public partial class InputController : Node3D
             if (unit.Cell == cell)
             {
                 _selectedIds.Add(unit.Id);
-                break;
+                return;
+            }
+        }
+
+        foreach (var building in snapshot.Buildings)
+        {
+            if (IsCellInFootprint(cell, building.Origin, building.Footprint))
+            {
+                _selectedBuildingId = building.Id;
+                return;
             }
         }
     }
@@ -195,6 +281,7 @@ public partial class InputController : Node3D
     private void SelectInRectangle(Vector2 start, Vector2 end)
     {
         _selectedIds.Clear();
+        _selectedBuildingId = 0;
         var snapshot = _session.GetSnapshot();
         var cellSize = GrayboxConstants.CellSizeM;
         var minX = Math.Min(start.X, end.X);
@@ -217,45 +304,151 @@ public partial class InputController : Node3D
         }
     }
 
-    private void IssueMoveCommand(Vector2 screenPosition)
+    private void IssueRightClickOrder(Vector2 screenPosition)
     {
         if (_selectedIds.Count == 0) return;
         if (!TryScreenToCell(screenPosition, out var target)) return;
 
-        var unitIds = _selectedIds.OrderBy(id => id).ToArray();
+        var snapshot = _session.GetSnapshot();
+        var selectedUnitIds = _selectedIds.OrderBy(id => id).ToArray();
+
+        if (IsOreCell(target, snapshot.OreCells))
+        {
+            var harvesterIds = selectedUnitIds
+                .Where(id => IsHarvester(snapshot, id))
+                .ToArray();
+            if (harvesterIds.Length > 0)
+            {
+                IssueHarvestOrders(harvesterIds, target);
+                return;
+            }
+        }
+
+        if (TryFindEnemyEntityAt(target, snapshot, out var targetEntityId))
+        {
+            var attackerIds = selectedUnitIds
+                .Where(id => IsCombatUnit(snapshot, id))
+                .ToArray();
+            if (attackerIds.Length == 0)
+            {
+                SetStatus("No combat unit selected");
+                return;
+            }
+
+            IssueAttackOrders(attackerIds, targetEntityId);
+            return;
+        }
+
+        IssueMoveOrders(selectedUnitIds, target);
+    }
+
+    private void IssueHarvestOrders(int[] unitIds, GridPos oreCell)
+    {
+        var accepted = 0;
+        var lastReason = string.Empty;
         foreach (var unitId in unitIds)
         {
-            _session.SendCommand(new MoveUnitCommand(unitId, target));
+            var result = _session.SendCommand(new HarvestCommand(unitId, oreCell));
+            if (result.Accepted) accepted++;
+            else lastReason = result.Reason;
         }
+
+        SetStatus(accepted > 0
+            ? $"Harvest order sent ({accepted})"
+            : $"Rejected: {lastReason}");
+    }
+
+    private void IssueAttackOrders(int[] unitIds, int targetEntityId)
+    {
+        var accepted = 0;
+        var lastReason = string.Empty;
+        foreach (var unitId in unitIds)
+        {
+            var result = _session.SendCommand(new AttackCommand(unitId, targetEntityId));
+            if (result.Accepted) accepted++;
+            else lastReason = result.Reason;
+        }
+
+        SetStatus(accepted > 0
+            ? $"Attack order sent ({accepted})"
+            : $"Rejected: {lastReason}");
+    }
+
+    private void IssueMoveOrders(int[] unitIds, GridPos target)
+    {
+        var accepted = 0;
+        var lastReason = string.Empty;
+        foreach (var unitId in unitIds)
+        {
+            var result = _session.SendCommand(new MoveUnitCommand(unitId, target));
+            if (result.Accepted) accepted++;
+            else lastReason = result.Reason;
+        }
+
+        SetStatus(accepted > 0
+            ? $"Move order sent ({accepted})"
+            : $"Rejected: {lastReason}");
     }
 
     private void TryPlaceBuilding(Vector2 screenPosition)
     {
-        if (!TryGetBuildOrigin(screenPosition, out var origin, out var valid) || !valid) return;
-        _session.SendCommand(new PlaceBuildingCommand(0, BuildTypeId, origin));
+        if (!TryGetBuildOrigin(screenPosition, out var origin, out var valid)) return;
+        if (!valid)
+        {
+            SetStatus("Invalid build location");
+            return;
+        }
+
+        var spec = _session.Rules.Buildings[_buildItemId];
+        var result = _session.SendCommand(new StartProductionCommand(0, _buildItemId, origin));
+        if (result.Accepted)
+        {
+            SetStatus($"Queued {spec.DisplayName} ({spec.Cost})");
+            CancelBuildMode(silent: true);
+        }
+        else
+        {
+            SetStatus($"Rejected: {result.Reason}");
+        }
+    }
+
+    private void CancelBuildMode(bool silent)
+    {
+        _buildMode = false;
+        _buildItemId = string.Empty;
+        _buildPreview.Visible = false;
+        if (!silent)
+        {
+            SetStatus("Build cancelled");
+        }
     }
 
     private void UpdateBuildPreview(Vector2 screenPosition)
     {
-        if (!TryScreenToCell(screenPosition, out var origin))
+        if (!_buildMode || _buildItemId.Length == 0)
+        {
+            _buildPreview.Visible = false;
+            return;
+        }
+
+        if (!TryScreenToCell(screenPosition, out var origin) ||
+            !_session.Rules.Buildings.TryGetValue(_buildItemId, out var spec))
         {
             _buildPreview.Visible = false;
             return;
         }
 
         var snapshot = _session.GetSnapshot();
-        var valid = IsValidBuildOrigin(origin, snapshot);
+        var valid = IsValidBuildOrigin(origin, spec, snapshot);
         var cellSize = GrayboxConstants.CellSizeM;
-        var footprint = GrayboxConstants.BuildingFootprint;
-
         _buildPreview.Position = new Vector3(
-            (origin.X + footprint * 0.5f) * cellSize,
+            (origin.X + spec.Footprint.Width * 0.5f) * cellSize,
             BuildPreviewHeight * 0.5f,
-            (origin.Y + footprint * 0.5f) * cellSize);
+            (origin.Y + spec.Footprint.Height * 0.5f) * cellSize);
         _buildPreview.Scale = new Vector3(
-            footprint * cellSize * 0.95f,
+            spec.Footprint.Width * cellSize * 0.92f,
             BuildPreviewHeight,
-            footprint * cellSize * 0.95f);
+            spec.Footprint.Height * cellSize * 0.92f);
         _buildPreview.MaterialOverride = valid ? _validBuildMaterial : _invalidBuildMaterial;
         _buildPreview.Visible = true;
     }
@@ -264,42 +457,100 @@ public partial class InputController : Node3D
     {
         valid = false;
         if (!TryScreenToCell(screenPosition, out origin)) return false;
+        if (!_session.Rules.Buildings.TryGetValue(_buildItemId, out var spec)) return false;
 
-        var snapshot = _session.GetSnapshot();
-        valid = IsValidBuildOrigin(origin, snapshot);
+        valid = IsValidBuildOrigin(origin, spec, _session.GetSnapshot());
         return true;
     }
 
-    private static bool IsValidBuildOrigin(GridPos origin, SimulationSnapshot snapshot)
+    private bool IsValidBuildOrigin(GridPos origin, BuildingSpec spec, SimulationSnapshot snapshot)
     {
-        var footprint = GrayboxConstants.BuildingFootprint;
-        if (origin.X < 0 || origin.Y < 0 ||
-            origin.X + footprint > snapshot.MapWidth ||
-            origin.Y + footprint > snapshot.MapHeight)
+        if (!_session.Simulation.Map.CanPlaceFootprint(origin, spec.Footprint, out _))
         {
             return false;
         }
 
-        for (var dy = 0; dy < footprint; dy++)
+        if (snapshot.Resources.Credits < spec.Cost) return false;
+        if (snapshot.ProductionQueues.Any(q => q.QueueKey == $"building:{spec.Id}")) return false;
+
+        foreach (var prerequisite in spec.Prerequisites)
         {
-            for (var dx = 0; dx < footprint; dx++)
-            {
-                var cell = new GridPos(origin.X + dx, origin.Y + dy);
-                if (IsBlocked(cell, snapshot.BlockedCells)) return false;
-            }
+            var present = snapshot.Buildings.Any(b =>
+                b.OwnerId == 0 && b.TypeId == prerequisite);
+            if (!present) return false;
         }
 
         return true;
     }
 
-    private static bool IsBlocked(GridPos cell, GridPos[] blockedCells)
+    private bool IsHarvester(SimulationSnapshot snapshot, int unitId)
     {
-        for (var i = 0; i < blockedCells.Length; i++)
+        foreach (var unit in snapshot.Units)
         {
-            if (blockedCells[i] == cell) return true;
+            if (unit.Id != unitId) continue;
+            return _session.Rules.Units.TryGetValue(unit.TypeId, out var spec) &&
+                   spec.OreCapacity > 0;
         }
 
         return false;
+    }
+
+    private bool IsCombatUnit(SimulationSnapshot snapshot, int unitId)
+    {
+        foreach (var unit in snapshot.Units)
+        {
+            if (unit.Id != unitId) continue;
+            return _session.Rules.Units.TryGetValue(unit.TypeId, out var spec) &&
+                   !string.IsNullOrEmpty(spec.WeaponId);
+        }
+
+        return false;
+    }
+
+    private static bool IsOreCell(GridPos cell, GridPos[] oreCells)
+    {
+        for (var i = 0; i < oreCells.Length; i++)
+        {
+            if (oreCells[i] == cell) return true;
+        }
+
+        return false;
+    }
+
+    private static bool TryFindEnemyEntityAt(
+        GridPos cell,
+        SimulationSnapshot snapshot,
+        out int targetEntityId)
+    {
+        foreach (var unit in snapshot.Units)
+        {
+            if (unit.OwnerId != 0 && unit.Cell == cell)
+            {
+                targetEntityId = unit.Id;
+                return true;
+            }
+        }
+
+        foreach (var building in snapshot.Buildings)
+        {
+            if (building.OwnerId != 0 &&
+                IsCellInFootprint(cell, building.Origin, building.Footprint))
+            {
+                targetEntityId = building.Id;
+                return true;
+            }
+        }
+
+        targetEntityId = 0;
+        return false;
+    }
+
+    private static bool IsCellInFootprint(GridPos cell, GridPos origin, Footprint footprint)
+    {
+        return cell.X >= origin.X &&
+               cell.X < origin.X + footprint.Width &&
+               cell.Y >= origin.Y &&
+               cell.Y < origin.Y + footprint.Height;
     }
 
     private bool TryScreenToCell(Vector2 screenPosition, out GridPos cell)
@@ -343,11 +594,17 @@ public partial class InputController : Node3D
         _camera.LookAt(_focus, Vector3.Up);
     }
 
+    private void SetStatus(string message)
+    {
+        StatusMessage = message;
+        StatusVersion++;
+    }
+
     private static StandardMaterial3D CreatePreviewMaterial(Color color)
     {
         return new StandardMaterial3D
         {
-            AlbedoColor = new Color(color.R, color.G, color.B, 0.55f),
+            AlbedoColor = color,
             ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded,
             Transparency = BaseMaterial3D.TransparencyEnum.Alpha,
         };

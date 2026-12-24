@@ -2,7 +2,7 @@ using RedAlert.Protocol;
 
 namespace RedAlert.Core;
 
-public sealed class Simulation : IGameSession
+public sealed partial class Simulation : IGameSession
 {
     private const int GrayboxBlockedCellCount = 12;
     private const int GrayboxUnitCount = 8;
@@ -12,24 +12,41 @@ public sealed class Simulation : IGameSession
     private readonly List<UnitState> _units;
     private readonly List<BuildingState> _buildings;
     private readonly List<Command> _pendingCommands = new();
+    private readonly RulesDatabase? _rules;
+    private readonly bool _isSlice;
+    private readonly int[] _oreRemaining;
+    private readonly List<ProductionOrder> _production = new();
+    private readonly List<SimulationEvent> _events = new();
     private int _tick;
     private int _nextEntityId;
+    private int _credits;
+    private bool _victory;
 
     private Simulation(
         MapGrid map,
         List<UnitState> units,
         List<BuildingState> buildings,
-        int nextEntityId)
+        int nextEntityId,
+        RulesDatabase? rules,
+        bool isSlice,
+        int[] oreRemaining,
+        int credits)
     {
         _map = map;
         _units = units;
         _buildings = buildings;
         _nextEntityId = nextEntityId;
+        _rules = rules;
+        _isSlice = isSlice;
+        _oreRemaining = oreRemaining;
+        _credits = credits;
     }
 
     public int TickCount => _tick;
     public int NextEntityId => _nextEntityId;
     public MapGrid Map => _map;
+    public int Credits => _credits;
+    public bool HasVictory => _victory;
 
     public static Simulation CreateGrayboxScenario(uint seed, int unitCount = GrayboxUnitCount)
     {
@@ -100,7 +117,172 @@ public sealed class Simulation : IGameSession
             });
         }
 
-        return new Simulation(map, units, buildings, nextEntityId);
+        return new Simulation(
+            map,
+            units,
+            buildings,
+            nextEntityId,
+            rules: null,
+            isSlice: false,
+            oreRemaining: Array.Empty<int>(),
+            credits: 0);
+    }
+
+    public static Simulation CreateSliceScenario(
+        RulesDatabase rules,
+        SliceMap map,
+        int? startingCredits = null)
+    {
+        ArgumentNullException.ThrowIfNull(rules);
+        ArgumentNullException.ThrowIfNull(map);
+        if (startingCredits is < 0) throw new ArgumentOutOfRangeException(nameof(startingCredits));
+
+        var grid = map.CreateGrid();
+        var oreRemaining = new int[grid.Width * grid.Height];
+        foreach (var ore in map.OreCells)
+        {
+            oreRemaining[ore.Cell.Y * grid.Width + ore.Cell.X] = ore.Amount;
+        }
+
+        var simulation = new Simulation(
+            grid,
+            new List<UnitState>(),
+            new List<BuildingState>(),
+            nextEntityId: 1,
+            rules,
+            isSlice: true,
+            oreRemaining,
+            startingCredits ?? rules.StartingCredits);
+        simulation.PopulateSlice(map);
+        return simulation;
+    }
+
+    private void PopulateSlice(SliceMap map)
+    {
+        foreach (var spawn in map.InitialBuildings)
+        {
+            if (!_rules!.Buildings.TryGetValue(spawn.TypeId, out var spec))
+            {
+                throw new InvalidOperationException($"Unknown initial building type '{spawn.TypeId}'.");
+            }
+
+            if (!_map.CanPlaceFootprint(spawn.Cell, spec.Footprint, out _))
+            {
+                throw new InvalidOperationException(
+                    $"Cannot place initial building '{spawn.TypeId}' at ({spawn.Cell.X},{spawn.Cell.Y}).");
+            }
+
+            var entityId = _nextEntityId++;
+            _buildings.Add(new BuildingState
+            {
+                Id = entityId,
+                OwnerId = spawn.OwnerId,
+                TypeId = spec.Id,
+                Origin = spawn.Cell,
+                Footprint = spec.Footprint,
+                Hp = spec.Strength,
+                MaxHp = spec.Strength,
+                Armor = spec.Armor,
+            });
+            _map.SetOccupancy(spawn.Cell, spec.Footprint, entityId);
+        }
+
+        var unitCells = new HashSet<GridPos>();
+        foreach (var spawn in map.InitialUnits)
+        {
+            if (!_rules!.Units.TryGetValue(spawn.TypeId, out var spec))
+            {
+                throw new InvalidOperationException($"Unknown initial unit type '{spawn.TypeId}'.");
+            }
+
+            if (!_map.IsWalkable(spawn.Cell) ||
+                _map.Get(spawn.Cell).OccupantId != 0 ||
+                !unitCells.Add(spawn.Cell))
+            {
+                throw new InvalidOperationException(
+                    $"Cannot place initial unit '{spawn.TypeId}' at ({spawn.Cell.X},{spawn.Cell.Y}).");
+            }
+
+            var entityId = _nextEntityId++;
+            _units.Add(new UnitState
+            {
+                Id = entityId,
+                OwnerId = spawn.OwnerId,
+                TypeId = spec.Id,
+                Cell = spawn.Cell,
+                PrevCell = spawn.Cell,
+                Hp = spec.Strength,
+                MaxHp = spec.Strength,
+                Moving = false,
+                Target = spawn.Cell,
+                Armor = spec.Armor,
+                WeaponId = spec.WeaponId,
+                SpeedCellsPerTick = spec.SpeedCellsPerTick,
+                OreCapacity = spec.OreCapacity,
+            });
+        }
+
+        foreach (var target in map.EnemyTargets)
+        {
+            if (!_rules!.Buildings.TryGetValue(target.TypeId, out var spec))
+            {
+                throw new InvalidOperationException($"Unknown enemy target type '{target.TypeId}'.");
+            }
+
+            if (!_map.CanPlaceFootprint(target.Cell, spec.Footprint, out _))
+            {
+                throw new InvalidOperationException(
+                    $"Cannot place enemy target '{target.TypeId}' at ({target.Cell.X},{target.Cell.Y}).");
+            }
+
+            foreach (var unit in _units)
+            {
+                if (IsCellInFootprint(unit.Cell, target.Cell, spec.Footprint))
+                {
+                    throw new InvalidOperationException(
+                        $"Enemy target '{target.TypeId}' overlaps unit {unit.Id}.");
+                }
+            }
+
+            var entityId = _nextEntityId++;
+            _buildings.Add(new BuildingState
+            {
+                Id = entityId,
+                OwnerId = target.OwnerId,
+                TypeId = spec.Id,
+                Origin = target.Cell,
+                Footprint = spec.Footprint,
+                Hp = spec.Strength,
+                MaxHp = spec.Strength,
+                Armor = spec.Armor,
+                IsVictoryTarget = true,
+            });
+            _map.SetOccupancy(target.Cell, spec.Footprint, entityId);
+        }
+    }
+
+    private static bool IsCellInFootprint(GridPos cell, GridPos origin, Footprint footprint)
+    {
+        return cell.X >= origin.X &&
+               cell.X < origin.X + footprint.Width &&
+               cell.Y >= origin.Y &&
+               cell.Y < origin.Y + footprint.Height;
+    }
+
+    private static int DistanceToFootprint(GridPos cell, BuildingState building)
+    {
+        var best = int.MaxValue;
+        for (var dy = 0; dy < building.Footprint.Height; dy++)
+        {
+            for (var dx = 0; dx < building.Footprint.Width; dx++)
+            {
+                var footprintCell = new GridPos(building.Origin.X + dx, building.Origin.Y + dy);
+                var distance = Math.Abs(cell.X - footprintCell.X) + Math.Abs(cell.Y - footprintCell.Y);
+                if (distance < best) best = distance;
+            }
+        }
+
+        return best;
     }
 
     public CommandResult ApplyCommand(Command command)
@@ -118,6 +300,8 @@ public sealed class Simulation : IGameSession
             }
             case PlaceBuildingCommand place:
             {
+                if (_isSlice) return new CommandResult(false, "unsupported_command");
+
                 var footprint = GetBuildingFootprint(place.BuildingTypeId);
                 if (!_map.CanPlaceFootprint(place.Origin, footprint, out _))
                 {
@@ -125,6 +309,34 @@ public sealed class Simulation : IGameSession
                 }
 
                 _pendingCommands.Add(place);
+                return new CommandResult(true);
+            }
+            case StartProductionCommand start:
+            {
+                var result = ValidateStartProduction(start);
+                if (!result.Accepted) return result;
+                _pendingCommands.Add(start);
+                return new CommandResult(true);
+            }
+            case CancelProductionCommand cancel:
+            {
+                var result = ValidateCancelProduction(cancel);
+                if (!result.Accepted) return result;
+                _pendingCommands.Add(cancel);
+                return new CommandResult(true);
+            }
+            case HarvestCommand harvest:
+            {
+                var result = ValidateHarvest(harvest);
+                if (!result.Accepted) return result;
+                _pendingCommands.Add(harvest);
+                return new CommandResult(true);
+            }
+            case AttackCommand attack:
+            {
+                var result = ValidateAttack(attack);
+                if (!result.Accepted) return result;
+                _pendingCommands.Add(attack);
                 return new CommandResult(true);
             }
             default:
@@ -146,9 +358,43 @@ public sealed class Simulation : IGameSession
             }
         }
 
-        foreach (var unit in _units.OrderBy(u => u.Id))
+        if (_isSlice)
+        {
+            AdvanceProduction();
+        }
+
+        var orderedUnits = _units.OrderBy(u => u.Id).ToArray();
+        foreach (var unit in orderedUnits)
         {
             AdvanceUnit(unit);
+        }
+
+        if (_isSlice)
+        {
+            foreach (var unit in orderedUnits)
+            {
+                AdvanceSettlement(unit);
+            }
+        }
+    }
+
+    private void AdvanceSettlement(UnitState unit)
+    {
+        if (unit.AttackTargetId != 0)
+        {
+            AdvanceAttack(unit);
+            return;
+        }
+
+        if (unit.DockBuildingId != 0)
+        {
+            AdvanceDocking(unit);
+            return;
+        }
+
+        if (unit.HarvestOreCell is not null)
+        {
+            AdvanceHarvester(unit);
         }
     }
 
@@ -167,6 +413,21 @@ public sealed class Simulation : IGameSession
             }
         }
 
+        var oreCells = new List<GridPos>();
+        if (_oreRemaining.Length > 0)
+        {
+            for (var y = 0; y < _map.Height; y++)
+            {
+                for (var x = 0; x < _map.Width; x++)
+                {
+                    if (_oreRemaining[y * _map.Width + x] > 0)
+                    {
+                        oreCells.Add(new GridPos(x, y));
+                    }
+                }
+            }
+        }
+
         var units = _units
             .OrderBy(u => u.Id)
             .Select(u => new UnitSnapshot(
@@ -176,7 +437,9 @@ public sealed class Simulation : IGameSession
                 u.PrevCell,
                 u.Hp,
                 u.MaxHp,
-                u.Moving))
+                u.Moving,
+                u.OreLoad,
+                u.TypeId))
             .ToArray();
 
         var buildings = _buildings
@@ -188,7 +451,8 @@ public sealed class Simulation : IGameSession
                 b.Origin,
                 b.Footprint,
                 b.Hp,
-                b.MaxHp))
+                b.MaxHp,
+                HasDockedHarvester(b)))
             .ToArray();
 
         return new SimulationSnapshot(
@@ -196,13 +460,46 @@ public sealed class Simulation : IGameSession
             _map.Width,
             _map.Height,
             blockedCells.ToArray(),
+            oreCells.ToArray(),
             units,
-            buildings);
+            buildings,
+            GetProductionSnapshot(),
+            ComputeResources());
+    }
+
+    private bool HasDockedHarvester(BuildingState building)
+    {
+        foreach (var unit in _units)
+        {
+            if (unit.OwnerId != building.OwnerId || unit.OreCapacity <= 0) continue;
+            if (unit.DockBuildingId == building.Id ||
+                IsOrthogonallyAdjacentToFootprint(unit.Cell, building))
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     public string ComputeStateHash()
     {
-        return StateHasher.Compute(_map, _tick, _units, _buildings);
+        return StateHasher.Compute(
+            _map,
+            _tick,
+            _units,
+            _buildings,
+            _oreRemaining,
+            _production,
+            _credits,
+            _victory);
+    }
+
+    public IReadOnlyList<SimulationEvent> DrainEvents()
+    {
+        var drained = _events.ToArray();
+        _events.Clear();
+        return drained;
     }
 
     CommandResult IGameSession.SendCommand(Command command) => ApplyCommand(command);
@@ -210,6 +507,8 @@ public sealed class Simulation : IGameSession
     void IGameSession.AdvanceTick() => AdvanceOneTick();
 
     SimulationSnapshot IGameSession.GetSnapshot() => GetSnapshot();
+
+    IReadOnlyList<SimulationEvent> IGameSession.DrainEvents() => DrainEvents();
 
     private CommandResult ValidateMove(MoveUnitCommand command)
     {
@@ -241,6 +540,18 @@ public sealed class Simulation : IGameSession
             case PlaceBuildingCommand place:
                 ExecutePlace(place);
                 break;
+            case StartProductionCommand start:
+                ExecuteStartProduction(start);
+                break;
+            case CancelProductionCommand cancel:
+                ExecuteCancelProduction(cancel);
+                break;
+            case HarvestCommand harvest:
+                ExecuteHarvest(harvest);
+                break;
+            case AttackCommand attack:
+                ExecuteAttack(attack);
+                break;
         }
     }
 
@@ -254,6 +565,14 @@ public sealed class Simulation : IGameSession
         if (!_map.IsWalkable(command.Target) || targetCell.OccupantId != 0) return;
 
         if (!AStarPathfinder.TryFindPath(_map, unit.Cell, command.Target, out var path)) return;
+
+        if (_isSlice)
+        {
+            unit.AttackTargetId = 0;
+            unit.AttackCooldown = 0;
+            unit.HarvestOreCell = null;
+            unit.DockBuildingId = 0;
+        }
 
         unit.Target = command.Target;
         unit.Path = path;

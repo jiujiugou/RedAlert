@@ -1,78 +1,70 @@
 # Rules Baseline
 
-Status: pending source extraction. This file defines what must be extracted and how; it intentionally contains no invented RA2 numbers.
+Status: frozen for M2 — route B adopted 2026-12-24 (`custom:m2_slice_v1`).
 
-## Source priority
+The workspace has no user-owned RA2/YR `rulesmd.ini`, `artmd.ini`, or map sample under `data/raw/` (directory is empty; only `.gitkeep`). Per `docs/m2_plan.md` section 3, M2 therefore uses the **self-authored simplified rule table** route. Every value in `data/rules/rules.json` is marked with provenance `custom:m2_slice_v1`. These values are **not vanilla RA2/YR numbers** and must never be presented as such.
 
-1. User-owned RA2/YR installation files:
-   - RA2: `rules.ini`, `art.ini`, `ra2.csf`
-   - YR: `rulesmd.ini`, `artmd.ini`, `ra2md.csf`
+`baseline` is `custom-slice`; this project does not claim RA2/YR parity for M2.
+
+## Source priority (future real-data route remains available)
+
+1. User-owned RA2/YR installation files (`rules.ini`, `art.ini`, `rulesmd.ini`, `artmd.ini`, CSF files) placed under gitignored `data/raw/`.
 2. Original map files from the same installation (`.mpr/.yrm/.map`, MIX map packs).
 3. ModEnc / community documentation for field semantics only.
 4. OpenRA / 0 A.D. as architecture references, not as vanilla RA2 rule sources.
 
-Never guess a number from memory. Every rule row must record its source file and field path.
+Never guess a number from memory. If the project later switches to the original-data route, every rule row must record its source file and field path (for example `rulesmd.ini:[AMCV]/Strength`). Switching routes requires a new `schema_version` or provenance migration, not a silent mix.
 
-## Slice rule set (to fill after raw files are supplied)
+## M2 slice rule set (custom simplified table)
 
-The first slice uses P0 visual placeholders. Their RA2 logical IDs must be confirmed from `rulesmd.ini` / `artmd.ini`, not guessed from the P0 file names.
+Source: `data/rules/rules.json`, `baseline=custom-slice`, `schema_version=1`, provenance `custom:m2_slice_v1` on every building/unit/weapon row. Footprint values come only from `footprint` in `rules.json`; they are not derived from `dimensions_m` in `data/assets/asset_inventory.json`.
 
-| P0 placeholder | Role | RA2 rule ID | Foundation | Cost | Power | HP | Prerequisite | Source |
-|---|---|---|---|---|---|---|---|---|
-| `a_construction_yard` | Construction Yard | TBD | pending | pending | pending | pending | pending | pending raw rules |
-| `a_power_plant` | Power Plant | TBD | pending | pending | pending | pending | pending | pending raw rules |
-| `a_ore_refinery` | Ore Refinery | TBD | pending | pending | pending | pending | pending | pending raw rules |
-| `a_barracks` | Barracks | TBD | pending | pending | pending | pending | pending | pending raw rules |
-| `a_war_factory` | War Factory | TBD | pending | pending | pending | pending | pending | pending raw rules |
-| `a_rifleman` | Basic infantry | TBD | 1x1 (unit) | pending | pending | pending | pending | pending raw rules |
-| `a_rocket` | Anti-armor infantry | TBD | 1x1 (unit) | pending | pending | pending | pending | pending raw rules |
-| `a_ore_truck` | Harvester | TBD | 1x1 (unit) | pending | pending | pending | pending | pending raw rules |
+| Item id | Role | Cost | Build ticks | Strength | Footprint | Power (prod/use) | Prerequisite | Source |
+|---|---|---:|---:|---:|---|---|---|---|
+| `a_construction_yard` | Construction Yard | 500 | 60 | 1500 | 3×3 | 0 / 0 | — | `custom:m2_slice_v1` |
+| `a_power_plant` | Power Plant | 300 | 60 | 750 | 2×2 | 100 / 0 | `a_construction_yard` | `custom:m2_slice_v1` |
+| `a_ore_refinery` | Ore Refinery | 500 | 80 | 900 | 3×2 | 0 / 30 | `a_power_plant` | `custom:m2_slice_v1` |
+| `a_barracks` | Barracks | 300 | 50 | 600 | 2×2 | 0 / 20 | `a_power_plant` | `custom:m2_slice_v1` |
+| `a_war_factory` | War Factory | 700 | 90 | 1000 | 3×2 | 0 / 40 | `a_ore_refinery`, `a_barracks` | `custom:m2_slice_v1` |
+| `a_rifleman` | Basic infantry | 100 | 30 | 100 | 1×1 (unit) | — | `a_barracks` | `custom:m2_slice_v1` |
+| `a_rocket` | Anti-armor infantry | 200 | 40 | 80 | 1×1 (unit) | — | `a_barracks` | `custom:m2_slice_v1` |
+| `a_ore_truck` | Harvester | 400 | 60 | 200 | 1×1 (unit) | — | `a_ore_refinery` | `custom:m2_slice_v1` |
 
-## Required rule categories
+Tuning values (also `custom:m2_slice_v1`): starting credits 2500; low-power production speed 50%; cancellation refund 50%; harvest rate 2 ore/tick; ore value 10 credits/ore; harvester capacity 20 ore.
 
-### Buildings
-- Foundation / footprint (`artmd.ini` `Foundation=`)
-- Cost, strength, power, tech level, prerequisite, owner/country
-- Adjacency, bib, buildup animation, cameo, `UIName`
-- Placement rules: water/land, base adjacency, construction yard requirement
+Weapons (custom placeholders, not RA2 values):
 
-### Units and infantry
-- Cost, strength, speed, armor, movement zone, owner
-- Weapon and projectile references; range, damage, reload, warhead
-- Turret/body/facing behavior; voxel/HVA animation metadata
-- Harvester capacity, storage, unload behavior
+| Weapon id | Damage | Range (cells) | Reload (ticks) | Armor multipliers |
+|---|---:|---:|---:|---|
+| `rifle` | 20 | 4 | 10 | none 1.0, infantry 1.0, vehicle 0.5, building 0.25 |
+| `rocket_launcher` | 50 | 6 | 20 | none 1.0, infantry 0.6, vehicle 1.0, building 1.0 |
 
-### Economy
-- Ore growth/spread rules, harvester capacity, refinery docking/unloading
-- Power production/consumption formula and low-power behavior
+## Required rule categories for future real data
 
-### Combat and movement
-- Movement zones, cell passability, crushing, slope/height rules
-- Targeting, line of sight, projectile flight, friendly fire
-- Fog/shroud reveal radius
-
-### Map semantics
-- Cell dimensions, height levels, terrain/overlay IDs, water/bridge flags
-- Footprint rotation and building placement
-- Waypoints, start positions, pre-placed structures/units
-- Trigger/event/action schema (later; not required for M1 graybox)
+- Buildings: foundation/footprint, cost, strength, power, tech level, prerequisite, owner/country, placement rules.
+- Units and infantry: cost, strength, speed, armor, movement zone, owner, weapon references, harvester capacity/storage.
+- Economy: ore growth/spread, harvester load/unload, power formula and low-power behavior.
+- Combat/movement: movement zones, passability, targeting, projectile/range, armor/warhead modifiers, fog.
+- Map semantics: cell dimensions, terrain/overlay flags, footprints, spawns, triggers.
 
 ## Data pipeline
 
 ```text
-raw rulesmd.ini / artmd.ini
+route A: data/raw/rulesmd.ini + artmd.ini
   -> tools/RuleConverter (offline, deterministic)
   -> data/rules/rules.json (schema_version, provenance per row)
-  -> RedAlert.Core RulesDatabase
+route B (current M2): hand-authored custom table
+  -> data/rules/rules.json with provenance custom:m2_slice_v1
+  -> RedAlert.Core.RulesDatabase
+  -> data/maps/slice_64x64.json -> RedAlert.Core.SliceMap
 ```
 
 - Runtime never parses INI directly.
 - Keep raw files in `data/raw/`; never commit original game files.
-- Freeze the output schema before writing gameplay systems.
-- `docs/asset_inventory.csv` and `data/assets/asset_inventory.json` already record source metadata and `art.foundation` for P1-P3 buildings; use them as cross-checks. Do not copy model dimensions into footprint.
+- `docs/asset_inventory.csv` / `data/assets/asset_inventory.json` record source metadata. Do not copy model dimensions into footprints.
 
 ## Open questions
 
-- Which exact RA2/YR edition and language pack is the baseline?
-- Which map sample will be the first real map?
-- Do we target vanilla YR only, or include Ares/Phobos extensions later?
+- If the project later moves beyond the custom slice, which exact RA2/YR edition and language pack will be the baseline?
+- Which real map sample will replace `slice_64x64.json` for a future milestone?
+- Vanilla YR only, or Ares/Phobos extensions later?

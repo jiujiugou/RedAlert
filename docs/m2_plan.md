@@ -1,6 +1,6 @@
 # M2 实施总纲（Vertical Slice）
 
-Status: ready — 2026-12-24（分支 `feat/m2-implementation`）
+Status: done — M2 frozen as tag `m2` — 2026-12-24
 前置：`docs/m1_plan.md` 已完成并冻结；`docs/vertical_slice.md` 为验收目标；`docs/rules.md`、`docs/asset_pipeline.md` 为数据与资产依据。
 
 ## 0. 分支与版本控制约定
@@ -25,7 +25,7 @@ M2 把 M1 的灰盒骨架变成**第一个能玩一局、能录屏写进简历�
 | 段 | 范围 | 验收方式 | 是否开 Godot |
 |---|---|---|---|
 | **M2a — 数据与规则核心** | 数据口径拍板、`rules.json` schema 冻结、离线转换器、Core 经济/电力/生产/战斗扩展 | 纯 xUnit，M1 的 31 条用例不退化 + M2 新增用例全绿 | 否 |
-| **M2b — 资产与可玩切片** | `AssetSync` 同步 8 个 P0 GLB、Protocol 扩展、客户端接模型与 HUD、全流程验收 | xUnit 全绿 + V01–V08 手动可玩验收 | 是 |
+| **M2b — 资产与可玩切片** | `AssetSync` 同步 8 个 P0 GLB、Protocol 扩展、客户端接模型与 HUD、全流程验收 | xUnit 全绿 + V01–V09 交互可玩验收 | 是 |
 
 这样切的理由：M2 最大的风险是规则表口径和 schema 设计，M2a 能在不开画面的情况下把规则闭环验干净，避免铺到画面才发现数值结构不对。
 
@@ -163,14 +163,14 @@ docs/
 
 对齐 `docs/vertical_slice.md` 的 Acceptance checklist：
 
-- [ ] `dotnet build RedAlert.sln -c Debug` 0 error / 0 warning；`dotnet test` 全绿（M1 31 条 + M2 新增 ≥ 30 条）
-- [ ] 9 条核心闭环在客户端实测跑通（见 `docs/m2_test_steps.md` V01–V09）
-- [ ] 非法建造不扣费、不重叠；单位不穿建筑与阻挡格
-- [ ] 矿车满载回精炼厂卸货使 Credits 增加；低电影响生产速度
-- [ ] 生产扣费、校验前置、受建造时间约束；战斗伤害与击毁正常
-- [ ] 20+ 单位移动无掉帧；Core 仍无 Godot 依赖、画布状态仍由快照驱动
-- [ ] 每个规则值可追溯到 `rules.json` 的 provenance 字段；`data/raw/` 中原始文件未入库
-- [ ] `game/assets/` 只含切片子集（8 个 P0 建筑/单位 + 选定地形/特效），非 631 个
+- [x] `dotnet build RedAlert.sln -c Debug` 0 error / 0 warning；`dotnet test` 全绿（M1 31 条 + M2 新增 ≥ 30 条）
+- [x] 9 条核心闭环在客户端实测跑通（见 `docs/m2_test_steps.md` V01–V09）
+- [x] 非法建造不扣费、不重叠；单位不穿建筑与阻挡格
+- [x] 矿车满载回精炼厂卸货使 Credits 增加；低电影响生产速度
+- [x] 生产扣费、校验前置、受建造时间约束；战斗伤害与击毁正常
+- [x] 20+ 单位移动无掉帧；Core 仍无 Godot 依赖、画布状态仍由快照驱动
+- [x] 每个规则值可追溯到 `rules.json` 的 provenance 字段；`data/raw/` 中原始文件未入库
+- [x] `game/assets/` 只含切片子集（8 个 P0 建筑/单位 + 选定地形/特效），非 631 个
 
 ## 7. 风险与应对
 

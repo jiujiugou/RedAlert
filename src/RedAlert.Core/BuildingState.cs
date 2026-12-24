@@ -11,4 +11,6 @@ public sealed class BuildingState
     public Footprint Footprint { get; init; }
     public int Hp { get; set; }
     public int MaxHp { get; init; }
+    public string Armor { get; init; } = "none";
+    public bool IsVictoryTarget { get; init; }
 }

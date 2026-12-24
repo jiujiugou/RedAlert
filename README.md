@@ -14,9 +14,9 @@ Client-first RTS project in the Red Alert 2 / Yuri's Revenge style.
 - [x] Project skeleton and solution.
 - [x] Frozen asset inventory: `data/assets/asset_inventory.json`, `docs/asset_inventory.csv`.
 - [x] Startup docs: `docs/scope.md`, `rules.md`, `tech_architecture.md`, `asset_pipeline.md`, `vertical_slice.md`.
-- [ ] Raw RA2/YR rules + one map sample (needed before data-driven milestones).
+- [ ] Raw RA2/YR rules + one map sample (not present; M2 uses route B `custom:m2_slice_v1`, see `docs/rules.md`).
 - [x] M1 graybox Steps 1–5 completed and frozen: deterministic Core/Protocol, 31 tests passing, Godot graybox client verified (V01–V08).
-- [ ] M2 vertical slice — tracked on branch `feat/m2-implementation` (docs and code); `main` stays at the frozen M1 baseline.
+- [x] M2 vertical slice implementation and acceptance complete: 61 automated tests pass, 0 warnings, Godot headless/windowed startup smoke clean, V01–V09 interactive acceptance passed (custom-slice data baseline); frozen as tag `m2`.
 
 ## Working docs
 
