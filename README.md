@@ -18,8 +18,10 @@ src/
     Protocol/             Commands, Snapshots, IGameSession
   desktop/                Godot 4.8 client project (project.godot, scenes, scripts, assets)
   server/                 future server placeholder
-ra2_assets/               frozen 631-model source root (referenced by asset_inventory.json; do not rename)
 data/                     rules, maps, AI profiles, frozen inventory
+  ra2_assets/             frozen 631-model source root (binaries backed up separately; metadata tracked)
+  ra2_maps/               RA2 map conversion data (raw/converted/godot)
+  assets/                 frozen asset inventory
 tools/AssetSync/          M9 pipeline: syncs 21 selected GLBs into src/desktop/assets
 tests/                    xUnit test suite (106 tests)
 tools/                    offline sync, SFX generation, converters
