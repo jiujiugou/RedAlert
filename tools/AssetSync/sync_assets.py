@@ -1,8 +1,8 @@
-"""Sync the frozen M3 runtime asset subset into the Godot client.
+"""Sync the frozen M3 runtime asset subset and validate the full 631-entry inventory.
 
-Only the selected 21 runtime assets are copied into src/desktop/assets/models and
-described by src/desktop/assets/manifest.json. All other modeled assets remain in
-data/ra2_assets/.
+The 21-asset copy into src/desktop/assets/models is a derived snapshot that remains
+until the runtime data pipeline can read directly from data/. The full inventory is
+the single authority and can be validated with --check-inventory.
 """
 
 from __future__ import annotations
@@ -155,10 +155,54 @@ def check(assets: list[dict], manifest: dict) -> list[str]:
     return errors
 
 
+def check_inventory() -> tuple[list[str], int]:
+    """Validate every inventory entry against the source files under data/ra2_assets."""
+    errors: list[str] = []
+    document = json.loads(INVENTORY_PATH.read_text(encoding="utf-8"))
+    entries = document["assets"]
+    declared_total = document.get("counts", {}).get("total")
+    if declared_total is not None and declared_total != len(entries):
+        errors.append(f"inventory count mismatch: counts.total={declared_total}, assets={len(entries)}")
+
+    seen: set[str] = set()
+    for entry in entries:
+        asset_id = entry["id"]
+        if asset_id in seen:
+            errors.append(f"duplicate asset id: {asset_id}")
+        seen.add(asset_id)
+
+        relative = entry.get("files", {}).get("glb")
+        if not relative:
+            errors.append(f"missing glb path for asset: {asset_id}")
+            continue
+        source = (ROOT / relative).resolve()
+        if ROOT not in source.parents:
+            errors.append(f"glb path escapes repository root for asset {asset_id}: {relative}")
+            continue
+        if not source.is_file() or source.stat().st_size == 0:
+            errors.append(f"missing or empty source GLB for asset {asset_id}: {source}")
+            continue
+        with source.open("rb") as handle:
+            if handle.read(4) != b"glTF":
+                errors.append(f"source is not a binary GLB for asset {asset_id}: {source}")
+
+    return errors, len(entries)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="verify outputs without writing")
+    parser.add_argument("--check-inventory", action="store_true", help="verify the full 631-entry inventory")
     args = parser.parse_args(argv)
+
+    if args.check_inventory:
+        errors, count = check_inventory()
+        if errors:
+            for error in errors:
+                print(f"ASSET_INVENTORY_ERROR: {error}", file=sys.stderr)
+            return 1
+        print(f"ASSET_INVENTORY_OK assets={count}")
+        return 0
 
     assets, manifest = build_plan()
     if args.check:

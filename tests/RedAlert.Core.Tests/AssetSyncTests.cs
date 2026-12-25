@@ -54,6 +54,8 @@ public sealed class AssetSyncTests
     {
         var stdout = RunPython("tools/AssetSync/sync_assets.py --check");
         Assert.Contains("ASSET_SYNC_OK assets=21", stdout, StringComparison.Ordinal);
+        var inventoryCheck = RunPython("tools/AssetSync/sync_assets.py --check-inventory");
+        Assert.Contains("ASSET_INVENTORY_OK assets=631", inventoryCheck, StringComparison.Ordinal);
 
         var modelsDir = Path.Combine(TestData.RepoRoot, "src", "desktop", "assets", "models");
         Assert.True(Directory.Exists(modelsDir));
@@ -77,7 +79,7 @@ public sealed class AssetSyncTests
         var inventory = JsonNode.Parse(File.ReadAllText(
             Path.Combine(TestData.RepoRoot, "data", "assets", "asset_inventory.json")))!;
         Assert.Equal(21, ExpectedAssetIds.Length);
-        Assert.True(inventory["assets"]!.AsArray().Count > ExpectedAssetIds.Length);
+        Assert.Equal(631, inventory["assets"]!.AsArray().Count);
     }
 
     [Fact]
