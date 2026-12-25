@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using Godot;
 using RedAlert.Core;
 using RedAlert.Protocol;
@@ -242,6 +244,7 @@ public partial class Bootstrap : Node3D
             _matchRoot = null;
         }
 
+        _assetLoader.ClearCache();
         _mapRenderer = null;
         _entityView = null;
         _inputController = null;
@@ -296,6 +299,7 @@ public partial class Bootstrap : Node3D
         }
 
         var snapshot = CurrentViewSnapshot();
+        _assetLoader.UpdateActive(CollectActiveAssetIds(snapshot), _session.TickCount);
         _mapRenderer!.UpdateSnapshot(snapshot);
         _fogOverlay!.UpdateVisibility(snapshot, delta);
         _minimap!.UpdateSnapshot(snapshot);
@@ -313,6 +317,27 @@ public partial class Bootstrap : Node3D
         {
             FinishMatch(outcome);
         }
+    }
+
+    private static HashSet<string> CollectActiveAssetIds(SimulationSnapshot snapshot)
+    {
+        var ids = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var unit in snapshot.Units)
+        {
+            if (!string.IsNullOrEmpty(unit.TypeId)) ids.Add(unit.TypeId);
+        }
+
+        foreach (var building in snapshot.Buildings)
+        {
+            if (!string.IsNullOrEmpty(building.TypeId)) ids.Add(building.TypeId);
+        }
+
+        foreach (var queue in snapshot.ProductionQueues)
+        {
+            if (!string.IsNullOrEmpty(queue.ItemTypeId)) ids.Add(queue.ItemTypeId);
+        }
+
+        return ids;
     }
 
     private SimulationSnapshot CurrentViewSnapshot()

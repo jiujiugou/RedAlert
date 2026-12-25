@@ -1,24 +1,29 @@
 using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
-using System.Text.Json;
 using Godot;
+using RedAlert.Core.Data;
 
 namespace RedAlert.Client;
 
 public sealed class AssetModelInfo
 {
     public required string AssetId { get; init; }
-    public required string ResPath { get; init; }
+    public required string GlbPath { get; init; }
     public required Vector3 BlenderDimensionsM { get; init; }
     public required Vector3 GodotSizeM { get; init; }
     public required float GroundOffsetY { get; init; }
 }
 
+/// <summary>
+/// Loads GLB geometry from the authoritative data root on demand. All 631 inventory
+/// entries provide dimensions immediately; mesh data is parsed per asset id and
+/// released when absent from the active set past the cooldown window.
+/// </summary>
 public sealed class AssetLoader
 {
-    private const string ManifestResourcePath = "res://assets/manifest.json";
+    private const long DefaultCooldownTicks = 600;
+    private const int DefaultMaxLoadsPerUpdate = 2;
 
     // M3c Step 9 visual gate: P1 candidate buildings are normalized to match P0
     // footprint coverage without altering the frozen inventory GLBs.
@@ -29,17 +34,32 @@ public sealed class AssetLoader
         ["gaorep"] = 0.67f,
     };
 
+    // PresentationFx pools these instances once at match start; keep them resident.
+    private static readonly string[] PinnedAssetIds =
+    {
+        "fx_explosion_small",
+        "fx_explosion_medium",
+        "fx_explosion_large",
+    };
+
+    private readonly DataRoot _dataRoot;
+    private readonly AssetInventory _inventory;
+    private readonly AssetCachePolicy _cachePolicy;
     private readonly Dictionary<string, AssetModelInfo> _info = new(StringComparer.Ordinal);
-    private readonly Dictionary<string, PackedScene> _scenes = new(StringComparer.Ordinal);
     private readonly Dictionary<string, ArrayMesh> _mergedMeshes = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, long> _lastActiveTickByAssetId = new(StringComparer.Ordinal);
+    private readonly HashSet<string> _failedAssetIds = new(StringComparer.Ordinal);
 
     public AssetLoader()
     {
-        LoadManifest();
-        PreloadScenes();
+        _dataRoot = DataRoot.Resolve();
+        _inventory = AssetInventory.Load(_dataRoot);
+        _cachePolicy = new AssetCachePolicy(DefaultCooldownTicks);
+        LoadInventoryInfo();
     }
 
     public int AssetCount => _info.Count;
+    public int LoadedAssetCount => _mergedMeshes.Count;
 
     public bool TryGetInfo(string assetId, out AssetModelInfo info)
     {
@@ -51,65 +71,80 @@ public sealed class AssetLoader
         return _info.TryGetValue(assetId, out var info) ? info.GodotSizeM.Y : fallback;
     }
 
+    /// <summary>
+    /// Updates active timestamps, loads a bounded number of pending meshes, and
+    /// releases meshes whose cooldown expired. Called once per rendered frame.
+    /// </summary>
+    public void UpdateActive(IReadOnlySet<string> activeAssetIds, long nowTick, int maxLoads = DefaultMaxLoadsPerUpdate)
+    {
+        foreach (var id in activeAssetIds)
+        {
+            if (_info.ContainsKey(id))
+            {
+                _lastActiveTickByAssetId[id] = nowTick;
+            }
+        }
+
+        var effectiveActive = new HashSet<string>(activeAssetIds, StringComparer.Ordinal);
+        foreach (var pinned in PinnedAssetIds)
+        {
+            if (_info.ContainsKey(pinned)) effectiveActive.Add(pinned);
+        }
+
+        var decision = _cachePolicy.Decide(
+            effectiveActive,
+            _lastActiveTickByAssetId,
+            _mergedMeshes.Keys.ToHashSet(StringComparer.Ordinal),
+            nowTick);
+
+        var loaded = 0;
+        foreach (var id in decision.ToLoad)
+        {
+            if (loaded >= maxLoads) break;
+            if (EnsureLoaded(id)) loaded++;
+        }
+
+        foreach (var id in decision.ToRelease)
+        {
+            _mergedMeshes.Remove(id);
+            _lastActiveTickByAssetId.Remove(id);
+        }
+    }
+
+    /// <summary>
+    /// Drops all mesh references at match teardown; remaining GPU resources are
+    /// reclaimed by Godot's RefCounted / .NET GC once entity nodes are freed.
+    /// </summary>
+    public void ClearCache()
+    {
+        _mergedMeshes.Clear();
+        _lastActiveTickByAssetId.Clear();
+        _failedAssetIds.Clear();
+    }
+
     public Node3D? CreateInstance(string assetId)
     {
-        if (_mergedMeshes.TryGetValue(assetId, out var mergedMesh))
+        if (!_mergedMeshes.ContainsKey(assetId) && !EnsureLoaded(assetId))
         {
-            var mergedWrapper = new Node3D
-            {
-                Name = $"Model_{assetId}",
-            };
-            var meshInstance = new MeshInstance3D
-            {
-                Name = "Mesh",
-                Mesh = mergedMesh,
-            };
-            if (_info.TryGetValue(assetId, out var mergedInfo))
-            {
-                meshInstance.Position = new Vector3(0f, mergedInfo.GroundOffsetY, 0f);
-            }
-
-            mergedWrapper.AddChild(meshInstance);
-            ApplyVisualGateScale(mergedWrapper, assetId);
-            mergedWrapper.SetMeta("asset_id", assetId);
-            return mergedWrapper;
-        }
-
-        if (!_scenes.TryGetValue(assetId, out var scene) || scene is null)
-        {
-            GD.PushError($"AssetLoader: no loaded scene for '{assetId}'.");
             return null;
         }
 
-        Node instance;
-        try
-        {
-            instance = scene.Instantiate();
-        }
-        catch (Exception ex)
-        {
-            GD.PushError($"AssetLoader: failed to instantiate '{assetId}': {ex.Message}");
-            return null;
-        }
-
-        if (instance is not Node3D model)
-        {
-            instance.Free();
-            GD.PushError($"AssetLoader: root of '{assetId}' is not Node3D.");
-            return null;
-        }
-
+        var mergedMesh = _mergedMeshes[assetId];
         var wrapper = new Node3D
         {
             Name = $"Model_{assetId}",
         };
-        model.Name = "Mesh";
+        var meshInstance = new MeshInstance3D
+        {
+            Name = "Mesh",
+            Mesh = mergedMesh,
+        };
         if (_info.TryGetValue(assetId, out var info))
         {
-            model.Position = new Vector3(0f, info.GroundOffsetY, 0f);
+            meshInstance.Position = new Vector3(0f, info.GroundOffsetY, 0f);
         }
 
-        wrapper.AddChild(model);
+        wrapper.AddChild(meshInstance);
         ApplyVisualGateScale(wrapper, assetId);
         wrapper.SetMeta("asset_id", assetId);
         return wrapper;
@@ -123,127 +158,140 @@ public sealed class AssetLoader
         }
     }
 
-    private void LoadManifest()
+    private void LoadInventoryInfo()
     {
-        var manifestPath = ProjectSettings.GlobalizePath(ManifestResourcePath);
-        if (!File.Exists(manifestPath))
+        foreach (var record in _inventory.All)
         {
-            GD.PushError($"AssetLoader: manifest not found at {manifestPath}.");
-            return;
-        }
-
-        try
-        {
-            using var document = JsonDocument.Parse(File.ReadAllText(manifestPath));
-            var root = document.RootElement;
-            var forwardAxis = root.GetProperty("forward_axis").GetString();
-            var upAxis = root.GetProperty("up_axis").GetString();
-            if (forwardAxis != "+X" || upAxis != "+Y")
+            if (record.GlbDataPath is null)
             {
-                GD.PushError(
-                    $"AssetLoader: unsupported manifest axes forward='{forwardAxis}' up='{upAxis}'.");
-                return;
-            }
-
-            var assets = root.GetProperty("assets");
-            foreach (var property in assets.EnumerateObject())
-            {
-                var assetId = property.Name;
-                var asset = property.Value;
-                var resPath = asset.GetProperty("res_path").GetString() ?? string.Empty;
-                var dims = asset.GetProperty("dimensions_m");
-                var blenderDims = new Vector3(
-                    dims.GetProperty("x").GetSingle(),
-                    dims.GetProperty("y").GetSingle(),
-                    dims.GetProperty("z").GetSingle());
-                var min = asset.GetProperty("bbox_m").GetProperty("min");
-                var minHeightBlenderZ = min[2].GetSingle();
-                var godotSize = new Vector3(blenderDims.X, blenderDims.Z, blenderDims.Y);
-                if (resPath.Length == 0 || godotSize.X <= 0f || godotSize.Y <= 0f || godotSize.Z <= 0f)
-                {
-                    GD.PushError($"AssetLoader: invalid manifest entry for '{assetId}'.");
-                    continue;
-                }
-
-                _info[assetId] = new AssetModelInfo
-                {
-                    AssetId = assetId,
-                    ResPath = resPath,
-                    BlenderDimensionsM = blenderDims,
-                    GodotSizeM = godotSize,
-                    GroundOffsetY = -minHeightBlenderZ,
-                };
-            }
-        }
-        catch (Exception ex)
-        {
-            GD.PushError($"AssetLoader: failed to parse manifest: {ex.Message}");
-        }
-    }
-
-    private void PreloadScenes()
-    {
-        foreach (var pair in _info)
-        {
-            var scene = GD.Load<PackedScene>(pair.Value.ResPath);
-            if (scene is null)
-            {
-                GD.PushError(
-                    $"AssetLoader: failed to load '{pair.Value.ResPath}' for '{pair.Key}'.");
                 continue;
             }
 
-            if (TryBuildMergedMesh(scene, out var mergedMesh))
+            var glbPath = _dataRoot.ResolveDataPath(record.GlbDataPath);
+            var dims = record.DimensionsM;
+            if (!dims.TryGetValue("x", out var dx) ||
+                !dims.TryGetValue("y", out var dy) ||
+                !dims.TryGetValue("z", out var dz) ||
+                dx <= 0f || dy <= 0f || dz <= 0f)
             {
-                _mergedMeshes[pair.Key] = mergedMesh;
+                GD.PushError($"AssetLoader: invalid dimensions for '{record.Id}'.");
+                continue;
             }
-            else
+
+            var blenderDims = new Vector3((float)dx, (float)dy, (float)dz);
+            _info[record.Id] = new AssetModelInfo
             {
-                _scenes[pair.Key] = scene;
-            }
+                AssetId = record.Id,
+                GlbPath = glbPath,
+                BlenderDimensionsM = blenderDims,
+                GodotSizeM = new Vector3(blenderDims.X, blenderDims.Z, blenderDims.Y),
+                GroundOffsetY = record.GroundOffsetY,
+            };
         }
     }
 
-    private static bool TryBuildMergedMesh(PackedScene scene, out ArrayMesh mergedMesh)
+    private bool EnsureLoaded(string assetId)
     {
-        mergedMesh = null!;
-        var root = scene.Instantiate();
+        if (_mergedMeshes.ContainsKey(assetId) || _failedAssetIds.Contains(assetId))
+        {
+            return false;
+        }
+
+        if (!_info.TryGetValue(assetId, out var info))
+        {
+            GD.PushError($"AssetLoader: unknown asset id '{assetId}'.");
+            _failedAssetIds.Add(assetId);
+            return false;
+        }
+
+        byte[] bytes;
         try
         {
-            // M3 units may carry an unused Skeleton3D from glTF export; bake their
-            // bind-pose geometry into a static merged mesh (no skeletal clips in M3).
-            var meshInstances = Descendants(root).OfType<MeshInstance3D>().ToArray();
-            if (meshInstances.Length == 0) return false;
+            bytes = FileAccess.GetFileAsBytes(info.GlbPath);
+        }
+        catch (Exception ex)
+        {
+            GD.PushError($"AssetLoader: failed to read '{info.GlbPath}': {ex.Message}");
+            _failedAssetIds.Add(assetId);
+            return false;
+        }
 
-            var batches = new Dictionary<ulong, SurfaceBatch>();
-            WalkModel(root, Transform3D.Identity, batches);
-            if (batches.Count == 0) return false;
+        if (bytes is null || bytes.Length < 20)
+        {
+            GD.PushError($"AssetLoader: empty GLB for '{assetId}' at '{info.GlbPath}'.");
+            _failedAssetIds.Add(assetId);
+            return false;
+        }
 
-            var combined = new ArrayMesh();
-            foreach (var batch in batches.Values)
+        var gltfDocument = new GltfDocument();
+        var gltfState = new GltfState
+        {
+            HandleBinaryImageMode = GltfState.HandleBinaryImageModeEnum.EmbedAsUncompressed,
+        };
+        var appendError = gltfDocument.AppendFromBuffer(bytes, string.Empty, gltfState);
+        if (appendError != Error.Ok)
+        {
+            GD.PushError($"AssetLoader: AppendFromBuffer failed for '{assetId}': {appendError}.");
+            _failedAssetIds.Add(assetId);
+            return false;
+        }
+
+        Node? sceneRoot = null;
+        try
+        {
+            sceneRoot = gltfDocument.GenerateScene(gltfState);
+            if (sceneRoot is null || !TryBuildMergedMesh(sceneRoot, out var mergedMesh))
             {
-                var surface = new SurfaceTool();
-                surface.Begin(Mesh.PrimitiveType.Triangles);
-                if (batch.Material is not null)
-                {
-                    surface.SetMaterial(batch.Material);
-                }
-
-                foreach (var part in batch.Parts)
-                {
-                    surface.AppendFrom(part.Mesh, part.Surface, part.Transform);
-                }
-
-                surface.Commit(combined);
+                GD.PushError($"AssetLoader: no mesh geometry generated for '{assetId}'.");
+                _failedAssetIds.Add(assetId);
+                return false;
             }
 
-            mergedMesh = combined;
+            _mergedMeshes[assetId] = mergedMesh;
             return true;
+        }
+        catch (Exception ex)
+        {
+            GD.PushError($"AssetLoader: GenerateScene failed for '{assetId}': {ex.Message}");
+            _failedAssetIds.Add(assetId);
+            return false;
         }
         finally
         {
-            root.Free();
+            sceneRoot?.Free();
         }
+    }
+
+    private static bool TryBuildMergedMesh(Node root, out ArrayMesh mergedMesh)
+    {
+        mergedMesh = null!;
+        var meshInstances = Descendants(root).OfType<MeshInstance3D>().ToArray();
+        if (meshInstances.Length == 0) return false;
+
+        var batches = new Dictionary<ulong, SurfaceBatch>();
+        WalkModel(root, Transform3D.Identity, batches);
+        if (batches.Count == 0) return false;
+
+        var combined = new ArrayMesh();
+        foreach (var batch in batches.Values)
+        {
+            var surface = new SurfaceTool();
+            surface.Begin(Mesh.PrimitiveType.Triangles);
+            if (batch.Material is not null)
+            {
+                surface.SetMaterial(batch.Material);
+            }
+
+            foreach (var part in batch.Parts)
+            {
+                surface.AppendFrom(part.Mesh, part.Surface, part.Transform);
+            }
+
+            surface.Commit(combined);
+        }
+
+        mergedMesh = combined;
+        return true;
     }
 
     private static void WalkModel(

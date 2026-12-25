@@ -9,7 +9,8 @@ public sealed record AssetRecord(
     string Usage,
     string? GlbDataPath,
     string? BlendDataPath,
-    IReadOnlyDictionary<string, double> DimensionsM);
+    IReadOnlyDictionary<string, double> DimensionsM,
+    float GroundOffsetY);
 
 /// <summary>
 /// Full 631-entry frozen asset inventory. The inventory is the single authority
@@ -76,6 +77,7 @@ public sealed class AssetInventory
                 }
             }
 
+            var minZ = node["bbox_m"]?["min"]?[2]?.GetValue<double>() ?? 0.0;
             var record = new AssetRecord(
                 id,
                 node["phase"]?.GetValue<string>() ?? string.Empty,
@@ -83,7 +85,8 @@ public sealed class AssetInventory
                 node["usage"]?.ToString() ?? string.Empty,
                 glbPath,
                 blendPath,
-                dimensions);
+                dimensions,
+                (float)(-minZ));
             if (!byId.TryAdd(id, record))
             {
                 throw new DataRootException($"Duplicate asset id in inventory: {id}");

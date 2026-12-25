@@ -48,6 +48,7 @@ public sealed class DataPipelineTests
         var barracks = inventory.Get("a_barracks");
         Assert.Equal("P0", barracks.Phase);
         Assert.Equal("building", barracks.Kind);
+        Assert.Equal(0f, barracks.GroundOffsetY);
         Assert.NotNull(barracks.GlbDataPath);
         var glb = root.ResolveDataPath(barracks.GlbDataPath!);
         Assert.True(File.Exists(glb), $"Missing GLB: {glb}");
