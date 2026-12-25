@@ -4,7 +4,7 @@ Status: frozen inventory v1; M2 runtime subset 15 frozen (tag `m2`); M3 runtime 
 
 ## Current asset state
 
-Source root: `ra2_assets/`. Modeled assets: **631**.
+Source root: `data/ra2_assets/`. Modeled assets: **631**.
 
 | Phase | Assets | Notes |
 |---|---:|---|
@@ -19,7 +19,7 @@ By kind: building 390, vehicle 85, infantry 73, terrain 68, aircraft 12, fx 3.
 
 Canonical runtime data: `data/assets/asset_inventory.json` (`schema_version: 1`).
 Human-friendly copy: `docs/asset_inventory.csv`.
-Generator: `tools/build_frozen_inventory.py` (reads `ra2_assets/ra2_assets_inventory.xlsx`, manifests, entity JSON and GLB bounds; writes both outputs).
+Generator: `tools/build_frozen_inventory.py` (reads `data/ra2_assets/data/ra2_assets_inventory.xlsx`, manifests, entity JSON and GLB bounds; writes both outputs).
 
 Per-asset fields:
 
@@ -48,12 +48,14 @@ Run this after adding/changing modeled assets; never hand-edit the frozen JSON/C
 
 ## Output conventions
 
-- Each asset directory: `ra2_assets/<phase>_3d/<id lowercase>/`
+- Each asset directory: `data/ra2_assets/<phase>_3d/<id lowercase>/`
   - `<id>.blend`, `<id>.glb`, `preview.png`, `top.png`
   - `rig_pose.png` where a rig exists
 - Units: 1 unit = 1 meter; Blender +X forward, +Z up, centered; GLB is exported Y-up for Godot.
 - No `.blend1` left in asset folders.
 - P1-P3 assets are low-poly/procedural; P0 baseline is handcrafted 3D.
+- P1 vehicles/aircraft (40) were rebuilt 2026-12-25 from VXL voxel placeholders into P0-style hand-authored hard-surface models: see `docs/p1_real_vehicle_rebuild.md` (scripts `p1_veh_kit.py`, `p1_real_veh_{tanks,tanks2,wheel,naval,air}.py`, `p1_rig_veh_real.py`). P1 now has no VXL_RGB voxel assets.
+- P2 vehicles/aircraft (47) were rebuilt 2026-12-25 from VXL voxel placeholders into P0-style hand-authored hard-surface models and rigid-rigged: see `docs/p2_real_vehicle_rebuild.md` (scripts `p2_veh_kit.py`, `p2_veh_{cars_a,cars_b,trucks,indus,naval,air_helis,air_planes}.py`, `p2_rig_veh_real.py`, `p2_audit.py`). P2 now has no VXL_RGB voxel assets; its 4 infantry keep their smooth skin (18-bone, 11-21% blended verts).
 
 ## Animation status
 
@@ -76,7 +78,7 @@ Run this after adding/changing modeled assets; never hand-edit the frozen JSON/C
 
 ## Source / legal
 
-- `ra2_assets/ra2_explorer_data/` is a pages-slim bundle (`contains_original_game_files=false`); it is provenance/preview data, not a complete game data set.
+- `data/ra2_assets/ra2_explorer_data/` is a pages-slim bundle (`contains_original_game_files=false`); it is provenance/preview data, not a complete game data set.
 - Original RA2/YR INI, maps, audio and MIX files are not present. Put user-owned raw files under `data/raw/` (gitignored); never commit or redistribute original game files.
 - P0-P3 are local derivative models; keep source/provenance in the inventory.
 
@@ -89,7 +91,7 @@ Run this after adding/changing modeled assets; never hand-edit the frozen JSON/C
 ## Runtime import policy
 
 - Do not import all 631 models into Godot. `tools/AssetSync` copies only the approved runtime subset into `src/desktop/assets/` with `manifest.json` mapping `asset_id -> res://...`.
-- Keep the 3D source-of-truth under `ra2_assets/`; `src/desktop/assets` contains selected runtime copies. `sync_assets.py --check` must reject missing, extra, or stale files.
+- Keep the 3D source-of-truth under `data/ra2_assets/`; `src/desktop/assets` contains selected runtime copies. `sync_assets.py --check` must reject missing, extra, or stale files.
 - **M2 frozen runtime subset (15, tag `m2`):**
   - Buildings (5): `a_construction_yard`, `a_power_plant`, `a_ore_refinery`, `a_barracks`, `a_war_factory`.
   - Units (3): `a_rifleman`, `a_rocket`, `a_ore_truck`.
@@ -108,6 +110,8 @@ Run this after adding/changing modeled assets; never hand-edit the frozen JSON/C
 - P3 buildings are preview-image volumetric approximations, not hand-authored architectural models.
 - Some P3 rigs use distance-based fallback weights (`arnd`, `adog`, `all`); `dnob` has a disconnected neck block.
 - P1/P2/P3 handcrafted vs procedural assets differ in mesh detail and object hierarchy; plan normalization before rig animation.
+- **P1 rig binding complete (2026-12-25)**: 27 infantry smooth-skinned (18-bone P0 skeleton; yuri/yuripr via distance fallback in `p1_rig_inf_smooth_fix.py`), 41 vehicles + 2 aircraft rigid-skinned (`p1_rig_veh_real.py`, `p1_rig_nature_real.py`); audit in `data/ra2_assets/tools/p1_rig_report_real.json`, inventory `rigged=170`.
+- **P2 rebuild + rig complete (2026-12-25)**: 47 voxel vehicles/aircraft rebuilt to P0 style (7 group scripts, 2-22 rigid bones each, multi-engine propellers get one `prop_<TAG>` bone per engine) + 4 infantry smooth-skinned; `p2_audit.py` reports `PROBLEMS: 0` for all 51 non-building P2 assets, inventory rebuilt (`rigged=170`, `dimension_errors=0`).
 - Static models do not contain source SHP/VXL animation; source preview frame counts are metadata only.
 - Footprints for P0 buildings and 3 P2 scenario buildings are unresolved.
 - P1 buildings `gapill`/`gatech`/`gaorep` retain their large source dimensions (e.g. `gatech` ~11.3×11.3×14.3 m, `gaorep` ~15.0×15.2×7.3 m); runtime scale normalization is applied in `AssetLoader.VisualGateScales` rather than modifying frozen GLBs.

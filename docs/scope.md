@@ -14,7 +14,7 @@ Build a Red Alert 2 / Yuri's Revenge-style RTS, starting with a playable single-
 - M3 **Single-player MVP** is implemented and accepted (`docs/m3_plan.md`, `docs/m3_dev_steps.md`, `docs/m3_test_steps.md`): 106 automated tests, 21 runtime models, 13 synthetic SFX, 2 skirmish maps, Normal AI, shroud/fog, HUD/menu/pause/result flow, MV01–MV13 and 60+ unit performance gate.
 - Modeled assets: **631** (P0 97, P1 126, P2 66, P3 342), frozen in `data/assets/asset_inventory.json`. M3 uses a strict runtime subset of 21 models; P2/P3 and full 631 import are forbidden.
 - Original RA2/YR rules, maps, and audio are **not** in this repository. `data/raw/` is reserved and gitignored. M2 uses route B custom rules; M3 defaults to route B `data/rules/m3_rules.json` unless user-supplied owned source files are provided. No official map files (`.mpr/.yrm/.map`) are present.
-- `ra2_assets/ra2_explorer_data` is a units/sounds page bundle, not a map pack or complete original game data set.
+- `data/ra2_assets/ra2_explorer_data` is a units/sounds page bundle, not a map pack or complete original game data set.
 
 ## Milestones
 

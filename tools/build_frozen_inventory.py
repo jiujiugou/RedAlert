@@ -1,9 +1,9 @@
 """Freeze the modeled asset inventory into JSON + CSV.
 
 Sources:
-  - ra2_assets/ra2_assets_inventory.xlsx (asset detail sheet)
-  - ra2_assets/p1p2_manifest.json / p3_manifest.json
-  - ra2_assets/ra2_explorer_data/data/entities/zh-CN/*.json
+  - data/ra2_assets/data/ra2_assets_inventory.xlsx (asset detail sheet)
+  - data/ra2_assets/p1p2_manifest.json / p3_manifest.json
+  - data/ra2_assets/ra2_explorer_data/data/entities/zh-CN/*.json
   - GLB node transforms + POSITION accessor bounds
 
 Outputs:
@@ -25,10 +25,10 @@ import openpyxl
 
 TOOLS_DIR = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(TOOLS_DIR)
-ASSETS = os.path.join(ROOT, "ra2_assets")
+ASSETS = os.path.join(ROOT, "data/ra2_assets")
 DATA_ROOT = os.path.join(ASSETS, "ra2_explorer_data", "data")
 ENTITY_ROOT = os.path.join(DATA_ROOT, "entities", "zh-CN")
-XLSX = os.path.join(ASSETS, "ra2_assets_inventory.xlsx")
+XLSX = os.path.join(ASSETS, "data/ra2_assets_inventory.xlsx")
 OUT_JSON = os.path.join(ROOT, "data", "assets", "asset_inventory.json")
 OUT_CSV = os.path.join(ROOT, "docs", "asset_inventory.csv")
 
@@ -181,7 +181,7 @@ def main():
         # Source references.
         dims = None
         bmin = bmax = None
-        glb_rel = f"ra2_assets/{phase.lower()}_3d/{aid}/{aid}.glb"
+        glb_rel = f"data/ra2_assets/{phase.lower()}_3d/{aid}/{aid}.glb"
         glb_path = os.path.join(ROOT, glb_rel)
         if os.path.exists(glb_path):
             try:
@@ -230,12 +230,12 @@ def main():
         media_kinds = (entity or {}).get("media_kinds") or []
         source_has_animation = bool((isinstance(frames, int) and frames > 1) or ("animation" in media_kinds))
 
-        rig_pose_rel = f"ra2_assets/{phase.lower()}_3d/{aid}/rig_pose.png"
+        rig_pose_rel = f"data/ra2_assets/{phase.lower()}_3d/{aid}/rig_pose.png"
         files = {
-            "blend": f"ra2_assets/{phase.lower()}_3d/{aid}/{aid}.blend",
+            "blend": f"data/ra2_assets/{phase.lower()}_3d/{aid}/{aid}.blend",
             "glb": glb_rel,
-            "preview": f"ra2_assets/{phase.lower()}_3d/{aid}/preview.png",
-            "top": f"ra2_assets/{phase.lower()}_3d/{aid}/top.png",
+            "preview": f"data/ra2_assets/{phase.lower()}_3d/{aid}/preview.png",
+            "top": f"data/ra2_assets/{phase.lower()}_3d/{aid}/top.png",
             "rig_pose": rig_pose_rel if os.path.exists(os.path.join(ROOT, rig_pose_rel)) else None,
         }
         display_name = (entity or {}).get("display_name") or row.get("名称") or source_id
@@ -319,7 +319,7 @@ def main():
                     fp.get("width_cells"), fp.get("depth_cells"), fp.get("source"),
                     str(a["has_animation"]).lower(), str(a["source_has_animation"]).lower(), a["source_animation_frames"],
                     str(a["rigged"]).lower(),
-                    a["source"]["entity_json"], a["source"]["original_asset"], f"ra2_assets/{a['phase'].lower()}_3d/{a['id']}",
+                    a["source"]["entity_json"], a["source"]["original_asset"], f"data/ra2_assets/{a['phase'].lower()}_3d/{a['id']}",
                 ]
             )
 

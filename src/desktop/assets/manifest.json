@@ -23,7 +23,7 @@
       "kind": "building",
       "phase": "P0",
       "res_path": "res://assets/models/a_barracks.glb",
-      "source_glb": "ra2_assets/p0_3d/a_barracks/a_barracks.glb"
+      "source_glb": "data/ra2_assets/p0_3d/a_barracks/a_barracks.glb"
     },
     "a_construction_yard": {
       "asset_id": "a_construction_yard",
@@ -47,7 +47,7 @@
       "kind": "building",
       "phase": "P0",
       "res_path": "res://assets/models/a_construction_yard.glb",
-      "source_glb": "ra2_assets/p0_3d/a_construction_yard/a_construction_yard.glb"
+      "source_glb": "data/ra2_assets/p0_3d/a_construction_yard/a_construction_yard.glb"
     },
     "a_grenadier": {
       "asset_id": "a_grenadier",
@@ -71,7 +71,7 @@
       "kind": "infantry",
       "phase": "P0",
       "res_path": "res://assets/models/a_grenadier.glb",
-      "source_glb": "ra2_assets/p0_3d/a_grenadier/a_grenadier.glb"
+      "source_glb": "data/ra2_assets/p0_3d/a_grenadier/a_grenadier.glb"
     },
     "a_light_tank": {
       "asset_id": "a_light_tank",
@@ -95,7 +95,7 @@
       "kind": "vehicle",
       "phase": "P0",
       "res_path": "res://assets/models/a_light_tank.glb",
-      "source_glb": "ra2_assets/p0_3d/a_light_tank/a_light_tank.glb"
+      "source_glb": "data/ra2_assets/p0_3d/a_light_tank/a_light_tank.glb"
     },
     "a_medium_tank": {
       "asset_id": "a_medium_tank",
@@ -119,7 +119,7 @@
       "kind": "vehicle",
       "phase": "P0",
       "res_path": "res://assets/models/a_medium_tank.glb",
-      "source_glb": "ra2_assets/p0_3d/a_medium_tank/a_medium_tank.glb"
+      "source_glb": "data/ra2_assets/p0_3d/a_medium_tank/a_medium_tank.glb"
     },
     "a_ore_refinery": {
       "asset_id": "a_ore_refinery",
@@ -143,7 +143,7 @@
       "kind": "building",
       "phase": "P0",
       "res_path": "res://assets/models/a_ore_refinery.glb",
-      "source_glb": "ra2_assets/p0_3d/a_ore_refinery/a_ore_refinery.glb"
+      "source_glb": "data/ra2_assets/p0_3d/a_ore_refinery/a_ore_refinery.glb"
     },
     "a_ore_truck": {
       "asset_id": "a_ore_truck",
@@ -167,7 +167,7 @@
       "kind": "vehicle",
       "phase": "P0",
       "res_path": "res://assets/models/a_ore_truck.glb",
-      "source_glb": "ra2_assets/p0_3d/a_ore_truck/a_ore_truck.glb"
+      "source_glb": "data/ra2_assets/p0_3d/a_ore_truck/a_ore_truck.glb"
     },
     "a_power_plant": {
       "asset_id": "a_power_plant",
@@ -191,7 +191,7 @@
       "kind": "building",
       "phase": "P0",
       "res_path": "res://assets/models/a_power_plant.glb",
-      "source_glb": "ra2_assets/p0_3d/a_power_plant/a_power_plant.glb"
+      "source_glb": "data/ra2_assets/p0_3d/a_power_plant/a_power_plant.glb"
     },
     "a_rifleman": {
       "asset_id": "a_rifleman",
@@ -215,7 +215,7 @@
       "kind": "infantry",
       "phase": "P0",
       "res_path": "res://assets/models/a_rifleman.glb",
-      "source_glb": "ra2_assets/p0_3d/a_rifleman/a_rifleman.glb"
+      "source_glb": "data/ra2_assets/p0_3d/a_rifleman/a_rifleman.glb"
     },
     "a_rocket": {
       "asset_id": "a_rocket",
@@ -239,7 +239,7 @@
       "kind": "infantry",
       "phase": "P0",
       "res_path": "res://assets/models/a_rocket.glb",
-      "source_glb": "ra2_assets/p0_3d/a_rocket/a_rocket.glb"
+      "source_glb": "data/ra2_assets/p0_3d/a_rocket/a_rocket.glb"
     },
     "a_war_factory": {
       "asset_id": "a_war_factory",
@@ -263,7 +263,7 @@
       "kind": "building",
       "phase": "P0",
       "res_path": "res://assets/models/a_war_factory.glb",
-      "source_glb": "ra2_assets/p0_3d/a_war_factory/a_war_factory.glb"
+      "source_glb": "data/ra2_assets/p0_3d/a_war_factory/a_war_factory.glb"
     },
     "fx_explosion_large": {
       "asset_id": "fx_explosion_large",
@@ -287,7 +287,7 @@
       "kind": "fx",
       "phase": "P0",
       "res_path": "res://assets/models/fx_explosion_large.glb",
-      "source_glb": "ra2_assets/p0_3d/fx_explosion_large/fx_explosion_large.glb"
+      "source_glb": "data/ra2_assets/p0_3d/fx_explosion_large/fx_explosion_large.glb"
     },
     "fx_explosion_medium": {
       "asset_id": "fx_explosion_medium",
@@ -311,7 +311,7 @@
       "kind": "fx",
       "phase": "P0",
       "res_path": "res://assets/models/fx_explosion_medium.glb",
-      "source_glb": "ra2_assets/p0_3d/fx_explosion_medium/fx_explosion_medium.glb"
+      "source_glb": "data/ra2_assets/p0_3d/fx_explosion_medium/fx_explosion_medium.glb"
     },
     "fx_explosion_small": {
       "asset_id": "fx_explosion_small",
@@ -335,7 +335,7 @@
       "kind": "fx",
       "phase": "P0",
       "res_path": "res://assets/models/fx_explosion_small.glb",
-      "source_glb": "ra2_assets/p0_3d/fx_explosion_small/fx_explosion_small.glb"
+      "source_glb": "data/ra2_assets/p0_3d/fx_explosion_small/fx_explosion_small.glb"
     },
     "gaorep": {
       "asset_id": "gaorep",
@@ -359,7 +359,7 @@
       "kind": "building",
       "phase": "P1",
       "res_path": "res://assets/models/gaorep.glb",
-      "source_glb": "ra2_assets/p1_3d/gaorep/gaorep.glb"
+      "source_glb": "data/ra2_assets/p1_3d/gaorep/gaorep.glb"
     },
     "gapill": {
       "asset_id": "gapill",
@@ -383,7 +383,7 @@
       "kind": "building",
       "phase": "P1",
       "res_path": "res://assets/models/gapill.glb",
-      "source_glb": "ra2_assets/p1_3d/gapill/gapill.glb"
+      "source_glb": "data/ra2_assets/p1_3d/gapill/gapill.glb"
     },
     "gatech": {
       "asset_id": "gatech",
@@ -407,7 +407,7 @@
       "kind": "building",
       "phase": "P1",
       "res_path": "res://assets/models/gatech.glb",
-      "source_glb": "ra2_assets/p1_3d/gatech/gatech.glb"
+      "source_glb": "data/ra2_assets/p1_3d/gatech/gatech.glb"
     },
     "t_dirt_00": {
       "asset_id": "t_dirt_00",
@@ -431,7 +431,7 @@
       "kind": "terrain",
       "phase": "P0",
       "res_path": "res://assets/models/t_dirt_00.glb",
-      "source_glb": "ra2_assets/p0_3d/t_dirt_00/t_dirt_00.glb"
+      "source_glb": "data/ra2_assets/p0_3d/t_dirt_00/t_dirt_00.glb"
     },
     "t_grass_00": {
       "asset_id": "t_grass_00",
@@ -455,7 +455,7 @@
       "kind": "terrain",
       "phase": "P0",
       "res_path": "res://assets/models/t_grass_00.glb",
-      "source_glb": "ra2_assets/p0_3d/t_grass_00/t_grass_00.glb"
+      "source_glb": "data/ra2_assets/p0_3d/t_grass_00/t_grass_00.glb"
     },
     "t_ore_00": {
       "asset_id": "t_ore_00",
@@ -479,7 +479,7 @@
       "kind": "terrain",
       "phase": "P0",
       "res_path": "res://assets/models/t_ore_00.glb",
-      "source_glb": "ra2_assets/p0_3d/t_ore_00/t_ore_00.glb"
+      "source_glb": "data/ra2_assets/p0_3d/t_ore_00/t_ore_00.glb"
     },
     "t_pave_00": {
       "asset_id": "t_pave_00",
@@ -503,7 +503,7 @@
       "kind": "terrain",
       "phase": "P0",
       "res_path": "res://assets/models/t_pave_00.glb",
-      "source_glb": "ra2_assets/p0_3d/t_pave_00/t_pave_00.glb"
+      "source_glb": "data/ra2_assets/p0_3d/t_pave_00/t_pave_00.glb"
     }
   },
   "forward_axis": "+X",

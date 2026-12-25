@@ -2,7 +2,7 @@
 
 Only the selected 21 runtime assets are copied into src/desktop/assets/models and
 described by src/desktop/assets/manifest.json. All other modeled assets remain in
-ra2_assets/.
+data/ra2_assets/.
 """
 
 from __future__ import annotations

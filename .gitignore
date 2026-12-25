@@ -1,15 +1,19 @@
 # Original/local raw data (do not commit)
 data/raw/
-ra2_assets/ra2_explorer_data/
-ra2_assets/ra2_explorer_repo/
-ra2_assets/blender/
-ra2_assets/gen/
 
-# Generated model binaries are backed up separately; metadata is tracked
-ra2_assets/p0_3d/
-ra2_assets/p1_3d/
-ra2_assets/p2_3d/
-ra2_assets/p3_3d/
+# Data root: track metadata and lightweight converted data only;
+# heavy model binaries and raw game files are backed up separately.
+data/ra2_assets/*
+!data/ra2_assets/p1p2_manifest.json
+!data/ra2_assets/p3_manifest.json
+!data/ra2_assets/p3_batch1_report.json
+!data/ra2_assets/ra2_assets_inventory.xlsx
+
+data/ra2_maps/raw/
+data/ra2_maps/godot/
+data/ra2_maps/previews/
+data/ra2_maps/logs/
+src/desktop/assets/terrain/campaign_tmp/
 
 # Build / tool caches
 __pycache__/
@@ -25,7 +29,13 @@ obj/
 *.translation
 
 # OS / editor temp
+.workbuddy/tmp/
 *.blend1
 ~$*
 Thumbs.db
 .DS_Store
+
+# Terrain3D plugin (keep its GDExtension binaries under bin/ tracked)
+!src/desktop/addons/terrain_3d/
+!src/desktop/addons/terrain_3d/**
+!src/desktop/assets/terrain/textures/*.png

@@ -49,7 +49,7 @@ start_game.bat               launches src/desktop/project.godot
 tools/                       offline converters, AssetSync, SFX generator
 tests/RedAlert.Core.Tests/   xUnit 106 tests
 data/                        rules, maps, AI profiles, frozen asset inventory
-ra2_assets/                  frozen 631-model source root (do not rename)
+data/ra2_assets/                  frozen 631-model source root (do not rename)
 docs/                        scope/rules/architecture/pipeline/vertical slice
 ```
 
@@ -57,7 +57,7 @@ The Godot project is intentionally not in `RedAlert.sln`; open `src/desktop/proj
 
 ## Functional module → directory mapping
 
-Directories are named after functional modules, not milestones (M1/M2/M3). Ownership boundary: `src/common` = zero Godot dependency and zero disk IO; `src/desktop` = Godot presentation and input; `ra2_assets` + `tools` = asset source and pipeline; `tests` + `tools` = quality and operations.
+Directories are named after functional modules, not milestones (M1/M2/M3). Ownership boundary: `src/common` = zero Godot dependency and zero disk IO; `src/desktop` = Godot presentation and input; `data/ra2_assets` + `tools` = asset source and pipeline; `tests` + `tools` = quality and operations.
 
 | Functional module | Directory |
 |---|---|
@@ -69,10 +69,10 @@ Directories are named after functional modules, not milestones (M1/M2/M3). Owner
 | Opponent AI | `src/common/Core/Ai` + `data/ai` |
 | Presentation & media | `src/desktop/scripts/World`, `Audio`, `UI` |
 | Input & control | `src/desktop/scripts/Input` |
-| Asset & data pipeline | `ra2_assets`, `tools/AssetSync`, `tools/generate_m3_sfx.py`, `data/assets`, `src/desktop/assets` |
+| Asset & data pipeline | `data/ra2_assets`, `tools/AssetSync`, `tools/generate_m3_sfx.py`, `data/assets`, `src/desktop/assets` |
 | Engineering & operations | `tests`, `tools`, `start_game.bat`, `docs`, `RedAlert.sln` |
 
-Note: `ra2_assets/` stays at its original path because every `files.glb` entry in the frozen `data/assets/asset_inventory.json` references it. Renaming it would break `sync_assets.py` and tests A03/A05.
+Note: `data/ra2_assets/` is the frozen 631-model source root; every `files.glb` entry in `data/assets/asset_inventory.json` references it. Model binaries are backed up separately and excluded from Git (.gitignore tracks metadata only); `tools/AssetSync/sync_assets.py` syncs the approved runtime subset into `src/desktop/assets`.
 
 ## Runtime flow
 
