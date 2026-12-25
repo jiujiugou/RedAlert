@@ -1,0 +1,103 @@
+[gd_resource type="Terrain3DAssets" format=3]
+
+[ext_resource type="Script" path="res://addons/terrain_3d/csharp/Terrain3DAssets.cs" id="1_vxuf1"]
+[ext_resource type="Texture2D" path="res://assets/terrain/textures/grass_alb_ht.png" id="2_8ei7b"]
+[ext_resource type="Texture2D" path="res://assets/terrain/textures/grass_nrm_rgh.png" id="3_3t8aq"]
+[ext_resource type="Script" path="res://addons/terrain_3d/csharp/Terrain3DTextureAsset.cs" id="4_k1k5w"]
+[ext_resource type="Texture2D" path="res://assets/terrain/textures/dirt_alb_ht.png" id="5_hmkro"]
+[ext_resource type="Texture2D" path="res://assets/terrain/textures/dirt_nrm_rgh.png" id="6_nudie"]
+[ext_resource type="Texture2D" path="res://assets/terrain/textures/road_alb_ht.png" id="7_2eglw"]
+[ext_resource type="Texture2D" path="res://assets/terrain/textures/road_nrm_rgh.png" id="8_tq7y6"]
+[ext_resource type="Texture2D" path="res://assets/terrain/textures/ac_rock030_alb_ht.png" id="9_j8xo4"]
+[ext_resource type="Texture2D" path="res://assets/terrain/textures/ac_rock030_nrm_rgh.png" id="10_rs8xc"]
+[ext_resource type="Texture2D" path="res://assets/terrain/textures/gravel_alb_ht.png" id="11_864ud"]
+[ext_resource type="Texture2D" path="res://assets/terrain/textures/gravel_nrm_rgh.png" id="12_q8170"]
+[ext_resource type="Texture2D" path="res://assets/terrain/textures/ac_ground030_alb_ht.png" id="13_ms418"]
+[ext_resource type="Texture2D" path="res://assets/terrain/textures/ac_ground030_nrm_rgh.png" id="14_55tc6"]
+
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_e3eua"]
+name = "grass"
+albedo_color = Color(0.8, 1.06, 0.7, 1)
+albedo_texture = ExtResource("2_8ei7b")
+normal_texture = ExtResource("3_3t8aq")
+normal_depth = 1.3
+ao_strength = 0.75
+ao_light_affect = 0.4
+uv_scale = 0.55
+detiling_rotation = 0.22
+detiling_shift = 0.15
+script = ExtResource("4_k1k5w")
+
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_8fdqx"]
+name = "dirt"
+id = 1
+albedo_color = Color(0.94, 0.9, 0.8, 1)
+albedo_texture = ExtResource("5_hmkro")
+normal_texture = ExtResource("6_nudie")
+normal_depth = 1.35
+ao_strength = 0.75
+ao_light_affect = 0.4
+uv_scale = 0.55
+detiling_rotation = 0.26
+detiling_shift = 0.15
+script = ExtResource("4_k1k5w")
+
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_kkfdy"]
+name = "road"
+id = 2
+albedo_color = Color(0.96, 0.9, 0.82, 1)
+albedo_texture = ExtResource("7_2eglw")
+normal_texture = ExtResource("8_tq7y6")
+normal_depth = 1.4
+ao_strength = 0.75
+ao_light_affect = 0.4
+uv_scale = 0.45
+detiling_rotation = 0.18
+detiling_shift = 0.15
+script = ExtResource("4_k1k5w")
+
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_3wmev"]
+name = "rock"
+id = 3
+albedo_color = Color(1.08, 1.08, 1.1, 1)
+albedo_texture = ExtResource("9_j8xo4")
+normal_texture = ExtResource("10_rs8xc")
+normal_depth = 1.7
+ao_strength = 0.75
+ao_light_affect = 0.4
+uv_scale = 0.45
+detiling_rotation = 0.32
+detiling_shift = 0.15
+script = ExtResource("4_k1k5w")
+
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_ty6fb"]
+name = "sand"
+id = 4
+albedo_color = Color(1.16, 1.05, 0.84, 1)
+albedo_texture = ExtResource("11_864ud")
+normal_texture = ExtResource("12_q8170")
+normal_depth = 1.25
+ao_strength = 0.75
+ao_light_affect = 0.4
+uv_scale = 0.5
+detiling_rotation = 0.24
+detiling_shift = 0.15
+script = ExtResource("4_k1k5w")
+
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_qdwrx"]
+name = "ore"
+id = 5
+albedo_color = Color(0.92, 0.74, 0.36, 1)
+albedo_texture = ExtResource("13_ms418")
+normal_texture = ExtResource("14_55tc6")
+normal_depth = 1.45
+ao_strength = 0.75
+ao_light_affect = 0.4
+uv_scale = 0.5
+detiling_rotation = 0.24
+detiling_shift = 0.15
+script = ExtResource("4_k1k5w")
+
+[resource]
+texture_list = Array[Terrain3DTextureAsset]([SubResource("Terrain3DTextureAsset_e3eua"), SubResource("Terrain3DTextureAsset_8fdqx"), SubResource("Terrain3DTextureAsset_kkfdy"), SubResource("Terrain3DTextureAsset_3wmev"), SubResource("Terrain3DTextureAsset_ty6fb"), SubResource("Terrain3DTextureAsset_qdwrx")])
+script = ExtResource("1_vxuf1")

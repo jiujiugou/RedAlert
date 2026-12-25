@@ -1,0 +1,18 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/Terrain/MapShowcase.cs" id="1_map_showcase"]
+
+[node name="MapShowcase" type="Node3D"]
+script = ExtResource("1_map_showcase")
+
+[node name="Terrain3D" type="Terrain3D" parent="."]
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.743145, -0.669131, 0, 0.669131, 0.743145, 0, 115, 135)
+current = true
+fov = 50.0
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.642788, -0.766044, 0, 0.766044, 0.642788, 0, 0, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]

@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="RedAlert Client"
-run/main_scene="res://scenes/Main.tscn"
+run/main_scene="res://scenes/Map_Ra2Tournament.tscn"
 config/features=PackedStringArray("4.8", "C#", "GL Compatibility")
 
 [display]
@@ -23,6 +23,10 @@ window/stretch/mode="canvas_items"
 [dotnet]
 
 project/assembly_name="RedAlert.Client"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/terrain_3d/plugin.cfg")
 
 [rendering]
 

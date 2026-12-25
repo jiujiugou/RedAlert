@@ -13,6 +13,7 @@ data/ra2_maps/raw/
 data/ra2_maps/godot/
 data/ra2_maps/previews/
 data/ra2_maps/logs/
+src/desktop/assets/terrain/campaign_tmp/
 
 # Build / tool caches
 __pycache__/
