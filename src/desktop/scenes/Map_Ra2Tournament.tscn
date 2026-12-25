@@ -6,6 +6,7 @@
 script = ExtResource("1_map_showcase")
 
 [node name="Terrain3D" type="Terrain3D" parent="."]
+free_editor_textures = false
 
 [node name="Camera3D" type="Camera3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 0.743145, -0.669131, 0, 0.669131, 0.743145, 0, 115, 135)

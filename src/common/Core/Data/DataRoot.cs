@@ -19,6 +19,8 @@ public sealed class DataRoot
         AssetsDirectory = Path.Combine(Root, "assets");
         Ra2AssetsDirectory = Path.Combine(Root, "ra2_assets");
         Ra2MapsDirectory = Path.Combine(Root, "ra2_maps");
+        AudioDirectory = Path.Combine(Root, "audio");
+        TerrainTexturesDirectory = Path.Combine(Root, "terrain", "textures");
     }
 
     public string Root { get; }
@@ -28,6 +30,8 @@ public sealed class DataRoot
     public string AssetsDirectory { get; }
     public string Ra2AssetsDirectory { get; }
     public string Ra2MapsDirectory { get; }
+    public string AudioDirectory { get; }
+    public string TerrainTexturesDirectory { get; }
     public string InventoryPath => Path.Combine(AssetsDirectory, "asset_inventory.json");
 
     public static DataRoot Resolve(string? explicitRoot = null)

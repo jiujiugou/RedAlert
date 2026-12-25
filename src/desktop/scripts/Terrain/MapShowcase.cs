@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using Godot;
+using RedAlert.Core.Data;
 using TokisanGames;
 
 namespace RedAlert.Client;
@@ -18,8 +19,6 @@ public partial class MapShowcase : Node3D
     private const float RegionMeters = 96f; // 128 * 0.75
     private const float VertexSpacing = 0.75f;
     private const int RegionSize = 128;
-    private const string TextureDir = "res://assets/terrain/textures/";
-    private const string AssetsPath = "res://assets/terrain/ra2_tournament_assets.tres";
 
     // uv_scale semantics: texture repeats every 2/uv_scale metres (Terrain3D lightweight shader).
     // Layer mapping: 0 grass, 1 dirt(rough), 2 road(dirt/paved path), 3 rock(cliff), 4 sand/water bed, 5 ore.
@@ -250,12 +249,13 @@ public partial class MapShowcase : Node3D
 
     private void ConfigureAssets()
     {
+        var dataRoot = DataRoot.Resolve();
         var assets = Terrain3DAssets.Instantiate();
         var textureList = new Godot.Collections.Array();
         foreach (var layer in Layers)
         {
-            Texture2D albedo = ResourceLoader.Load<Texture2D>(TextureDir + layer.Prefix + "_alb_ht.png");
-            Texture2D normal = ResourceLoader.Load<Texture2D>(TextureDir + layer.Prefix + "_nrm_rgh.png");
+            var albedo = LoadTexture(Path.Combine(dataRoot.TerrainTexturesDirectory, layer.Prefix + "_alb_ht.png"));
+            var normal = LoadTexture(Path.Combine(dataRoot.TerrainTexturesDirectory, layer.Prefix + "_nrm_rgh.png"));
             if (albedo == null || normal == null)
             {
                 GD.PrintErr($"MapShowcase: missing texture pair for layer {layer.Id} ({layer.Name})");
@@ -279,13 +279,27 @@ public partial class MapShowcase : Node3D
 
         assets.TextureList = textureList;
         assets.UpdateTextureList();
+        _terrain.Assets = assets;
+    }
 
-        // Saving the assets avoids Terrain3D's "free_editor_textures requires Assets be saved to a file" warning.
-        Error saveErr = ResourceSaver.Save(assets, AssetsPath);
-        if (saveErr != Error.Ok)
-            GD.PrintErr($"MapShowcase: saving {AssetsPath} returned {saveErr}");
+    private static Texture2D? LoadTexture(string path)
+    {
+        var bytes = Godot.FileAccess.GetFileAsBytes(path);
+        if (bytes is null)
+        {
+            GD.PrintErr($"MapShowcase: missing texture {path}");
+            return null;
+        }
 
-        _terrain.Assets = Terrain3DAssets.Load(AssetsPath) ?? assets;
+        var image = new Image();
+        if (image.LoadPngFromBuffer(bytes) != Error.Ok)
+        {
+            GD.PrintErr($"MapShowcase: failed to decode {path}");
+            return null;
+        }
+
+        image.GenerateMipmaps();
+        return ImageTexture.CreateFromImage(image);
     }
 
     private void ConfigureMaterial()

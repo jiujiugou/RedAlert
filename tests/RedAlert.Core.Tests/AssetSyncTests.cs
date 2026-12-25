@@ -240,7 +240,7 @@ print('CHECK_CONTRACT_OK')
     [Fact]
     public void A07_M3Sfx_AreDeterministicPcmWavWithProvenance()
     {
-        var audioDir = Path.Combine(TestData.RepoRoot, "src", "desktop", "assets", "audio");
+        var audioDir = Path.Combine(TestData.RepoRoot, "data", "audio");
         var manifestPath = Path.Combine(audioDir, "audio_manifest.json");
         var firstManifest = File.ReadAllBytes(manifestPath);
         var firstHashes = ExpectedSfxIds
@@ -264,7 +264,7 @@ print('CHECK_CONTRACT_OK')
         foreach (var (id, node) in sfx)
         {
             var entry = node!;
-            Assert.Equal($"res://assets/audio/{id}.wav", entry["res_path"]!.GetValue<string>());
+            Assert.Equal($"data/audio/{id}.wav", entry["data_path"]!.GetValue<string>());
             Assert.Equal($"{id}.wav", entry["file"]!.GetValue<string>());
             Assert.Equal("pcm_s16le", entry["format"]!.GetValue<string>());
             Assert.Equal(22050, entry["sample_rate"]!.GetValue<int>());

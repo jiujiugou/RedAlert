@@ -23,7 +23,7 @@ import numpy as np
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT_DIR = ROOT / "src" / "desktop" / "assets" / "terrain" / "textures"
+OUT_DIR = ROOT / "data" / "terrain" / "textures"
 CACHE_DIR = ROOT / ".workbuddy" / "tmp" / "terrain_textures_raw"
 
 ASSETS = [

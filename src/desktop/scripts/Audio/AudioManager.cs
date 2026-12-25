@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Text.Json;
 using Godot;
 using RedAlert.Core;
+using RedAlert.Core.Data;
 using RedAlert.Protocol;
 
 namespace RedAlert.Client;
@@ -12,7 +12,7 @@ public partial class AudioManager : Node
 {
     private const int PoolSize = 12;
     private const int MaxPerSfxPerFrame = 2;
-    private const string ManifestPath = "res://assets/audio/audio_manifest.json";
+    private const string ManifestDataPath = "audio/audio_manifest.json";
 
     private readonly Dictionary<string, AudioStream> _streams = new(StringComparer.Ordinal);
     private readonly AudioStreamPlayer[] _players = new AudioStreamPlayer[PoolSize];
@@ -130,16 +130,17 @@ public partial class AudioManager : Node
 
     private void LoadManifest()
     {
-        var absolutePath = ProjectSettings.GlobalizePath(ManifestPath);
-        if (!File.Exists(absolutePath))
+        var root = DataRoot.Resolve();
+        var manifestPath = root.ResolveDataPath(ManifestDataPath);
+        if (!System.IO.File.Exists(manifestPath))
         {
-            GD.PushWarning($"AudioManager: missing audio manifest at {absolutePath}.");
+            GD.PushWarning($"AudioManager: missing audio manifest at {manifestPath}.");
             return;
         }
 
         try
         {
-            using var document = JsonDocument.Parse(File.ReadAllText(absolutePath));
+            using var document = JsonDocument.Parse(System.IO.File.ReadAllText(manifestPath));
             var provenance = document.RootElement.GetProperty("provenance").GetString();
             if (provenance != "generated:m3_sfx_v1")
             {
@@ -148,17 +149,26 @@ public partial class AudioManager : Node
 
             foreach (var entry in document.RootElement.GetProperty("sfx").EnumerateObject())
             {
-                var resPath = entry.Value.GetProperty("res_path").GetString();
-                if (string.IsNullOrEmpty(resPath)) continue;
-                var stream = GD.Load<AudioStream>(resPath);
-                if (stream is not null)
+                var dataPath = entry.Value.GetProperty("data_path").GetString();
+                if (string.IsNullOrEmpty(dataPath)) continue;
+                var absolutePath = root.ResolveDataPath(dataPath);
+                var wavBytes = FileAccess.GetFileAsBytes(absolutePath);
+                if (wavBytes is null || wavBytes.Length <= 44)
                 {
-                    _streams[entry.Name] = stream;
+                    GD.PushWarning($"AudioManager: could not read '{absolutePath}'.");
+                    continue;
                 }
-                else
+
+                var sampleRate = entry.Value.GetProperty("sample_rate").GetInt32();
+                var channels = entry.Value.GetProperty("channels").GetInt32();
+                var stream = new AudioStreamWav
                 {
-                    GD.PushWarning($"AudioManager: could not load '{resPath}'.");
-                }
+                    Format = AudioStreamWav.FormatEnum.Format16Bits,
+                    MixRate = sampleRate,
+                    Stereo = channels > 1,
+                    Data = wavBytes[44..],
+                };
+                _streams[entry.Name] = stream;
             }
         }
         catch (Exception ex)

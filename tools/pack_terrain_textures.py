@@ -16,7 +16,7 @@ Usage (Windows, Pillow + numpy required):
 Optional arguments:
     --size INT         Output width/height in pixels (default: 1024)
     --source-res STR   Poly Haven source resolution (default: 1k; e.g. 2k)
-    --out DIR          Output directory (default: src/desktop/assets/terrain/textures)
+    --out DIR          Output directory (default: data/terrain/textures)
     --cache DIR        Raw download cache (default: .workbuddy/tmp/terrain_textures_raw)
     --only NAME,...    Only process these purpose names
     --force            Re-download / re-pack even when cached outputs exist
@@ -220,7 +220,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--size", type=int, default=1024)
     parser.add_argument("--source-res", default="1k")
-    parser.add_argument("--out", type=Path, default=REPO_ROOT / "src/desktop/assets/terrain/textures")
+    parser.add_argument("--out", type=Path, default=REPO_ROOT / "data/terrain/textures")
     parser.add_argument("--cache", type=Path, default=REPO_ROOT / ".workbuddy/tmp/terrain_textures_raw")
     parser.add_argument("--only", default="", help="comma-separated purpose names")
     parser.add_argument("--force", action="store_true")
