@@ -155,6 +155,33 @@ print('INVENTORY_CHECK_CONTRACT_OK')
         Assert.Contains("INVENTORY_CHECK_CONTRACT_OK", stdout, StringComparison.Ordinal);
     }
 
+    [Fact]
+    public void DP06_DataConfig_LoadsAllAuthoritativeJsonViaDataRoot()
+    {
+        var root = DataRoot.Resolve(TestData.RepoRoot);
+        var sliceRules = DataConfig.LoadSliceRules(root);
+        Assert.True(sliceRules.Units.Count > 0 || sliceRules.Buildings.Count > 0);
+
+        var sliceMap = DataConfig.LoadSliceMap(root);
+        Assert.NotNull(sliceMap);
+
+        var m3Rules = DataConfig.LoadM3Rules(root);
+        Assert.Equal(8, m3Rules.Buildings.Count);
+        Assert.Equal(6, m3Rules.Units.Count);
+
+        var catalog = DataConfig.LoadM3MapCatalog(root, m3Rules);
+        Assert.NotNull(catalog.GetMap("m3_twin_basins"));
+
+        var aiProfile = DataConfig.LoadSkirmishAi(root, m3Rules);
+        Assert.NotNull(aiProfile);
+
+        var missing = Assert.Throws<DataRootException>(() =>
+            DataConfig.LoadRules(root, "rules/does_not_exist.json"));
+        Assert.Contains("missing", missing.Message, StringComparison.OrdinalIgnoreCase);
+        Assert.Throws<DataRootException>(() =>
+            DataConfig.LoadRules(root, "rules/../../outside.json"));
+    }
+
     private static string RunPython(string arguments)
     {
         var startInfo = new ProcessStartInfo

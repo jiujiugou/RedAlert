@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.IO;
 using RedAlert.Core;
+using RedAlert.Core.Data;
 using RedAlert.Protocol;
 
 namespace RedAlert.Client;
@@ -29,23 +29,19 @@ public sealed class LocalGameSession : IGameSession
 
     public static LocalGameSession CreateSlice()
     {
-        var repoRoot = FindRepoRoot();
-        var rules = RulesDatabase.Load(Path.Combine(repoRoot, "data", "rules", "rules.json"));
-        var map = SliceMap.Load(Path.Combine(repoRoot, "data", "maps", "slice_64x64.json"));
+        var root = DataRoot.Resolve();
+        var rules = DataConfig.LoadSliceRules(root);
+        var map = DataConfig.LoadSliceMap(root);
         return new LocalGameSession(Simulation.CreateSliceScenario(rules, map), rules);
     }
 
     public static LocalGameSession CreateSkirmish(string mapId, int? startingCredits = null)
     {
-        var repoRoot = FindRepoRoot();
-        var rules = RulesDatabase.Load(Path.Combine(repoRoot, "data", "rules", "m3_rules.json"));
-        var catalog = SkirmishMapCatalog.Load(
-            Path.Combine(repoRoot, "data", "maps", "m3_maps.json"),
-            rules);
+        var root = DataRoot.Resolve();
+        var rules = DataConfig.LoadM3Rules(root);
+        var catalog = DataConfig.LoadM3MapCatalog(root, rules);
         var map = catalog.GetMap(mapId);
-        var aiProfile = SkirmishAiProfile.Load(
-            Path.Combine(repoRoot, "data", "ai", "skirmish_normal.json"),
-            rules);
+        var aiProfile = DataConfig.LoadSkirmishAi(root, rules);
         var simulation = Simulation.CreateSkirmishScenario(
             rules,
             map,
@@ -56,11 +52,9 @@ public sealed class LocalGameSession : IGameSession
 
     public static SkirmishMapCatalog LoadCatalog()
     {
-        var repoRoot = FindRepoRoot();
-        var rules = RulesDatabase.Load(Path.Combine(repoRoot, "data", "rules", "m3_rules.json"));
-        return SkirmishMapCatalog.Load(
-            Path.Combine(repoRoot, "data", "maps", "m3_maps.json"),
-            rules);
+        var root = DataRoot.Resolve();
+        var rules = DataConfig.LoadM3Rules(root);
+        return DataConfig.LoadM3MapCatalog(root, rules);
     }
 
     public int ViewerOwnerId => 0;
@@ -103,21 +97,4 @@ public sealed class LocalGameSession : IGameSession
         PlaceBuildingCommand c => c.OwnerId,
         _ => -1,
     };
-
-    private static string FindRepoRoot()
-    {
-        var directory = new DirectoryInfo(AppContext.BaseDirectory);
-        while (directory is not null)
-        {
-            if (File.Exists(Path.Combine(directory.FullName, "data", "rules", "rules.json")))
-            {
-                return directory.FullName;
-            }
-
-            directory = directory.Parent;
-        }
-
-        throw new DirectoryNotFoundException(
-            "Could not locate repository root containing data/rules/rules.json.");
-    }
 }
